@@ -53,6 +53,13 @@
       matchDepTypes: ['requires-python'],
       enabled: false,
     },
+    {
+      description: 'Paperless uses PDF merge routes removed in Gotenberg 9',
+      matchFileNames: ['kubernetes/apps/services/paperless/app/helmrelease.yaml'],
+      matchDatasources: ['docker'],
+      matchPackageNames: ['gotenberg/gotenberg'],
+      allowedVersions: '<9',
+    },
   ],
   // macos/flake.lock. Branch-tracking inputs (nixpkgs-26.05-darwin) only
   // move via lock-file maintenance. Never automerged: merging deploys to the
