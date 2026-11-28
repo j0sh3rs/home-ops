@@ -1,0 +1,33 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: ntfy-rules
+  labels:
+    prometheus: k8s
+    role: alert-rules
+spec:
+  groups:
+    - name: ntfy.rules
+      rules:
+        - alert: NtfyTargetDown
+          annotations:
+            summary: ntfy metrics target is down
+            description: vmagent has not scraped ntfy ({{ $labels.instance }}) successfully for 5 minutes. The pod is down, crash-looping, or the :9090 listener is unreachable.
+          expr: |-
+            up{job="ntfy", namespace="services"} == 0
+            or
+            absent(up{job="ntfy", namespace="services"})
+          for: 5m
+          labels:
+            severity: critical
+        - alert: NtfyDatabaseDown
+          annotations:
+            summary: ntfy cannot reach its Postgres database
+            description: ntfy's 30s DB health ping has been failing for 5 minutes (host {{ $labels.host }}).
+          expr: |-
+            ntfy_db_up == 0
+          for: 5m
+          labels:
+            severity: critical
