@@ -33,3 +33,15 @@ spec:
       ports:
         - port: 9090
           protocol: TCP
+    # Reply path for ntfy's own connections to postgres (NTFY_DATABASE_URL).
+    # When the CNPG primary shares ntfy's node, Cilium drops the DB's SYN-ACK
+    # (arrives with the postgres-rw ClusterIP as source) at this pod's
+    # default-denied ingress, so ntfy hangs silently at startup. No ports:
+    # the destination is the pod's ephemeral client port.
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: databases
+          podSelector:
+            matchLabels:
+              cnpg.io/cluster: postgres17
