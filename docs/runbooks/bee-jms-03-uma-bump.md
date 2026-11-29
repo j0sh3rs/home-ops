@@ -1,9 +1,9 @@
 # bee-jms-03 BIOS UMA Frame Buffer Bump Runbook
 
-Expands the Cezanne Vega 8 iGPU's BIOS-reserved UMA VRAM from the current 3 GiB
-to the maximum the board firmware allows (typically 8 or 16 GiB). Target node
-is the only one with `amd.com/gpu.vram=3G` and the `memory-tier=high` label;
-it hosts the `llama-swap` workload and future local-inference pods.
+This procedure records the earlier plan to increase the BIOS-reserved UMA
+frame buffer on `bee-jms-03`. The 3 GiB baseline and workload placement below
+are historical. Check the [current hardware inventory](../platform.md#hardware)
+and confirm the active BIOS setting and workload placement before scheduling maintenance.
 
 ## Why this runbook exists
 
@@ -33,9 +33,9 @@ BIOS change safely.**
 |------|---------------|----------|
 | Mini-PC vendor/model | Physical label or `dmidecode -s system-product-name` from a live-USB session | Beelink SER-series (MAC OUI `b0:41:6f` is Beelink Computer) |
 | CPU | Node label `cpu-tier=zen3`; family/model `25/80` | Ryzen 5825U / 5800H / 5700U (Cezanne, gfx90c iGPU) |
-| Installed DRAM | `free -h` via `kubectl debug node/bee-jms-03 --image=busybox` or BIOS POST screen | ≥ 32 GiB (node is the `memory-tier=high` box) |
+| Installed DRAM | BIOS hardware inventory; `free -h` shows OS-visible memory, not installed RAM | 64 GB, per the [hardware inventory](../platform.md#hardware) |
 | BIOS vendor/version | BIOS POST splash, or `dmidecode -s bios-version` from live-USB | AMI or Insyde, version string noted for rollback reference |
-| Current UMA value | POST splash "Share Memory" / "UMA Frame Buffer Size"; or confirm `amd.com/gpu.vram=3G` node label | `3G` today |
+| Current UMA value | Read the BIOS “Share Memory” or “UMA Frame Buffer Size” setting | Record the active value; the historical baseline was 3 GiB |
 | Max supported UMA | BIOS dropdown; commonly up to `½ of installed DRAM` on Cezanne | To be recorded during the maintenance window |
 | Console access | Physical KB+monitor required (Beelink has no IPMI/BMC) | Confirm physical access or remote-hands plan |
 

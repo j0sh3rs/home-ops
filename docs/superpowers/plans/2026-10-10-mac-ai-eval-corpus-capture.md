@@ -1984,7 +1984,7 @@ Corpus: <start>–<end>, <N> hindsight / <N> atuin / <N> ha records.
 HA intent set: <N> intents, GPT-5.5 baseline recorded (`results/ha-gpt55.jsonl`, not committed).
 ```
 
-Fill in every `<...>` with real values from Steps 2–4. In `docs/ai-history/README.md`, add `[mac-studio](mac-studio.md) (Mac Studio bake-off results)` to the per-component list.
+Fill in every `<...>` with real values from Steps 2–4. In `docs/ai-history/README.md`, add a link to [Mac Studio bake-off results](../../ai-history/mac-studio.md) in the per-component list.
 
 - [ ] **Step 6: Commit and PR**
 
