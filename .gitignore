@@ -1,6 +1,7 @@
 # Secrets
 *.pub
 *.key
+*.key.new
 *.decrypted~*.yaml
 /age.key
 /cloudflare-tunnel.json

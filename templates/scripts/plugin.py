@@ -35,7 +35,7 @@ def age_key(key_type: str, file_path: str = 'age.key') -> str:
                 raise ValueError("Could not find public key in the age key file.")
             return key_match.group(1)
         elif key_type == 'private':
-            key_match = re.search(r"(AGE-SECRET-KEY-[\w]+)", file_content)
+            key_match = re.search(r"(AGE-SECRET-KEY-(?:PQ-)?[\w]+)", file_content)
             if not key_match:
                 raise ValueError("Could not find private key in the age key file.")
             return key_match.group(1)
