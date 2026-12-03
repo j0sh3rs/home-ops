@@ -105,27 +105,31 @@ hand back; the plan's Task 1 needs every one of them.
 
 ## 8. Mac-only age key (sops-nix)
 
-- [ ] Generate it at the root-only path sops-nix reads during activation:
+- [ ] Generate it at the root-only path sops-nix reads during activation,
+      with a **pinned, hash-verified age 1.4.0**. nixpkgs' unpinned `age` is
+      1.3.2 — an X25519-only generator this repo's `.sops.yaml` rejects — so
+      do NOT use `nix shell nixpkgs#age` here:
 
       ```bash
+      curl -fLo /tmp/age.tar.gz \
+        https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-darwin-arm64.tar.gz
+      shasum -a 256 /tmp/age.tar.gz
+      # must be: 4df1e454ac5385da12332df159e74c1c834cd59aac80dc084d0dcac3a9ce4876 — if not, STOP
+      mkdir -p /tmp/age140 && tar xzf /tmp/age.tar.gz -C /tmp/age140
+      /tmp/age140/age/age-keygen --version    # must print: v1.4.0
       sudo mkdir -p /var/lib/sops-nix
-      nix shell nixpkgs#age -c age-keygen --version   # MUST be >= 1.4.0, see note below
-      sudo nix shell nixpkgs#age -c age-keygen -o /var/lib/sops-nix/key.txt
+      sudo /tmp/age140/age/age-keygen -o /var/lib/sops-nix/key.txt 2>/tmp/mac-age-pubkey.txt
       sudo chmod 600 /var/lib/sops-nix/key.txt
-      grep -c '^AGE-SECRET-KEY-PQ-1' /var/lib/sops-nix/key.txt   # MUST print 1
-      sudo nix shell nixpkgs#age -c age-keygen -y /var/lib/sops-nix/key.txt
+      sudo grep -c '^AGE-SECRET-KEY-PQ-1' /var/lib/sops-nix/key.txt   # must print 1
+      cat /tmp/mac-age-pubkey.txt
       ```
-- [ ] **The age >= 1.4.0 gate is mandatory, not decorative.** As of this
-      writing, nixpkgs' unpinned `age` is 1.3.2, whose `age-keygen` writes an
-      X25519-only secret (`AGE-SECRET-KEY-1…`). Age >= 1.4.0 writes a PQ
-      hybrid key by default (`age1pq1…` / `AGE-SECRET-KEY-PQ-1…`). If the
-      version check fails, generate the key with an age >= 1.4.0 binary from
-      elsewhere (mise, or the age release archive) into the same path and
-      re-run the `PQ-1` check — the current `.sops.yaml` macos rule only
-      accepts PQ mac keys.
 
-- [ ] The last command prints `age1…`. That is fact `MAC_AGE_PUBKEY` (public,
-      safe to paste anywhere).
+- [ ] Age >= 1.4.0 writes a PQ hybrid key by default (`age1pq1…` public,
+      `AGE-SECRET-KEY-PQ-1…` secret), and the current `.sops.yaml` macos rule
+      accepts only that. If the hash, version, or `PQ-1` count above comes
+      out different, **stop** — do not substitute a different generator.
+- [ ] The last command prints `Public key: age1…`. That `age1…` is fact
+      `MAC_AGE_PUBKEY` (public, safe to paste anywhere).
 - [ ] Back up the **private** key file to your password manager. Losing it
       means re-keying `macos/secrets/`, nothing worse.
 
