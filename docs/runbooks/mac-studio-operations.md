@@ -119,11 +119,14 @@ clears on the next successful loop run.
 
 ## TLS edge: `https://inference.68cc.io`
 
-`macos/modules/traefik.nix` runs Traefik (launchd `org.nixos.traefik`, user `nobody`, port 443) in front of oMLX on
-`127.0.0.1:8000`. Certificates are Let's Encrypt DNS-01 on Cloudflare, issued and renewed by Traefik itself (state in
-`/var/lib/traefik/acme.json`), using the **same Cloudflare token as cert-manager**, stored as `traefik.cloudflare-token`
-in `macos/secrets/mac-jms-01.sops.yaml`. When cert-manager's token rotates, rotate this one too (copy
-`kubernetes/apps/cert-manager/cert-manager/app/secret.sops.yaml` `api-token` with `sops set --value-stdin`).
+`docker/traefik/` (OrbStack; `compose.yaml`, container `traefik`, `restart: unless-stopped`) runs Traefik v3.7
+on host port 443 in front of oMLX on `127.0.0.1:8000`. `macos/modules/traefik.nix` (launchd
+`org.nixos.traefik`) is a not-installed variant: no plist, no process. Certificates are Let's Encrypt DNS-01 on
+Cloudflare, issued and renewed by Traefik itself (state in `docker/traefik/acme/acme.json`), using the **same
+Cloudflare token as cert-manager**, stored as `traefik.cloudflare-token` in `macos/secrets/mac-jms-01.sops.yaml`
+and served from `docker/traefik/secrets/cloudflare-token` (docker secret). When cert-manager's
+token rotates, rotate this one too (copy
+`kubernetes/apps/cert-manager/cert-manager/app/secret.sops.yaml` `api-token`).
 The name resolves to the Mac through `kubernetes/apps/ai/mac-inference/app/dnsendpoint.yaml` (unifi-dns, LAN only).
 
 - Only `/v1` is routed; everything else on this name is a 404. The admin UI is Mac-local only
@@ -137,7 +140,8 @@ The name resolves to the Mac through `kubernetes/apps/ai/mac-inference/app/dnsen
   use this TLS name, and port 8000 is no longer exposed in-cluster: oMLX binds `127.0.0.1` only, and the
   Service/EndpointSlice carry just the exporter ports (9090/9100/9101).
 - Check: `curl -sS https://inference.68cc.io/v1/models -H "Authorization: Bearer <sub key>"`. First issuance takes
-  about a minute after the first apply; `/var/log/home-ops/traefik.log` shows the ACME progress.
+  about a minute after the container starts; ACME progress shows in `docker logs traefik` (the vector sidecar
+  ships the logs to VictoriaLogs).
 
 ## oMLX instance: the user-run app is canonical (for now)
 
