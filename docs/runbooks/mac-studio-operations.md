@@ -126,13 +126,16 @@ in `macos/secrets/mac-jms-01.sops.yaml`. When cert-manager's token rotates, rota
 `kubernetes/apps/cert-manager/cert-manager/app/secret.sops.yaml` `api-token` with `sops set --value-stdin`).
 The name resolves to the Mac through `kubernetes/apps/ai/mac-inference/app/dnsendpoint.yaml` (unifi-dns, LAN only).
 
-- Only `/v1` is routed. The admin UI and its login stay at `https://omlx.68cc.io/admin` behind Authentik; everything
-  else on this name is a 404.
+- Only `/v1` is routed; everything else on this name is a 404. The admin UI is Mac-local only
+  (`http://127.0.0.1:8000/admin`): oMLX binds loopback, so the former `omlx.68cc.io` HTTPRoute
+  (in-cluster Traefik -> `mac-inference.ai.svc:8000`) was deleted 2026-12-03. Remote admin would need a
+  new router on this edge, plus forwardAuth.
 - oMLX still checks every API key. It exempts loopback peers from its wrong-key lockout and every client is loopback
   behind the proxy, so key guessing is limited only by Traefik's per-client rate limit (100/s, burst 200) and by pf
   (443 is LAN only). Consumers should keep using their sub keys; do not give out the main key.
-- Port 8000 is still open to the cluster (consumers use `mac-inference.ai.svc:8000` over plain HTTP). Moving them to
-  the TLS name, then closing 8000 to everything but localhost, is a separate change.
+- Since 2026-12-03 all in-cluster consumers (gatus, the ai-tap `hindsight` route, wyoming-openai STT/TTS)
+  use this TLS name, and port 8000 is no longer exposed in-cluster: oMLX binds `127.0.0.1` only, and the
+  Service/EndpointSlice carry just the exporter ports (9090/9100/9101).
 - Check: `curl -sS https://inference.68cc.io/v1/models -H "Authorization: Bearer <sub key>"`. First issuance takes
   about a minute after the first apply; `/var/log/home-ops/traefik.log` shows the ACME progress.
 

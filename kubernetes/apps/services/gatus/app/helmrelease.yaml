@@ -31,8 +31,8 @@ spec:
     # No ingress, no alerting config here - this instance is the
     # everyday-visibility layer feeding Homepage's status widget, not the
     # safety net (that's the NAS-hosted instance, which alerts on its own).
-    # Checked in-cluster via Service DNS instead of public hostnames -
-    # faster, no dependency on external DNS/Traefik for internal targets.
+    # Checked in-cluster via Service DNS instead of public hostnames, except mac-inference,
+    # which goes over the Mac's TLS edge (https://inference.68cc.io via unifi-dns + docker traefik).
     config:
       endpoints:
         - name: homepage
