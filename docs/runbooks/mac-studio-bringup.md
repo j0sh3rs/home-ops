@@ -109,10 +109,20 @@ hand back; the plan's Task 1 needs every one of them.
 
       ```bash
       sudo mkdir -p /var/lib/sops-nix
+      nix shell nixpkgs#age -c age-keygen --version   # MUST be >= 1.4.0, see note below
       sudo nix shell nixpkgs#age -c age-keygen -o /var/lib/sops-nix/key.txt
       sudo chmod 600 /var/lib/sops-nix/key.txt
+      grep -c '^AGE-SECRET-KEY-PQ-1' /var/lib/sops-nix/key.txt   # MUST print 1
       sudo nix shell nixpkgs#age -c age-keygen -y /var/lib/sops-nix/key.txt
       ```
+- [ ] **The age >= 1.4.0 gate is mandatory, not decorative.** As of this
+      writing, nixpkgs' unpinned `age` is 1.3.2, whose `age-keygen` writes an
+      X25519-only secret (`AGE-SECRET-KEY-1…`). Age >= 1.4.0 writes a PQ
+      hybrid key by default (`age1pq1…` / `AGE-SECRET-KEY-PQ-1…`). If the
+      version check fails, generate the key with an age >= 1.4.0 binary from
+      elsewhere (mise, or the age release archive) into the same path and
+      re-run the `PQ-1` check — the current `.sops.yaml` macos rule only
+      accepts PQ mac keys.
 
 - [ ] The last command prints `age1…`. That is fact `MAC_AGE_PUBKEY` (public,
       safe to paste anywhere).
