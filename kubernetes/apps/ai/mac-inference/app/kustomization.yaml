@@ -8,4 +8,3 @@ resources:
   - ./vmstaticscrape.yaml
   - ./prometheusrule.yaml
   - ./grafanadashboard.yaml
-  - ./httproute.yaml

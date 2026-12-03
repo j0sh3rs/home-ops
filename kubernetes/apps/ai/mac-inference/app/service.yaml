@@ -1,18 +1,15 @@
 ---
 # The Mac Studio (macOS, not a node) as an in-cluster name. Selector-less:
 # the EndpointSlice below is the one place in Kubernetes that holds the
-# Mac's IP (the others are dnsendpoint.yaml and macos/hosts/mac-jms-01/facts.nix). Consumers,
-# vmagent, Gatus and the admin HTTPRoute all use this Service.
+# Mac's IP (the others are dnsendpoint.yaml and macos/hosts/mac-jms-01/facts.nix).
+# Only the exporters (macmon, node-exporter, omlx-exporter) use this Service;
+# oMLX API traffic goes to the Mac's Traefik TLS edge (https://inference.68cc.io/v1).
 apiVersion: v1
 kind: Service
 metadata:
   name: mac-inference
 spec:
   ports:
-    - name: http
-      port: 8000
-      targetPort: 8000
-      protocol: TCP
     - name: macmon
       port: 9090
       targetPort: 9090
@@ -35,9 +32,6 @@ metadata:
     endpointslice.kubernetes.io/managed-by: flux.home-ops
 addressType: IPv4
 ports:
-  - name: http
-    port: 8000
-    protocol: TCP
   - name: macmon
     port: 9090
     protocol: TCP

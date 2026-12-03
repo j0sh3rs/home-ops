@@ -55,7 +55,7 @@ spec:
             - "[STATUS] == 200"
         - name: mac-inference-models
           group: ai
-          url: "http://mac-inference.ai.svc.cluster.local:8000/v1/models"
+          url: "https://inference.68cc.io/v1/models"
           interval: 1m
           headers:
             Authorization: "Bearer ${MAC_INFERENCE_GATUS_KEY}"

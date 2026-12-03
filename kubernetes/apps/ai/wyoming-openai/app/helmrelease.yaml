@@ -38,9 +38,9 @@ spec:
               WYOMING_URI: tcp://0.0.0.0:10300
               WYOMING_LOG_LEVEL: INFO
               WYOMING_LANGUAGES: en
-              STT_OPENAI_URL: http://mac-inference.ai.svc.cluster.local:8000/v1
+              STT_OPENAI_URL: https://inference.68cc.io/v1
               STT_MODELS: local-stt
-              TTS_OPENAI_URL: http://mac-inference.ai.svc.cluster.local:8000/v1
+              TTS_OPENAI_URL: https://inference.68cc.io/v1
               TTS_MODELS: local-tts
               TTS_VOICES: af_heart af_bella af_nicole am_adam bf_emma
             # STT_OPENAI_KEY and TTS_OPENAI_KEY: the `voice-bridge` oMLX sub key.
