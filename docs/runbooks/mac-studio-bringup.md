@@ -105,30 +105,36 @@ hand back; the plan's Task 1 needs every one of them.
 
 ## 8. Mac-only age key (sops-nix)
 
-- [ ] Generate it at the root-only path sops-nix reads during activation,
-      with a **pinned, hash-verified age 1.4.0**. nixpkgs' unpinned `age` is
-      1.3.2 — an X25519-only generator this repo's `.sops.yaml` rejects — so
-      do NOT use `nix shell nixpkgs#age` here:
+- [ ] Generate it with a **pinned, hash-verified age 1.4.0** (unprivileged),
+      then install only the generated 0600 key as root. nixpkgs' unpinned
+      `age` is 1.3.2 — an X25519-only generator this repo's `.sops.yaml`
+      rejects — so do NOT use `nix shell nixpkgs#age` here:
 
       ```bash
-      curl -fLo /tmp/age.tar.gz \
+      age140_sha=4df1e454ac5385da12332df159e74c1c834cd59aac80dc084d0dcac3a9ce4876
+      tmp=$(mktemp -d)    # fresh 0700 work dir
+      curl -fLo "$tmp/age.tar.gz" \
         https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-darwin-arm64.tar.gz
-      shasum -a 256 /tmp/age.tar.gz
-      # must be: 4df1e454ac5385da12332df159e74c1c834cd59aac80dc084d0dcac3a9ce4876 — if not, STOP
-      mkdir -p /tmp/age140 && tar xzf /tmp/age.tar.gz -C /tmp/age140
-      /tmp/age140/age/age-keygen --version    # must print: v1.4.0
+      [ "$(shasum -a 256 "$tmp/age.tar.gz" | cut -d' ' -f1)" = "$age140_sha" ] \
+        || { echo "STOP: hash mismatch — wrong or tampered artifact"; exit 1; }
+      tar xzf "$tmp/age.tar.gz" -C "$tmp"
+      "$tmp/age/age-keygen" --version | grep -qx 'v1.4.0' \
+        || { echo "STOP: not age v1.4.0"; exit 1; }
+      "$tmp/age/age-keygen" -o "$tmp/key.txt" 2>"$tmp/pubkey.txt"
+      grep -q '^AGE-SECRET-KEY-PQ-1' "$tmp/key.txt" \
+        || { echo "STOP: key is not PQ (AGE-SECRET-KEY-PQ-1)"; exit 1; }
       sudo mkdir -p /var/lib/sops-nix
-      sudo /tmp/age140/age/age-keygen -o /var/lib/sops-nix/key.txt 2>/tmp/mac-age-pubkey.txt
-      sudo chmod 600 /var/lib/sops-nix/key.txt
-      sudo grep -c '^AGE-SECRET-KEY-PQ-1' /var/lib/sops-nix/key.txt   # must print 1
-      cat /tmp/mac-age-pubkey.txt
+      sudo install -m 600 "$tmp/key.txt" /var/lib/sops-nix/key.txt
+      cat "$tmp/pubkey.txt"
+      rm -rf "$tmp"
       ```
 
-- [ ] Age >= 1.4.0 writes a PQ hybrid key by default (`age1pq1…` public,
-      `AGE-SECRET-KEY-PQ-1…` secret), and the current `.sops.yaml` macos rule
-      accepts only that. If the hash, version, or `PQ-1` count above comes
-      out different, **stop** — do not substitute a different generator.
-- [ ] The last command prints `Public key: age1…`. That `age1…` is fact
+- [ ] Every check in that block is fail-closed: a failure prints a `STOP:`
+      reason and exits your shell. Open a new terminal and do not proceed
+      until the reason is resolved. Age >= 1.4.0 writes a PQ hybrid key by
+      default (`age1pq1…` public, `AGE-SECRET-KEY-PQ-1…` secret), and the
+      current `.sops.yaml` macos rule accepts only that.
+- [ ] The `cat` line prints `Public key: age1…`. That `age1…` is fact
       `MAC_AGE_PUBKEY` (public, safe to paste anywhere).
 - [ ] Back up the **private** key file to your password manager. Losing it
       means re-keying `macos/secrets/`, nothing worse.
