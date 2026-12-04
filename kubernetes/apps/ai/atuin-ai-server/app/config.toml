@@ -23,5 +23,5 @@ env = "CHAT_API_KEY"
 [[models]]
 alias = "coder-large"
 name = "Coder Large"
-description = "Qwen3-Coder-30B-A3B (MoE) via llama-swap, routed through Omniroute's coding-fast combo"
+description = "Mistral Small 3.1 24B via llama-swap (alias table repointed 2026-12-04), routed through Omniroute's coding-fast combo"
 model = "coding-fast"
