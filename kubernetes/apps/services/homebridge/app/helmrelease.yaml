@@ -30,6 +30,9 @@ spec:
               # pins by digest. See renovate.json5 pinDigests behavior.
               # renovate: datasource=docker depName=homebridge/homebridge
               tag: latest
+              # Tag is a fixed `latest`; Always so node image cache can't
+              # pin a stale image across pod recreations.
+              pullPolicy: Always
             env:
               TZ: America/New_York
               # Use in-process ciao advertiser instead of avahi (avoids
