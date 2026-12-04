@@ -46,7 +46,7 @@ spec:
               # are Rulesets-only). Move to a version tag once one ships after
               # 64d366f; until then Renovate tracks the digest.
               repository: ghcr.io/lablabs/cloudflare-exporter
-              tag: latest@sha256:9b7cf4655d7c28158f6d3b8b18502ac391ae7eeb3acf7dfc0feadcd14074851a
+              tag: latest@sha256:2bd4669bf18163774bcb72e65488706a07c442af2e8bf6544f382dd68129609e
             env:
               TZ: America/New_York
               LISTEN: ":8080"
