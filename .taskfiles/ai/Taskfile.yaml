@@ -2,9 +2,6 @@
 # yaml-language-server: $schema=https://taskfile.dev/schema.json
 version: "3"
 
-vars:
-  CONTEXT: home
-
 tasks:
   mcpjungle-bootstrap:
     desc: Rerun the mcpjungle bootstrap Job to register newly-added MCP upstreams
@@ -16,8 +13,8 @@ tasks:
       deletes the completed Job and reconciles the Kustomization so Flux
       recreates it immediately, picking up any new config files.
     cmds:
-      - kubectl delete job mcpjungle-bootstrap -n ai --ignore-not-found --context {{.CONTEXT}}
-      - flux reconcile kustomization mcpjungle -n ai --context {{.CONTEXT}}
+      - kubectl delete job mcpjungle-bootstrap -n ai --ignore-not-found
+      - flux reconcile kustomization mcpjungle -n ai
       - 'echo "✅ mcpjungle bootstrap rerun triggered — tail via task ai:mcpjungle-logs"'
     preconditions:
       - which kubectl
@@ -26,6 +23,6 @@ tasks:
   mcpjungle-logs:
     desc: Tail logs from the most recent mcpjungle bootstrap Job
     cmds:
-      - kubectl logs -n ai job/mcpjungle-bootstrap -f --context {{.CONTEXT}}
+      - kubectl logs -n ai job/mcpjungle-bootstrap -f
     preconditions:
       - which kubectl

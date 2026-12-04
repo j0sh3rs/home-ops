@@ -2,16 +2,13 @@
 # yaml-language-server: $schema=https://taskfile.dev/schema.json
 version: "3"
 
-vars:
-  CONTEXT: home
-
 tasks:
   reconcile:
     desc: Force reconcile git source and cluster kustomizations
     cmds:
-      - flux reconcile source git flux-system --context {{.CONTEXT}}
-      - flux reconcile kustomization flux-system --context {{.CONTEXT}}
-      - flux reconcile kustomization cluster --context {{.CONTEXT}}
+      - flux reconcile source git flux-system
+      - flux reconcile kustomization flux-system
+      - flux reconcile kustomization cluster-apps
       - echo "✅ Flux reconciliation complete"
 
   bootstrap:
@@ -23,8 +20,7 @@ tasks:
           --owner=j0sh3rs \
           --repository=home-ops \
           --path=kubernetes/flux \
-          --personal \
-          --context {{.CONTEXT}}
+          --personal
 
   apply:
     desc: Build and apply a specific Flux Kustomization
@@ -38,15 +34,15 @@ tasks:
         echo "📦 Building Kustomization for {{.PATH}}..."
         flux build kustomization {{.PATH}} \
           --path kubernetes/apps/{{.PATH}} \
-          --dry-run | kubectl apply -f - --context {{.CONTEXT}}
+          --dry-run | kubectl apply -f -
         echo "✅ Applied {{.PATH}}"
 
   status:
     desc: Show status of all Flux Kustomizations
     cmds:
-      - flux get kustomizations -A --context {{.CONTEXT}}
+      - flux get kustomizations -A
       - echo ""
-      - flux get helmreleases -A --context {{.CONTEXT}}
+      - flux get helmreleases -A
 
   suspend:
     desc: Suspend a Flux Kustomization or HelmRelease
@@ -58,7 +54,7 @@ tasks:
       - sh: '[ -n "{{.NAME}}" ]'
         msg: "name variable is required. Usage: task flux:suspend name=app ns=default type=helmrelease"
     cmds:
-      - flux suspend {{.TYPE}} {{.NAME}} -n {{.NAMESPACE}} --context {{.CONTEXT}}
+      - flux suspend {{.TYPE}} {{.NAME}} -n {{.NAMESPACE}}
       - echo "⏸️  Suspended {{.TYPE}}/{{.NAME}} in namespace {{.NAMESPACE}}"
 
   resume:
@@ -71,7 +67,7 @@ tasks:
       - sh: '[ -n "{{.NAME}}" ]'
         msg: "name variable is required. Usage: task flux:resume name=app ns=default type=helmrelease"
     cmds:
-      - flux resume {{.TYPE}} {{.NAME}} -n {{.NAMESPACE}} --context {{.CONTEXT}}
+      - flux resume {{.TYPE}} {{.NAME}} -n {{.NAMESPACE}}
       - echo "▶️  Resumed {{.TYPE}}/{{.NAME}} in namespace {{.NAMESPACE}}"
 
   logs:
@@ -86,7 +82,7 @@ tasks:
       - sh: '[ -n "{{.NAMESPACE}}" ]'
         msg: "name and ns variables are required. Usage: task flux:logs name=grafana ns=monitoring"
     cmds:
-      - flux logs --kind={{.TYPE}} --namespace={{.NAMESPACE}} --name={{.NAME}} --context {{.CONTEXT}}
+      - flux logs --kind={{.TYPE}} --namespace={{.NAMESPACE}} --name={{.NAME}}
 
   reconcile-ks:
     desc: Reconcile a specific Kustomization
@@ -97,7 +93,7 @@ tasks:
       - sh: '[ -n "{{.NAME}}" ]'
         msg: "name variable is required. Usage: task flux:reconcile-ks name=cluster-apps"
     cmds:
-      - flux reconcile kustomization {{.NAME}} -n {{.NAMESPACE}} --context {{.CONTEXT}}
+      - flux reconcile kustomization {{.NAME}} -n {{.NAMESPACE}}
       - echo "✅ Reconciled kustomization {{.NAME}}"
 
   reconcile-hr:
@@ -111,13 +107,13 @@ tasks:
       - sh: '[ -n "{{.NAMESPACE}}" ]'
         msg: "name and ns variables are required. Usage: task flux:reconcile-hr name=grafana ns=monitoring"
     cmds:
-      - flux reconcile helmrelease {{.NAME}} -n {{.NAMESPACE}} --context {{.CONTEXT}}
+      - flux reconcile helmrelease {{.NAME}} -n {{.NAMESPACE}}
       - echo "✅ Reconciled HelmRelease {{.NAME}}"
 
   check:
     desc: Check Flux components health
     cmds:
-      - flux check --context {{.CONTEXT}}
+      - flux check
       - echo ""
       - echo "📊 Component Status:"
-      - kubectl get pods -n flux-system --context {{.CONTEXT}}
+      - kubectl get pods -n flux-system
