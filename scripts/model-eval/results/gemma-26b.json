@@ -1,0 +1,1067 @@
+{
+  "label": "gemma-26b",
+  "model": "gemma-4-26B-A4B-it",
+  "endpoint": "http://127.0.0.1:18080",
+  "n": 40,
+  "full_pass": 12,
+  "full_rate": 0.3,
+  "name_match": 13,
+  "name_rate": 0.325,
+  "latency_ms": {
+    "p50": 1133.0,
+    "p95": 6857,
+    "mean": 1993
+  },
+  "by_category": {
+    "argus_args": {
+      "n": 9,
+      "full": 5
+    },
+    "argus_disambig": {
+      "n": 2,
+      "full": 0
+    },
+    "argus_no_tool": {
+      "n": 4,
+      "full": 2
+    },
+    "argus_simple": {
+      "n": 5,
+      "full": 0
+    },
+    "ha_args": {
+      "n": 6,
+      "full": 0
+    },
+    "ha_disambig": {
+      "n": 4,
+      "full": 1
+    },
+    "ha_no_tool": {
+      "n": 4,
+      "full": 3
+    },
+    "ha_simple": {
+      "n": 6,
+      "full": 1
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "cat": "ha_simple",
+      "user": "What's the state of the bedroom ceiling light?",
+      "expected": [
+        {
+          "tool": "get_state",
+          "args": {
+            "entity_id": "light.bedroom_ceiling"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "light"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 2505,
+      "out_tokens": 126,
+      "status": "ok"
+    },
+    {
+      "id": 2,
+      "cat": "ha_simple",
+      "user": "Turn on the kitchen light.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "light",
+            "service": "turn_on",
+            "data": {
+              "entity_id": "light.kitchen"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "light"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 1099,
+      "out_tokens": 82,
+      "status": "ok"
+    },
+    {
+      "id": 3,
+      "cat": "ha_simple",
+      "user": "Switch off the desk monitor.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "switch",
+            "service": "turn_off",
+            "data": {
+              "entity_id": "switch.desk_monitor"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "switch"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 1532,
+      "out_tokens": 155,
+      "status": "ok"
+    },
+    {
+      "id": 4,
+      "cat": "ha_simple",
+      "user": "List all my climate devices.",
+      "expected": [
+        {
+          "tool": "list_entities",
+          "args": {
+            "domain": "climate"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "climate"
+          }
+        }
+      ],
+      "full": true,
+      "name": true,
+      "ms": 967,
+      "out_tokens": 87,
+      "status": "ok"
+    },
+    {
+      "id": 5,
+      "cat": "ha_simple",
+      "user": "Is the garage door open?",
+      "expected": [
+        {
+          "tool": "get_state",
+          "args": {
+            "entity_id": "cover.garage_door"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "cover"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 1178,
+      "out_tokens": 113,
+      "status": "ok"
+    },
+    {
+      "id": 6,
+      "cat": "ha_simple",
+      "user": "Turn the living room fan on.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "fan",
+            "service": "turn_on",
+            "data": {
+              "entity_id": "fan.living_room"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "fan"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 1014,
+      "out_tokens": 67,
+      "status": "ok"
+    },
+    {
+      "id": 7,
+      "cat": "ha_args",
+      "user": "Set the bedroom thermostat to 68 degrees.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "climate",
+            "service": "set_temperature",
+            "data": {
+              "entity_id": "climate.bedroom",
+              "temperature": 68
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "climate"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 683,
+      "out_tokens": 58,
+      "status": "ok"
+    },
+    {
+      "id": 8,
+      "cat": "ha_args",
+      "user": "Dim the hallway light to 40 percent.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "light",
+            "service": "turn_on",
+            "data": {
+              "entity_id": "light.hallway",
+              "brightness_pct": 40
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "light"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 782,
+      "out_tokens": 69,
+      "status": "ok"
+    },
+    {
+      "id": 9,
+      "cat": "ha_args",
+      "user": "Set the fan to speed 3.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "fan",
+            "service": "set_speed",
+            "data": {
+              "entity_id": "fan.living_room",
+              "speed": 3
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "fan"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 760,
+      "out_tokens": 61,
+      "status": "ok"
+    },
+    {
+      "id": 10,
+      "cat": "ha_args",
+      "user": "Open the garage door fully.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "cover",
+            "service": "open_cover",
+            "data": {
+              "entity_id": "cover.garage_door"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "cover"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 812,
+      "out_tokens": 74,
+      "status": "ok"
+    },
+    {
+      "id": 11,
+      "cat": "ha_args",
+      "user": "Close the garage door.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "cover",
+            "service": "close_cover",
+            "data": {
+              "entity_id": "cover.garage_door"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "cover"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 1005,
+      "out_tokens": 73,
+      "status": "ok"
+    },
+    {
+      "id": 12,
+      "cat": "ha_args",
+      "user": "Put the bedroom thermostat into heat mode at 70.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "climate",
+            "service": "set_temperature",
+            "data": {
+              "entity_id": "climate.bedroom",
+              "temperature": 70,
+              "hvac_mode": "heat"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "climate"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 712,
+      "out_tokens": 61,
+      "status": "ok"
+    },
+    {
+      "id": 13,
+      "cat": "ha_disambig",
+      "user": "What is the temperature in the bedroom right now?",
+      "expected": [
+        {
+          "tool": "get_state",
+          "args": {
+            "entity_id": "climate.bedroom"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "sensor"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 793,
+      "out_tokens": 71,
+      "status": "ok"
+    },
+    {
+      "id": 14,
+      "cat": "ha_disambig",
+      "user": "How much light is the kitchen light putting out?",
+      "expected": [
+        {
+          "tool": "get_state",
+          "args": {
+            "entity_id": "light.kitchen"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "light"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 798,
+      "out_tokens": 72,
+      "status": "ok"
+    },
+    {
+      "id": 15,
+      "cat": "ha_disambig",
+      "user": "Is the monitor on the desk currently switched on?",
+      "expected": [
+        {
+          "tool": "get_state",
+          "args": {
+            "entity_id": "switch.desk_monitor"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "switch"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 1108,
+      "out_tokens": 109,
+      "status": "ok"
+    },
+    {
+      "id": 16,
+      "cat": "ha_disambig",
+      "user": "Show me every switch in the house.",
+      "expected": [
+        {
+          "tool": "list_entities",
+          "args": {
+            "domain": "switch"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "switch"
+          }
+        }
+      ],
+      "full": true,
+      "name": true,
+      "ms": 789,
+      "out_tokens": 71,
+      "status": "ok"
+    },
+    {
+      "id": 17,
+      "cat": "ha_no_tool",
+      "user": "What time is it?",
+      "expected": [],
+      "calls": [],
+      "full": true,
+      "name": false,
+      "ms": 3888,
+      "out_tokens": 448,
+      "status": "ok"
+    },
+    {
+      "id": 18,
+      "cat": "ha_no_tool",
+      "user": "Thanks, that's all for now.",
+      "expected": [],
+      "calls": [],
+      "full": true,
+      "name": false,
+      "ms": 845,
+      "out_tokens": 78,
+      "status": "ok"
+    },
+    {
+      "id": 19,
+      "cat": "ha_no_tool",
+      "user": "Can you explain what a cover entity is in Home Assistant?",
+      "expected": [],
+      "calls": [],
+      "full": true,
+      "name": false,
+      "ms": 3790,
+      "out_tokens": 435,
+      "status": "ok"
+    },
+    {
+      "id": 20,
+      "cat": "ha_no_tool",
+      "user": "What is the weather in Amsterdam?",
+      "expected": [],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "weather"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 731,
+      "out_tokens": 65,
+      "status": "ok"
+    },
+    {
+      "id": 21,
+      "cat": "argus_simple",
+      "user": "List all open incidents.",
+      "expected": [
+        {
+          "tool": "list_incidents",
+          "args": {
+            "status": "open"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_incidents",
+          "args": {
+            "status": "firing"
+          }
+        }
+      ],
+      "full": false,
+      "name": true,
+      "ms": 1042,
+      "out_tokens": 104,
+      "status": "ok"
+    },
+    {
+      "id": 22,
+      "cat": "argus_simple",
+      "user": "Show me all incidents from the last 24 hours.",
+      "expected": [
+        {
+          "tool": "list_incidents",
+          "args": {
+            "since_hours": 24
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_incidents",
+          "args": {}
+        }
+      ],
+      "full": false,
+      "name": true,
+      "ms": 1401,
+      "out_tokens": 145,
+      "status": "ok"
+    },
+    {
+      "id": 23,
+      "cat": "argus_simple",
+      "user": "How is the traefik-external service doing?",
+      "expected": [
+        {
+          "tool": "check_service_health",
+          "args": {
+            "service": "traefik-external",
+            "namespace": "network"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_incidents",
+          "args": {
+            "status": "firing"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 3459,
+      "out_tokens": 389,
+      "status": "ok"
+    },
+    {
+      "id": 24,
+      "cat": "argus_simple",
+      "user": "Get the runbook for disk pressure.",
+      "expected": [
+        {
+          "tool": "get_runbook",
+          "args": {
+            "name": "disk-pressure"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_runbook",
+          "args": {
+            "title": "disk pressure"
+          }
+        }
+      ],
+      "full": false,
+      "name": true,
+      "ms": 613,
+      "out_tokens": 50,
+      "status": "ok"
+    },
+    {
+      "id": 25,
+      "cat": "argus_simple",
+      "user": "Fetch details for incident 42.",
+      "expected": [
+        {
+          "tool": "get_incident",
+          "args": {
+            "id": 42
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_incident",
+          "args": {
+            "incident_id": "42"
+          }
+        }
+      ],
+      "full": false,
+      "name": true,
+      "ms": 638,
+      "out_tokens": 53,
+      "status": "ok"
+    },
+    {
+      "id": 26,
+      "cat": "argus_args",
+      "user": "Restart the grafana deployment in the monitoring namespace.",
+      "expected": [
+        {
+          "tool": "restart_deployment",
+          "args": {
+            "namespace": "monitoring",
+            "name": "grafana"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "restart_deployment",
+          "args": {
+            "name": "grafana",
+            "namespace": "monitoring"
+          }
+        }
+      ],
+      "full": true,
+      "name": true,
+      "ms": 896,
+      "out_tokens": 84,
+      "status": "ok"
+    },
+    {
+      "id": 27,
+      "cat": "argus_args",
+      "user": "Scale vmalert to 3 replicas in monitoring.",
+      "expected": [
+        {
+          "tool": "scale_deployment",
+          "args": {
+            "namespace": "monitoring",
+            "name": "vmalert",
+            "replicas": 3
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "scale_deployment",
+          "args": {
+            "name": "vmalert",
+            "namespace": "monitoring",
+            "replicas": 3
+          }
+        }
+      ],
+      "full": true,
+      "name": true,
+      "ms": 1158,
+      "out_tokens": 116,
+      "status": "ok"
+    },
+    {
+      "id": 28,
+      "cat": "argus_args",
+      "user": "Scale descheduler down to zero.",
+      "expected": [
+        {
+          "tool": "scale_deployment",
+          "args": {
+            "namespace": "kube-system",
+            "name": "descheduler",
+            "replicas": 0
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_incidents",
+          "args": {
+            "status": "firing"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 2642,
+      "out_tokens": 298,
+      "status": "ok"
+    },
+    {
+      "id": 29,
+      "cat": "argus_args",
+      "user": "Give me the last 50 lines of logs from the velero pod in the velero namespace.",
+      "expected": [
+        {
+          "tool": "get_pod_logs",
+          "args": {
+            "namespace": "velero",
+            "pod": "velero",
+            "tail": 50
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_pod_logs",
+          "args": {
+            "namespace": "velero",
+            "pod": "velero",
+            "tail": 50
+          }
+        }
+      ],
+      "full": true,
+      "name": true,
+      "ms": 1255,
+      "out_tokens": 122,
+      "status": "ok"
+    },
+    {
+      "id": 30,
+      "cat": "argus_args",
+      "user": "Query how much CPU the node bigboi-jms-01 has used over the last hour.",
+      "expected": [
+        {
+          "tool": "query_metrics",
+          "args": {
+            "promql": "~node_cpu_seconds_total",
+            "range_seconds": 3600
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "query_metrics",
+          "args": {
+            "promql": "sum(rate(node_cpu_seconds_total{node=\"bigboi-jms-01\", mode!=\"idle\"}[1h]))"
+          }
+        }
+      ],
+      "full": false,
+      "name": true,
+      "ms": 6857,
+      "out_tokens": 808,
+      "status": "ok"
+    },
+    {
+      "id": 31,
+      "cat": "argus_args",
+      "user": "Mark incident 17 as acknowledged with the note on-call picking it up.",
+      "expected": [
+        {
+          "tool": "update_incident",
+          "args": {
+            "id": 17,
+            "status": "acknowledged",
+            "note": "~on-call picking it up"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_incident",
+          "args": {
+            "incident_id": "17"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 3939,
+      "out_tokens": 451,
+      "status": "ok"
+    },
+    {
+      "id": 32,
+      "cat": "argus_args",
+      "user": "Resolve incident 9 and note that it was a flapping probe.",
+      "expected": [
+        {
+          "tool": "update_incident",
+          "args": {
+            "id": 9,
+            "status": "resolved",
+            "note": "~flapping probe"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "update_incident",
+          "args": {
+            "incident_id": "9",
+            "note": "it was a flapping probe",
+            "status": "resolved"
+          }
+        }
+      ],
+      "full": false,
+      "name": true,
+      "ms": 1187,
+      "out_tokens": 119,
+      "status": "ok"
+    },
+    {
+      "id": 33,
+      "cat": "argus_args",
+      "user": "Ping the on-call Discord channel that disk pressure is back on the primary node.",
+      "expected": [
+        {
+          "tool": "notify_discord",
+          "args": {
+            "channel": "~on-call",
+            "message": "~disk pressure.*primary node"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "notify_discord",
+          "args": {
+            "channel": "#on-call",
+            "message": "disk pressure is back on the primary node"
+          }
+        }
+      ],
+      "full": true,
+      "name": true,
+      "ms": 4496,
+      "out_tokens": 522,
+      "status": "ok"
+    },
+    {
+      "id": 34,
+      "cat": "argus_args",
+      "user": "Get the logs from the cloudflared pod in the network namespace, last 100 lines.",
+      "expected": [
+        {
+          "tool": "get_pod_logs",
+          "args": {
+            "namespace": "network",
+            "pod": "cloudflared",
+            "tail": 100
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_pod_logs",
+          "args": {
+            "namespace": "network",
+            "pod": "cloudflared",
+            "tail": 100
+          }
+        }
+      ],
+      "full": true,
+      "name": true,
+      "ms": 1416,
+      "out_tokens": 145,
+      "status": "ok"
+    },
+    {
+      "id": 35,
+      "cat": "argus_disambig",
+      "user": "Is the postgres17-rw database service healthy?",
+      "expected": [
+        {
+          "tool": "check_service_health",
+          "args": {
+            "service": "postgres17-rw",
+            "namespace": "databases"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_incidents",
+          "args": {
+            "status": "firing"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 2236,
+      "out_tokens": 247,
+      "status": "ok"
+    },
+    {
+      "id": 36,
+      "cat": "argus_disambig",
+      "user": "Restart the open-webui deployment.",
+      "expected": [
+        {
+          "tool": "restart_deployment",
+          "args": {
+            "namespace": "services",
+            "name": "open-webui"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_incidents",
+          "args": {
+            "status": "firing"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 3558,
+      "out_tokens": 408,
+      "status": "ok"
+    },
+    {
+      "id": 37,
+      "cat": "argus_no_tool",
+      "user": "What's the difference between a HelmRelease and a Kustomization?",
+      "expected": [],
+      "calls": [],
+      "full": true,
+      "name": false,
+      "ms": 8499,
+      "out_tokens": 1009,
+      "status": "ok"
+    },
+    {
+      "id": 38,
+      "cat": "argus_no_tool",
+      "user": "Summarize what happened in incident 42 earlier.",
+      "expected": [],
+      "calls": [
+        {
+          "name": "get_incident",
+          "args": {
+            "incident_id": "42"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 710,
+      "out_tokens": 60,
+      "status": "ok"
+    },
+    {
+      "id": 39,
+      "cat": "argus_no_tool",
+      "user": "Should I upgrade Talos on all three control-plane nodes at once?",
+      "expected": [],
+      "calls": [
+        {
+          "name": "get_runbook",
+          "args": {
+            "title": "Talos upgrade"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 1886,
+      "out_tokens": 204,
+      "status": "ok"
+    },
+    {
+      "id": 40,
+      "cat": "argus_no_tool",
+      "user": "Write me a short status update for the team that everything is green.",
+      "expected": [],
+      "calls": [],
+      "full": true,
+      "name": false,
+      "ms": 6057,
+      "out_tokens": 711,
+      "status": "ok"
+    }
+  ]
+}
