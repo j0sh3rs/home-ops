@@ -66,7 +66,7 @@ Capability first, latency second; one model, no routing.
 
 | Model | Quant | File | Full | Name | pp512 tok/s | tg128 tok/s | Ctx verified | Notes |
 |---|---|---|---|---|---|---|---|---|
-| Mistral-Small-3.2-24B | Q3_K_M | 10.68 GiB | 28/40 (70.0%) | 29/40 (72.5%) | 1050.42 | 49.14 | 131072 | winner; ~0.4-1s per scenario, one 10s outlier |
+| Mistral-Small-3.2-24B | Q3_K_M | 10.68 GiB | 28/40 (70.0%) | 29/40 (72.5%) | 1050.42 | 49.14 | 32768 | winner; ~0.4-1s per scenario, one 10s outlier |
 | gpt-oss-20b | Q4_K_M (MXFP4) | 12.9 GiB | 24/40 (60.0%) | 27/40 (67.5%) | — | — | 163840 (prod) | current baseline; not re-benched, not a leader |
 | Qwen3.8-27B | UD-Q3_K_XL | 12.23 GiB | 18/40 (45.0%) | 16/40 (40.0%) | 1093.75 | 38.15 | 32768 | below baseline on capability and speed |
 | gemma-4-26B-A4B-it | Q3_K_M | 12.36 GiB | 16/40 (40.0%) | 13/40 (32.5%) | 3060.80 | 138.64 | 32768 | fastest (MoE, 3.8B active), weakest capability |
@@ -102,8 +102,9 @@ Gate scorecard:
   fix is plausible for the namespace/entity hallucinations (domain data the
   model has no access to) — the 90% gate is out of reach for these
   20-27B open models on a domain-specific SRE tool set.
-- Context >= 32k / 128k preferred: Mistral verified serving at **131072**
-  ctx (q8_0 KV, flash-attn, parallel 1, fits 16GB).
+- Context >= 32k / 128k preferred: Mistral verified serving at **32768**
+  ctx (q8_0 KV, flash-attn, parallel 1). 128k does not fit 16 GiB:
+  10.68 GiB weights + ~10.7 GiB q8_0 KV @131072 ≈ 21.4 GiB.
 - Decode >= 40 tok/s: Mistral 49.14 **pass**; Qwen 38.15 near-miss; gemma 138.64.
 - VRAM <= 16GB: all pass (largest file 12.9 GiB).
 
@@ -111,16 +112,19 @@ Gate scorecard:
 
 **Mistral-Small-3.2-24B Q3_K_M on llama.cpp Vulkan**
 (`ghcr.io/mostlygeek/llama-swap:unified-vulkan-2026-11-17`), served at
-`--ctx-size 131072 --flash-attn on --cache-type-k q8_0 --jinja --parallel 1`.
+`--ctx-size 32768 --flash-attn on --cache-type-k q8_0 --jinja --parallel 1`.
 
 - Best capability (70% full / 72.5% name-correct, +10pt over runner-up
-  gpt-oss) and only model clearing the 40 tok/s decode gate at 128k context.
+  gpt-oss) and only model clearing the 40 tok/s decode gate at 32k context.
   It misses the 90% tool-correctness gate — so does every candidate, per the
   scorecard above; the recommendation stands on best-available capability.
-- Smallest file (10.68 GiB) leaves headroom; KV at 128k fits 16GB only at
-  `--parallel 1`, so drop prod's `--parallel 5` (gpt-oss's KV layout allowed
-  it; Mistral's 40-layer GQA would need ~50GB at parallel 5 / 128k).
-- Keep `--parallel 1` (single-operator home-lab); if concurrent sessions are
-  needed, trade down to `--ctx-size 65536 --parallel 2`.
+- Smallest file (10.68 GiB) leaves headroom; KV at 32k is ~2.5 GiB (q8_0
+  K+V: 40 layers x 8 KV heads x 128 dim = 81,920 B/tok), so drop prod's
+  `--parallel 5` (gpt-oss's KV layout allowed it) — 5 slots x 32k would
+  exceed 16 GiB. This is a throughput regression for Hindsight's background
+  caps (5x32k slots -> 1x32k).
+- Keep `--parallel 1` (single-operator home-lab); concurrency would need
+  smaller ctx (2 slots x 32768 ~= 15.7 GiB, borderline untested) —
+  65536 x 2 does not fit.
 - gemma-4-26B-A4B is 3x faster but loses 30 points on tool correctness (40% vs 70%) —
   capability-first per the eval brief.
