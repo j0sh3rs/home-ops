@@ -84,6 +84,12 @@ written against keys/enums that do not exist in `tools.json` (`status: open`,
 `since_hours`, `name`, `id`, `acknowledged`) and were fixed to match the
 schemas; scores above are re-graded offline on the identical captured model
 responses (same grader, corrected expectations) — no re-inference needed.
+Four of the six (#21, #24, #25, #32) are expectation-only fixes; #22 and
+#31 also had their user prompts rewritten because the original prompts
+asked for API capabilities that do not exist (a time filter, an
+acknowledge action) — a stronger intervention than re-scoring. gpt-oss's
++5 (vs +4 for the others) is that model actually answering corrected #31
+correctly, not grader drift.
 
 Gate scorecard:
 
