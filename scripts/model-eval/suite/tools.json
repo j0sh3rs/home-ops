@@ -1,0 +1,201 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "get_state",
+      "description": "Get the current state of a single Home Assistant entity (light, switch, sensor, cover, climate, lock, person, weather, etc.).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "entity_id": { "type": "string", "description": "Full entity id, e.g. light.kitchen" }
+        },
+        "required": ["entity_id"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_entities",
+      "description": "List Home Assistant entities, optionally filtered by domain (light, switch, climate, person, automation, ...).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "domain": { "type": "string", "description": "Optional domain filter, e.g. light" }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "call_service",
+      "description": "Call a Home Assistant service in a domain, e.g. light/turn_on, switch/turn_off, climate/set_temperature, cover/close_cover, vacuum/start, media_player/pause, lock/lock, script/run_script.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "domain": { "type": "string" },
+          "service": { "type": "string" },
+          "data": {
+            "type": "object",
+            "description": "Service data, e.g. {\"entity_id\": \"light.kitchen\", \"brightness\": 127} or {\"entity_id\": \"climate.thermostat\", \"temperature\": 21}"
+          }
+        },
+        "required": ["domain", "service"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_config",
+      "description": "Get the Home Assistant server configuration (version, unit system, location, time zone).",
+      "parameters": { "type": "object", "properties": {} }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_incidents",
+      "description": "List alerting incidents tracked by the argus alert triage agent.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "enum": ["firing", "resolved"] }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_incident",
+      "description": "Get full details for one incident by its id.",
+      "parameters": {
+        "type": "object",
+        "properties": { "incident_id": { "type": "string" } },
+        "required": ["incident_id"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_pod_logs",
+      "description": "Get recent logs for a pod in a namespace.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "namespace": { "type": "string" },
+          "pod": { "type": "string" },
+          "tail": { "type": "integer", "description": "Number of lines from the end (default 100)" }
+        },
+        "required": ["namespace", "pod"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "restart_deployment",
+      "description": "Restart a Kubernetes deployment (rolling restart).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "namespace": { "type": "string" },
+          "name": { "type": "string" }
+        },
+        "required": ["namespace", "name"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "scale_deployment",
+      "description": "Set the replica count of a Kubernetes deployment.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "namespace": { "type": "string" },
+          "name": { "type": "string" },
+          "replicas": { "type": "integer" }
+        },
+        "required": ["namespace", "name", "replicas"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "check_service_health",
+      "description": "Check the readiness/liveness of a Kubernetes service in a namespace.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "namespace": { "type": "string" },
+          "service": { "type": "string" }
+        },
+        "required": ["namespace", "service"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "query_metrics",
+      "description": "Run a PromQL query against the cluster's VictoriaMetrics.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "promql": { "type": "string" },
+          "range_seconds": { "type": "integer", "description": "Range window for range queries" }
+        },
+        "required": ["promql"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "notify_discord",
+      "description": "Send a message to a Discord channel.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "channel": { "type": "string", "description": "Channel name with # prefix, e.g. #home-ops" },
+          "message": { "type": "string" }
+        },
+        "required": ["channel", "message"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "update_incident",
+      "description": "Update the status of an incident (resolve, re-open).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "incident_id": { "type": "string" },
+          "status": { "type": "string", "enum": ["firing", "resolved"] },
+          "note": { "type": "string" }
+        },
+        "required": ["incident_id", "status"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_runbook",
+      "description": "Fetch an ops runbook by title.",
+      "parameters": {
+        "type": "object",
+        "properties": { "title": { "type": "string" } },
+        "required": ["title"]
+      }
+    }
+  }
+]

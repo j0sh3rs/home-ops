@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: model-eval
+  namespace: ai
+  labels:
+    app: model-eval
+    eval: "true"
+spec:
+  nodeSelector:
+    kubernetes.io/hostname: bigboi-jms-01
+  restartPolicy: Never
+  containers:
+    - name: llama
+      image: ghcr.io/mostlygeek/llama-swap:unified-vulkan-2026-11-17
+      imagePullPolicy: IfNotPresent
+      command: ["/bin/sleep", "infinity"]
+      env:
+        - name: GGML_VK_VISIBLE_DEVICES
+          value: "0"
+      resources:
+        limits:
+          amd.com/gpu: "1"
+          cpu: "8"
+          memory: 20Gi
+      volumeMounts:
+        - name: models
+          mountPath: /models
+        - name: work
+          mountPath: /work
+  volumes:
+    - name: models
+      persistentVolumeClaim:
+        claimName: llama-swap
+    - name: work
+      emptyDir:
+        sizeLimit: 5Gi
