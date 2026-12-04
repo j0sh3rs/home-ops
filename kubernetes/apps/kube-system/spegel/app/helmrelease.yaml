@@ -9,6 +9,10 @@ spec:
     kind: OCIRepository
     name: spegel
   interval: 1h
+  timeout: 5m
+  upgrade:
+    remediation:
+      retries: 3
   valuesFrom:
     - kind: ConfigMap
       name: spegel-values

@@ -20,7 +20,10 @@ spec:
     name: traefik-internal
     namespace: network
   interval: 1h
-  timeout: 2m
+  timeout: 5m
+  upgrade:
+    remediation:
+      retries: 3
   values:
     # Secret volume + env mirrored from traefik-external for CrowdSec
     # bouncer API key + TLS certs used by the crowdsec-bouncer plugin.
