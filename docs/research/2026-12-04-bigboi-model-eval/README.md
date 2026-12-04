@@ -62,14 +62,21 @@ Capability first, latency second; one model, no routing.
 Methodology note: the first bench pass ran `llama-bench` while the previous
 `llama-server` was still resident in VRAM, producing garbage decode numbers
 (e.g. 2.96 tok/s for Qwen). All numbers above are from clean benches —
-server killed and verified gone (`pgrep`) before each `llama-bench`.
+server killed and verified gone (`pgrep`) before each `llama-bench`. The
+`latency_ms` fields in `results/qwen3-27b.json` and `results/gemma-26b.json`
+are from that same contaminated window — treat them as upper bounds; the
+gpt-oss-20b and mistral-24b latency data are clean.
 
 Gate scorecard:
 
-- Tool correctness >= 90%: **no model reaches the gate** (best 60%). Suite is
-  strict (exact key names, status enums, free-form strict-equal grading);
-  Mistral's 60% includes key drift (`incident_id` vs `id`) and enum mismatches
-  a function-calling wrapper could normalize.
+- Tool correctness >= 90%: **the gate was unreachable as written.** 7 of 40
+  scenario expectations are unsatisfiable against `tools.json`: #21 expects
+  status `open` (enum is `firing`/`resolved`), #22 `since_hours`, #24 `name`,
+  #25/#31/#32 `id` — keys that do not exist in the schemas (models answering
+  `incident_id`/`title` per schema were marked down), #31 `acknowledged`.
+  Maximum achievable: 33/40 = 82.5%. All models were graded on this same
+  yardstick, so the ranking stands; absolute scores are floors (models were
+  often answering correctly per the actual schema).
 - Context >= 32k / 128k preferred: Mistral verified serving at **131072**
   ctx (q8_0 KV, flash-attn, parallel 1, fits 16GB).
 - Decode >= 40 tok/s: Mistral 49.14 **pass**; Qwen 38.15 near-miss; gemma 138.64.
