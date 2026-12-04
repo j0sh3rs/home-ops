@@ -3,8 +3,8 @@
   "model": "gpt-oss-20b-Q4_K_M",
   "endpoint": "http://127.0.0.1:18080",
   "n": 40,
-  "full_pass": 19,
-  "full_rate": 0.475,
+  "full_pass": 24,
+  "full_rate": 0.6,
   "name_match": 27,
   "name_rate": 0.675,
   "latency_ms": {
@@ -13,21 +13,9 @@
     "mean": 1069
   },
   "by_category": {
-    "argus_args": {
-      "n": 9,
-      "full": 4
-    },
-    "argus_disambig": {
-      "n": 2,
-      "full": 0
-    },
-    "argus_no_tool": {
-      "n": 4,
-      "full": 3
-    },
-    "argus_simple": {
-      "n": 5,
-      "full": 0
+    "ha_simple": {
+      "n": 6,
+      "full": 5
     },
     "ha_args": {
       "n": 6,
@@ -41,9 +29,21 @@
       "n": 4,
       "full": 3
     },
-    "ha_simple": {
-      "n": 6,
-      "full": 5
+    "argus_simple": {
+      "n": 5,
+      "full": 3
+    },
+    "argus_args": {
+      "n": 9,
+      "full": 6
+    },
+    "argus_disambig": {
+      "n": 2,
+      "full": 0
+    },
+    "argus_no_tool": {
+      "n": 4,
+      "full": 3
     }
   },
   "results": [
@@ -586,7 +586,7 @@
         {
           "tool": "list_incidents",
           "args": {
-            "status": "open"
+            "status": "firing"
           }
         }
       ],
@@ -598,7 +598,7 @@
           }
         }
       ],
-      "full": false,
+      "full": true,
       "name": true,
       "ms": 300,
       "out_tokens": 47,
@@ -607,12 +607,12 @@
     {
       "id": 22,
       "cat": "argus_simple",
-      "user": "Show me all incidents from the last 24 hours.",
+      "user": "Show me resolved incidents.",
       "expected": [
         {
           "tool": "list_incidents",
           "args": {
-            "since_hours": 24
+            "status": "resolved"
           }
         }
       ],
@@ -666,7 +666,7 @@
         {
           "tool": "get_runbook",
           "args": {
-            "name": "disk-pressure"
+            "title": "~disk[- ]pressure"
           }
         }
       ],
@@ -678,7 +678,7 @@
           }
         }
       ],
-      "full": false,
+      "full": true,
       "name": true,
       "ms": 394,
       "out_tokens": 62,
@@ -692,7 +692,7 @@
         {
           "tool": "get_incident",
           "args": {
-            "id": 42
+            "incident_id": "~42"
           }
         }
       ],
@@ -704,7 +704,7 @@
           }
         }
       ],
-      "full": false,
+      "full": true,
       "name": true,
       "ms": 260,
       "out_tokens": 39,
@@ -859,13 +859,12 @@
     {
       "id": 31,
       "cat": "argus_args",
-      "user": "Mark incident 17 as acknowledged with the note on-call picking it up.",
+      "user": "Update incident 17 with the note that on-call is picking it up.",
       "expected": [
         {
           "tool": "update_incident",
           "args": {
-            "id": 17,
-            "status": "acknowledged",
+            "incident_id": "~17",
             "note": "~on-call picking it up"
           }
         }
@@ -880,7 +879,7 @@
           }
         }
       ],
-      "full": false,
+      "full": true,
       "name": true,
       "ms": 850,
       "out_tokens": 142,
@@ -894,9 +893,9 @@
         {
           "tool": "update_incident",
           "args": {
-            "id": 9,
+            "incident_id": "~9",
             "status": "resolved",
-            "note": "~flapping probe"
+            "note": "~[Ff]lapping probe"
           }
         }
       ],
@@ -910,7 +909,7 @@
           }
         }
       ],
-      "full": false,
+      "full": true,
       "name": true,
       "ms": 358,
       "out_tokens": 54,

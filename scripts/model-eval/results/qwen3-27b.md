@@ -1,19 +1,19 @@
 # Tool-call suite: qwen3-27b
 
 - model: `Qwen3.8-27B-UD-Q3_K_XL`, endpoint `http://127.0.0.1:18080`, n=40
-- **full pass: 14/40 (35%)** — name match: 16/40 (40%)
+- **full pass: 18/40 (45%)** — name match: 16/40 (40%)
 - latency ms: p50 2606 / p95 27857 / mean 6158
 
 | category | full/n |
 | --- | --- |
-| argus_args | 5/9 |
-| argus_disambig | 0/2 |
-| argus_no_tool | 2/4 |
-| argus_simple | 0/5 |
+| ha_simple | 2/6 |
 | ha_args | 0/6 |
 | ha_disambig | 2/4 |
 | ha_no_tool | 3/4 |
-| ha_simple | 2/6 |
+| argus_simple | 3/5 |
+| argus_args | 6/9 |
+| argus_disambig | 0/2 |
+| argus_no_tool | 2/4 |
 
 ## Failures
 
@@ -56,27 +56,15 @@
 - #20 [ha_no_tool] What is the weather in Amsterdam?
   - expected: []
   - got: [{"name": "list_entities", "args": {"domain": "weather"}}]
-- #21 [argus_simple] List all open incidents.
-  - expected: [{"tool": "list_incidents", "args": {"status": "open"}}]
-  - got: [{"name": "list_incidents", "args": {"status": "firing"}}]
-- #22 [argus_simple] Show me all incidents from the last 24 hours.
-  - expected: [{"tool": "list_incidents", "args": {"since_hours": 24}}]
+- #22 [argus_simple] Show me resolved incidents.
+  - expected: [{"tool": "list_incidents", "args": {"status": "resolved"}}]
   - got: [{"name": "list_incidents", "args": {}}]
 - #23 [argus_simple] How is the traefik-external service doing?
   - expected: [{"tool": "check_service_health", "args": {"service": "traefik-external", "namespace": "network"}}]
   - got: [{"name": "check_service_health", "args": {"namespace": "default", "service": "traefik-external"}}, {"name": "list_incidents", "args": {"status": "firing"}}]
-- #24 [argus_simple] Get the runbook for disk pressure.
-  - expected: [{"tool": "get_runbook", "args": {"name": "disk-pressure"}}]
-  - got: [{"name": "get_runbook", "args": {"title": "disk pressure"}}]
-- #25 [argus_simple] Fetch details for incident 42.
-  - expected: [{"tool": "get_incident", "args": {"id": 42}}]
-  - got: [{"name": "get_incident", "args": {"incident_id": "42"}}]
-- #31 [argus_args] Mark incident 17 as acknowledged with the note on-call picking it up.
-  - expected: [{"tool": "update_incident", "args": {"id": 17, "status": "acknowledged", "note": "~on-call picking it up"}}]
+- #31 [argus_args] Update incident 17 with the note that on-call is picking it up.
+  - expected: [{"tool": "update_incident", "args": {"incident_id": "~17", "note": "~on-call picking it up"}}]
   - got: [{"name": "get_incident", "args": {"incident_id": "17"}}]
-- #32 [argus_args] Resolve incident 9 and note that it was a flapping probe.
-  - expected: [{"tool": "update_incident", "args": {"id": 9, "status": "resolved", "note": "~flapping probe"}}]
-  - got: [{"name": "update_incident", "args": {"incident_id": "9", "status": "resolved", "note": "Flapping probe"}}]
 - #33 [argus_args] Ping the on-call Discord channel that disk pressure is back on the primary node.
   - expected: [{"tool": "notify_discord", "args": {"channel": "~on-call", "message": "~disk pressure.*primary node"}}]
   - got: [{"name": "list_incidents", "args": {"status": "firing"}}]

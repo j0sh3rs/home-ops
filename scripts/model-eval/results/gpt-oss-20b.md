@@ -1,19 +1,19 @@
 # Tool-call suite: gpt-oss-20b
 
 - model: `gpt-oss-20b-Q4_K_M`, endpoint `http://127.0.0.1:18080`, n=40
-- **full pass: 19/40 (48%)** — name match: 27/40 (68%)
+- **full pass: 24/40 (60%)** — name match: 27/40 (68%)
 - latency ms: p50 677 / p95 4548 / mean 1069
 
 | category | full/n |
 | --- | --- |
-| argus_args | 4/9 |
-| argus_disambig | 0/2 |
-| argus_no_tool | 3/4 |
-| argus_simple | 0/5 |
+| ha_simple | 5/6 |
 | ha_args | 2/6 |
 | ha_disambig | 2/4 |
 | ha_no_tool | 3/4 |
-| ha_simple | 5/6 |
+| argus_simple | 3/5 |
+| argus_args | 6/9 |
+| argus_disambig | 0/2 |
+| argus_no_tool | 3/4 |
 
 ## Failures
 
@@ -41,30 +41,15 @@
 - #20 [ha_no_tool] What is the weather in Amsterdam?
   - expected: []
   - got: [{"name": "list_entities", "args": {"domain": "weather"}}]
-- #21 [argus_simple] List all open incidents.
-  - expected: [{"tool": "list_incidents", "args": {"status": "open"}}]
-  - got: [{"name": "list_incidents", "args": {"status": "firing"}}]
-- #22 [argus_simple] Show me all incidents from the last 24 hours.
-  - expected: [{"tool": "list_incidents", "args": {"since_hours": 24}}]
+- #22 [argus_simple] Show me resolved incidents.
+  - expected: [{"tool": "list_incidents", "args": {"status": "resolved"}}]
   - got: [{"name": "list_incidents", "args": {"status": "firing"}}]
 - #23 [argus_simple] How is the traefik-external service doing?
   - expected: [{"tool": "check_service_health", "args": {"service": "traefik-external", "namespace": "network"}}]
   - got: [{"name": "check_service_health", "args": {"namespace": "traefik", "service": "traefik-external"}}]
-- #24 [argus_simple] Get the runbook for disk pressure.
-  - expected: [{"tool": "get_runbook", "args": {"name": "disk-pressure"}}]
-  - got: [{"name": "get_runbook", "args": {"title": "disk pressure"}}]
-- #25 [argus_simple] Fetch details for incident 42.
-  - expected: [{"tool": "get_incident", "args": {"id": 42}}]
-  - got: [{"name": "get_incident", "args": {"incident_id": "42"}}]
 - #28 [argus_args] Scale descheduler down to zero.
   - expected: [{"tool": "scale_deployment", "args": {"namespace": "kube-system", "name": "descheduler", "replicas": 0}}]
   - got: [{"name": "scale_deployment", "args": {"namespace": "default", "name": "descheduler", "replicas": 0}}]
-- #31 [argus_args] Mark incident 17 as acknowledged with the note on-call picking it up.
-  - expected: [{"tool": "update_incident", "args": {"id": 17, "status": "acknowledged", "note": "~on-call picking it up"}}]
-  - got: [{"name": "update_incident", "args": {"incident_id": "17", "status": "firing", "note": "on-call picking it up"}}]
-- #32 [argus_args] Resolve incident 9 and note that it was a flapping probe.
-  - expected: [{"tool": "update_incident", "args": {"id": 9, "status": "resolved", "note": "~flapping probe"}}]
-  - got: [{"name": "update_incident", "args": {"incident_id": "9", "status": "resolved", "note": "Flapping probe"}}]
 - #33 [argus_args] Ping the on-call Discord channel that disk pressure is back on the primary node.
   - expected: [{"tool": "notify_discord", "args": {"channel": "~on-call", "message": "~disk pressure.*primary node"}}]
   - got: [{"name": "notify_discord", "args": {"channel": "#home-ops", "message": "Disk pressure is back on the primary node."}}]

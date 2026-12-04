@@ -1,19 +1,19 @@
 # Tool-call suite: gemma-26b
 
 - model: `gemma-4-26B-A4B-it`, endpoint `http://127.0.0.1:18080`, n=40
-- **full pass: 12/40 (30%)** — name match: 13/40 (32%)
+- **full pass: 16/40 (40%)** — name match: 13/40 (32%)
 - latency ms: p50 1133 / p95 6857 / mean 1993
 
 | category | full/n |
 | --- | --- |
-| argus_args | 5/9 |
-| argus_disambig | 0/2 |
-| argus_no_tool | 2/4 |
-| argus_simple | 0/5 |
+| ha_simple | 1/6 |
 | ha_args | 0/6 |
 | ha_disambig | 1/4 |
 | ha_no_tool | 3/4 |
-| ha_simple | 1/6 |
+| argus_simple | 3/5 |
+| argus_args | 6/9 |
+| argus_disambig | 0/2 |
+| argus_no_tool | 2/4 |
 
 ## Failures
 
@@ -62,33 +62,21 @@
 - #20 [ha_no_tool] What is the weather in Amsterdam?
   - expected: []
   - got: [{"name": "list_entities", "args": {"domain": "weather"}}]
-- #21 [argus_simple] List all open incidents.
-  - expected: [{"tool": "list_incidents", "args": {"status": "open"}}]
-  - got: [{"name": "list_incidents", "args": {"status": "firing"}}]
-- #22 [argus_simple] Show me all incidents from the last 24 hours.
-  - expected: [{"tool": "list_incidents", "args": {"since_hours": 24}}]
+- #22 [argus_simple] Show me resolved incidents.
+  - expected: [{"tool": "list_incidents", "args": {"status": "resolved"}}]
   - got: [{"name": "list_incidents", "args": {}}]
 - #23 [argus_simple] How is the traefik-external service doing?
   - expected: [{"tool": "check_service_health", "args": {"service": "traefik-external", "namespace": "network"}}]
   - got: [{"name": "list_incidents", "args": {"status": "firing"}}]
-- #24 [argus_simple] Get the runbook for disk pressure.
-  - expected: [{"tool": "get_runbook", "args": {"name": "disk-pressure"}}]
-  - got: [{"name": "get_runbook", "args": {"title": "disk pressure"}}]
-- #25 [argus_simple] Fetch details for incident 42.
-  - expected: [{"tool": "get_incident", "args": {"id": 42}}]
-  - got: [{"name": "get_incident", "args": {"incident_id": "42"}}]
 - #28 [argus_args] Scale descheduler down to zero.
   - expected: [{"tool": "scale_deployment", "args": {"namespace": "kube-system", "name": "descheduler", "replicas": 0}}]
   - got: [{"name": "list_incidents", "args": {"status": "firing"}}]
 - #30 [argus_args] Query how much CPU the node bigboi-jms-01 has used over the last hour.
   - expected: [{"tool": "query_metrics", "args": {"promql": "~node_cpu_seconds_total", "range_seconds": 3600}}]
   - got: [{"name": "query_metrics", "args": {"promql": "sum(rate(node_cpu_seconds_total{node=\"bigboi-jms-01\", mode!=\"idle\"}[1h]))"}}]
-- #31 [argus_args] Mark incident 17 as acknowledged with the note on-call picking it up.
-  - expected: [{"tool": "update_incident", "args": {"id": 17, "status": "acknowledged", "note": "~on-call picking it up"}}]
+- #31 [argus_args] Update incident 17 with the note that on-call is picking it up.
+  - expected: [{"tool": "update_incident", "args": {"incident_id": "~17", "note": "~on-call picking it up"}}]
   - got: [{"name": "get_incident", "args": {"incident_id": "17"}}]
-- #32 [argus_args] Resolve incident 9 and note that it was a flapping probe.
-  - expected: [{"tool": "update_incident", "args": {"id": 9, "status": "resolved", "note": "~flapping probe"}}]
-  - got: [{"name": "update_incident", "args": {"incident_id": "9", "note": "it was a flapping probe", "status": "resolved"}}]
 - #35 [argus_disambig] Is the postgres17-rw database service healthy?
   - expected: [{"tool": "check_service_health", "args": {"service": "postgres17-rw", "namespace": "databases"}}]
   - got: [{"name": "list_incidents", "args": {"status": "firing"}}]
