@@ -1,0 +1,1604 @@
+Defaulted container "whichllm" out of: whichllm, k8tz (init)
+===========================================
+  whichllm probe — bigboi-jms-01
+  GPU: Radeon RX 9070 XT (16 GiB, 640 GB/s)
+===========================================
+
+=== Hardware Detection (best-effort) ===
+   Building dbgpu==2025.12
+Downloading pydantic-core (2.2MiB)
+Downloading pygments (1.2MiB)
+Downloading rapidfuzz (3.0MiB)
+ Downloaded pygments
+ Downloaded pydantic-core
+ Downloaded rapidfuzz
+      Built dbgpu==2025.12
+Installed 25 packages in 92ms
+
+
+╭─────────────────────────────── Hardware Info ────────────────────────────────╮
+│ GPU 0: AMD Graphics — 15.9 GB — BW: N/A                                      │
+│ CPU: AMD Ryzen 9 5950X 16-Core Processor — 16 cores (AVX2)                   │
+│ RAM: 31.2 GB (21.6 GB free) — BW: 51 GB/s (assumed DDR4-3200, 128-bit,       │
+│ assumed, measured 48 GB/s)                                                   │
+│ Disk free: 496.3 GB                                                          │
+│ OS: linux                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+=== Top 20 General ===
+
+## Recommended Models
+
+| # | Model | Params | Quant | Fit | VRAM | Speed | Context | Published | Score | License |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Qwen/Qwen3.8-27B | 27.8B | Q3_K_M | Full GPU | 14.6 GB | 36.6 tok/s ~ | 256k→12k | 2026-08-05 | 86.1 | apache-2.0 |
+| 2 | [google/gemma-4-26B-A4B-it](https://huggingface.co/AtomicChat/gemma-4-26B-A4B-it-GGUF) | 25.8B (3.8Ba) | Q3_K_M | Full GPU | 13.1 GB | 132.3 tok/s ~ | 256k→97k | 2026-03-11 | 72.5 | apache-2.0 |
+| 3 | [openai/gpt-oss-20b](https://huggingface.co/unsloth/gpt-oss-20b-GGUF) | 20.9B (3.6Ba) | Q5_K_M | Full GPU | 14.9 GB | 100.9 tok/s ~ | 128k→14k | 2025-08-04 | 68.9 | apache-2.0 |
+| 4 | [Xylolabs/gemma-4-12B-GGUF](https://huggingface.co/Xylolabs/gemma-4-12B-GGUF) | 11.9B | Q8_0 | Full GPU | 12.9 GB | 39.8 tok/s ~ | 256k→133k | 2026-12-04 | 68.7 | apache-2.0 |
+| 5 | mistralai/Mistral-Small-3.2-24B-Instruct-2506 | 24.0B | Q3_K_M | Full GPU | 12.6 GB | 41.7 tok/s ~ | 128k→20k | 2025-06-19 | 67.9 | apache-2.0 |
+| 6 | [google/gemma-3-27b-it](https://huggingface.co/MaziyarPanahi/gemma-3-27b-it-GGUF) | 27.4B | Q3_K_M | Full GPU | 13.8 GB | 37.0 tok/s ~ | ?→82k | 2025-03-01 | 66.1 | gemma |
+| 7 | Qwen/Qwen3.5-9B | 9.7B | Q8_0 | Full GPU | 10.6 GB | 48.0 tok/s ~ | 256k→141k | 2026-02-27 | 65.4 | apache-2.0 |
+| 8 | [microsoft/phi-4](https://huggingface.co/MaziyarPanahi/phi-4-GGUF) | 14.7B | Q6_K | Full GPU | 12.7 GB | 41.7 tok/s ~ | 16k | 2024-12-11 | 61.5 | mit |
+| 9 | mistralai/Devstral-Small-2505 | 23.6B | Q4_K_M | Full GPU | 15.1 GB | 34.9 tok/s ~ | 128k→4k | 2025-05-12 | 61.2 | apache-2.0 |
+| 10 | [Qwen/Qwen3-14B](https://huggingface.co/Qwen/Qwen3-14B-GGUF) | 14.8B | Q6_K | Full GPU | 12.7 GB | 41.4 tok/s ~ | 40k→20k | 2025-04-27 | 60.5 | apache-2.0 |
+| 11 | [ibm-granite/granite-4.2-8b](https://huggingface.co/Xylolabs/granite-4.2-8b-GGUF) | 8.8B | Q8_0 | Full GPU | 10.0 GB | 52.2 tok/s ~ | 128k→36k | 2026-08-07 | 60.0 | apache-2.0 |
+| 12 | mistralai/Codestral-22B-v0.1 | 22.2B | Q4_K_M | Full GPU | 14.5 GB | 36.8 tok/s ~ | 32k→6k | 2024-05-29 | 56.3 | other |
+| 13 | [deepseek-ai/DeepSeek-R1-Distill-Qwen-14B](https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF) | 14.8B | Q6_K | Full GPU | 12.8 GB | 41.4 tok/s ~ | 128k→16k | 2025-01-20 | 54.8 | mit |
+| 14 | nvidia/NVIDIA-Nemotron-Nano-9B-v2 | 8.9B | Q8_0 | Full GPU | 10.4 GB | 51.7 tok/s ~ | 128k→25k | 2025-08-12 | 51.1 | other |
+| 15 | [google/gemma-2-9b-it](https://huggingface.co/bartowski/gemma-2-9b-it-GGUF) | 9.2B | Q8_0 | Full GPU | 11.2 GB | 49.9 tok/s ~ | 8k | 2024-06-24 | 50.3 | gemma |
+| 16 | deepseek-ai/DeepSeek-R1-Distill-Llama-8B | 8.0B | Q8_0 | Full GPU | 9.1 GB | 56.4 tok/s ~ | 128k→51k | 2025-01-20 | 50.0 | mit |
+| 17 | meta-llama/Llama-3.1-8B-Instruct | 8.0B | Q8_0 | Full GPU | 9.1 GB | 56.4 tok/s ~ | 128k→51k | 2024-07-18 | 49.9 | llama3.1 |
+| 18 | [LiquidAI/LFM2.5-8B-A1B-GGUF](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF) | 8.5B (1.0Ba) | Q8_0 | Full GPU | 9.1 GB | 199.7 tok/s ~ | 125k | 2026-05-24 | 48.5 | other |
+| 19 | [unsloth/GLM-4.7-Flash-GGUF](https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF) | 29.9B (12.0Ba) | Q3_K_M | Full GPU | 15.0 GB | 41.9 tok/s ~ | 198k→6k | 2026-01-20 | 51.6 ~ | mit |
+| 20 | [yuxinlu1/gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2-GGUF](https://huggingface.co/yuxinlu1/gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2-GGUF) | 11.9B | Q8_0 | Full GPU | 12.9 GB | 39.8 tok/s ~ | 256k→133k | 2026-06-19 | 50.6 ~ | apache-2.0 |
+
+=== Top 10 Coding Profile ===
+
+## Recommended Models
+
+| # | Model | Params | Quant | Fit | VRAM | Speed | Context | Published | Score | License |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | [Qwen/Qwen3.8-27B](https://huggingface.co/bartowski/Qwen3.8-27B-GGUF) | 27.8B | Q3_K_M | Full GPU | 14.2 GB | 37.8 tok/s | 256k→19k | 2026-08-05 | 86.2 | apache-2.0 |
+| 2 | [google/gemma-4-26B-A4B-it](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF) | 25.8B (3.8Ba) | Q3_K_M | Full GPU | 13.0 GB | 134.1 tok/s ~ | 256k→105k | 2026-03-11 | 72.8 | apache-2.0 |
+| 3 | [openai/gpt-oss-20b](https://huggingface.co/unsloth/gpt-oss-20b-GGUF) | 20.9B (3.6Ba) | Q8_0 | Full GPU | 12.2 GB | 108.5 tok/s ~ | 128k→121k | 2025-08-04 | 71.0 | apache-2.0 |
+| 4 | [Qwen/Qwen3.6-35B-A3B](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF) | 36.0B (3.0Ba) | Q5_K_M | GPU+RAM | 25.9 GB | 30.5 tok/s ? | 256k | 2026-04-15 | 70.1 | apache-2.0 |
+| 5 | [unsloth/gemma-4-12b-it-GGUF](https://huggingface.co/unsloth/gemma-4-12b-it-GGUF) | 11.9B | Q8_0 | Full GPU | 12.9 GB | 39.8 tok/s | 256k→132k | 2026-05-29 | 69.0 | apache-2.0 |
+| 6 | [zai-org/GLM-4.7-Flash](https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF) | 31.2B (12.0Ba) | Q3_K_M | Full GPU | 14.7 GB | 44.8 tok/s ~ | 198k→12k | 2026-01-19 | 68.3 | mit |
+| 7 | [Xylolabs/gemma-4-12B-GGUF](https://huggingface.co/Xylolabs/gemma-4-12B-GGUF) | 11.9B | Q8_0 | Full GPU | 12.9 GB | 39.8 tok/s | 256k→132k | 2026-12-04 | 68.0 | apache-2.0 |
+| 8 | mistralai/Mistral-Small-3.2-24B-Instruct-2506 | 24.0B | Q3_K_M | Full GPU | 12.6 GB | 41.7 tok/s ~ | 128k→20k | 2025-06-19 | 67.9 | apache-2.0 |
+| 9 | [Qwen/Qwen3-Coder-Next](https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF) | 79.7B (3.0Ba) | Q3_K_M | GPU+RAM | 37.4 GB | 29.8 tok/s ? | 256k→148k | 2026-01-30 | 67.0 | apache-2.0 |
+| 10 | [google/gemma-4-31B-it](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF) | 31.3B | Q3_K_M | Partial | 15.7 GB | 22.3 tok/s ? | 256k | 2026-03-11 | 66.5 | apache-2.0 |
+
+Run #1 with llama.cpp:
+
+```bash
+llama-server -hf bartowski/Qwen3.8-27B-GGUF:Q3_K_M -c 4096 -ngl 99 -fa on
+```
+
+=== JSON Dump (top 20) ===
+
+{
+  "hardware": {
+    "gpus": [
+      {
+        "name": "Radeon RX 9070 XT (simulated)",
+        "vendor": "amd",
+        "vram_bytes": 17179869184,
+        "usable_vram_bytes": 16320875725,
+        "memory_bandwidth_gbps": 644.6,
+        "shared_memory": false,
+        "pcie_generation": null,
+        "pcie_lanes": null,
+        "detected_by": null
+      }
+    ],
+    "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+    "cpu_cores": 16,
+    "ram_bytes": 33534652416,
+    "ram_available_bytes": 23280857088,
+    "ram_budget_bytes": null,
+    "ram_bandwidth_gbps": 51.2,
+    "ram_bandwidth_source": "default",
+    "ram_bandwidth_measured_gbps": null,
+    "disk_free_bytes": 532718862336,
+    "budget_notes": [
+      "VRAM headroom: 819 MB reserved per GPU"
+    ],
+    "os": "linux"
+  },
+  "models": [
+    {
+      "rank": 1,
+      "model_id": "Qwen/Qwen3.8-27B",
+      "artifact_repo_id": "bartowski/Qwen3.8-27B-GGUF",
+      "artifact_filename": "Qwen3.8-27B-Q3_K_M.gguf",
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 27781427952,
+      "published_at": "2026-08-05T08:22:59.000Z",
+      "downloads": 4634656,
+      "quant_type": "Q3_K_M",
+      "file_size_bytes": 13404051168,
+      "vram_required_bytes": 15237873639,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 37.78210240825376,
+      "speed_confidence": "high",
+      "speed_range_tok_per_sec": [
+        28.3,
+        49.1
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "Published llama.cpp runs on GPUs of this kind land close to this estimate, with every layer on the GPU."
+      ],
+      "quality_score": 86.19,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [
+        "Qwen/Qwen3.6-27B",
+        "Qwen/Qwen3.5-27B",
+        "Qwen/Qwen3-32B",
+        "Qwen/QwQ-32B",
+        "Qwen/Qwen2.5-32B-Instruct",
+        "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-NEO-MAX-MTP-GGUF"
+      ],
+      "fit_type": "full_gpu",
+      "context_length": 262144,
+      "max_context_tokens": 19456,
+      "placement": {
+        "kind": "gpu",
+        "gpu_weight_bytes": 13404051168,
+        "cpu_weight_bytes": 0,
+        "n_cpu_moe": null,
+        "n_gpu_layers": 64,
+        "num_layers": 64,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "lemonade",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": {
+        "gguf_repo": "bartowski/Qwen3.8-27B-GGUF",
+        "quant": "Q3_K_M",
+        "llama_cpp": "llama-server -hf bartowski/Qwen3.8-27B-GGUF:Q3_K_M -c 4096 -ngl 99 -fa on",
+        "lm_studio": "GPU Offload: max",
+        "ollama": "ollama run hf.co/bartowski/Qwen3.8-27B-GGUF:Q3_K_M",
+        "notes": [],
+        "engine": "llama.cpp",
+        "command": "llama-server -hf bartowski/Qwen3.8-27B-GGUF:Q3_K_M -c 4096 -ngl 99 -fa on"
+      },
+      "can_run": true,
+      "warnings": [],
+      "license": "apache-2.0"
+    },
+    {
+      "rank": 2,
+      "model_id": "google/gemma-4-26B-A4B-it",
+      "artifact_repo_id": "unsloth/gemma-4-26B-A4B-it-GGUF",
+      "artifact_filename": "gemma-4-26B-A4B-it-UD-Q3_K_M.gguf",
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 25805936206,
+      "published_at": "2026-03-11T21:25:57.000Z",
+      "downloads": 4009658,
+      "quant_type": "Q3_K_M",
+      "file_size_bytes": 12728497888,
+      "vram_required_bytes": 13940158530,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 134.1262480387936,
+      "speed_confidence": "medium",
+      "speed_range_tok_per_sec": [
+        80.5,
+        214.6
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "MoE speed uses active parameters plus a bandwidth-scaled dispatch/read floor."
+      ],
+      "quality_score": 72.54,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [],
+      "fit_type": "full_gpu",
+      "context_length": 262144,
+      "max_context_tokens": 107520,
+      "placement": {
+        "kind": "gpu",
+        "gpu_weight_bytes": 12728497888,
+        "cpu_weight_bytes": 0,
+        "n_cpu_moe": null,
+        "n_gpu_layers": 30,
+        "num_layers": 30,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "lemonade",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": {
+        "gguf_repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+        "quant": "Q3_K_M",
+        "llama_cpp": "llama-server -hf unsloth/gemma-4-26B-A4B-it-GGUF:Q3_K_M -c 4096 -ngl 99 -fa on",
+        "lm_studio": "GPU Offload: max",
+        "ollama": "ollama run hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:Q3_K_M",
+        "notes": [],
+        "engine": "llama.cpp",
+        "command": "llama-server -hf unsloth/gemma-4-26B-A4B-it-GGUF:Q3_K_M -c 4096 -ngl 99 -fa on"
+      },
+      "can_run": true,
+      "warnings": [],
+      "license": "apache-2.0"
+    },
+    {
+      "rank": 3,
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "artifact_repo_id": "unsloth/Qwen3.6-35B-A3B-GGUF",
+      "artifact_filename": "Qwen3.6-35B-A3B-UD-Q5_K_M.gguf",
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 35951822704,
+      "published_at": "2026-04-15T05:59:19.000Z",
+      "downloads": 2994542,
+      "quant_type": "Q5_K_M",
+      "file_size_bytes": 26456194016,
+      "vram_required_bytes": 27823053043,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 30.547542594800575,
+      "speed_confidence": "low",
+      "speed_range_tok_per_sec": [
+        10.7,
+        61.1
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "MoE experts in system RAM run on the CPU; speed depends on RAM bandwidth (estimated here; set --ram-bandwidth).",
+        "MoE speed uses active parameters plus a bandwidth-scaled dispatch/read floor."
+      ],
+      "quality_score": 70.33,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [
+        "Qwen/Qwen3.5-35B-A3B",
+        "Qwen/Qwen3-30B-A3B",
+        "Qwen/Qwen3-30B-A3B-Instruct-2507"
+      ],
+      "fit_type": "partial_offload",
+      "context_length": 262144,
+      "max_context_tokens": 262144,
+      "placement": {
+        "kind": "expert_offload",
+        "gpu_weight_bytes": 14604031922,
+        "cpu_weight_bytes": 11852162094,
+        "n_cpu_moe": 20,
+        "n_gpu_layers": 40,
+        "num_layers": 40,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [
+        {
+          "engine": "strata",
+          "pack": "Unsloth UD-Q4_K_XL",
+          "command": "strata launch --family qwen36 --model UD-Q4_K_XL",
+          "docs_tok_per_sec": 59.7,
+          "docs_hardware": "RTX 3060 12 GB, most experts on the CPU"
+        },
+        {
+          "engine": "colibri",
+          "pack": "colibri int4",
+          "command": "./start-here.sh --model qwen36-35b",
+          "docs_tok_per_sec": null,
+          "docs_hardware": null
+        }
+      ],
+      "recipe": {
+        "gguf_repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+        "quant": "Q5_K_M",
+        "llama_cpp": "llama-server -hf unsloth/Qwen3.6-35B-A3B-GGUF:Q5_K_M -c 4096 -ngl 99 --n-cpu-moe 20 -fa on",
+        "lm_studio": "GPU Offload: max, Number of layers for which to force MoE weights onto CPU: 20",
+        "ollama": "ollama run hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:Q5_K_M",
+        "notes": [
+          "Ollama picks its own GPU/CPU split, so its speed can differ from this estimate."
+        ],
+        "engine": "llama.cpp",
+        "command": "llama-server -hf unsloth/Qwen3.6-35B-A3B-GGUF:Q5_K_M -c 4096 -ngl 99 --n-cpu-moe 20 -fa on"
+      },
+      "can_run": true,
+      "warnings": [
+        "MoE experts of 20/40 layers stay in system RAM (llama.cpp --n-cpu-moe 20)"
+      ],
+      "license": "apache-2.0"
+    },
+    {
+      "rank": 4,
+      "model_id": "openai/gpt-oss-20b",
+      "artifact_repo_id": "unsloth/gpt-oss-20b-GGUF",
+      "artifact_filename": "gpt-oss-20b-Q8_0.gguf",
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 20914757184,
+      "published_at": "2025-08-04T22:33:29.000Z",
+      "downloads": 5330788,
+      "quant_type": "Q8_0",
+      "file_size_bytes": 12109567168,
+      "vram_required_bytes": 13082523763,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 108.54732449497772,
+      "speed_confidence": "medium",
+      "speed_range_tok_per_sec": [
+        65.1,
+        173.7
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "MoE speed uses active parameters plus a bandwidth-scaled dispatch/read floor."
+      ],
+      "quality_score": 70.02,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [
+        "openai/gpt-oss-safeguard-20b"
+      ],
+      "fit_type": "full_gpu",
+      "context_length": 131072,
+      "max_context_tokens": 123904,
+      "placement": {
+        "kind": "gpu",
+        "gpu_weight_bytes": 12109567168,
+        "cpu_weight_bytes": 0,
+        "n_cpu_moe": null,
+        "n_gpu_layers": 24,
+        "num_layers": 24,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "lemonade",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": {
+        "gguf_repo": "unsloth/gpt-oss-20b-GGUF",
+        "quant": "Q8_0",
+        "llama_cpp": "llama-server -hf unsloth/gpt-oss-20b-GGUF:Q8_0 -c 4096 -ngl 99 -fa on",
+        "lm_studio": "GPU Offload: max",
+        "ollama": "ollama run hf.co/unsloth/gpt-oss-20b-GGUF:Q8_0",
+        "notes": [],
+        "engine": "llama.cpp",
+        "command": "llama-server -hf unsloth/gpt-oss-20b-GGUF:Q8_0 -c 4096 -ngl 99 -fa on"
+      },
+      "can_run": true,
+      "warnings": [],
+      "license": "apache-2.0"
+    },
+    {
+      "rank": 5,
+      "model_id": "unsloth/gemma-4-12b-it-GGUF",
+      "artifact_repo_id": "unsloth/gemma-4-12b-it-GGUF",
+      "artifact_filename": "gemma-4-12b-it-Q8_0.gguf",
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 11907350576,
+      "published_at": "2026-05-29T11:25:59.000Z",
+      "downloads": 2157184,
+      "quant_type": "Q8_0",
+      "file_size_bytes": 12669647680,
+      "vram_required_bytes": 13851374369,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 39.76316286874261,
+      "speed_confidence": "high",
+      "speed_range_tok_per_sec": [
+        29.8,
+        51.7
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "Published llama.cpp runs on GPUs of this kind land close to this estimate, with every layer on the GPU."
+      ],
+      "quality_score": 69.71,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [
+        "google/gemma-3-12b-it",
+        "unsloth/gemma-3-12b-it-qat-GGUF"
+      ],
+      "fit_type": "full_gpu",
+      "context_length": 262144,
+      "max_context_tokens": 135168,
+      "placement": {
+        "kind": "gpu",
+        "gpu_weight_bytes": 12669647680,
+        "cpu_weight_bytes": 0,
+        "n_cpu_moe": null,
+        "n_gpu_layers": 48,
+        "num_layers": 48,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "lemonade",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": {
+        "gguf_repo": "unsloth/gemma-4-12b-it-GGUF",
+        "quant": "Q8_0",
+        "llama_cpp": "llama-server -hf unsloth/gemma-4-12b-it-GGUF:Q8_0 -c 4096 -ngl 99 -fa on",
+        "lm_studio": "GPU Offload: max",
+        "ollama": "ollama run hf.co/unsloth/gemma-4-12b-it-GGUF:Q8_0",
+        "notes": [],
+        "engine": "llama.cpp",
+        "command": "llama-server -hf unsloth/gemma-4-12b-it-GGUF:Q8_0 -c 4096 -ngl 99 -fa on"
+      },
+      "can_run": true,
+      "warnings": [],
+      "license": "apache-2.0"
+    },
+    {
+      "rank": 6,
+      "model_id": "Xylolabs/gemma-4-12B-GGUF",
+      "artifact_repo_id": "Xylolabs/gemma-4-12B-GGUF",
+      "artifact_filename": "gemma-4-12B-Q8_0.gguf",
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 11907350576,
+      "published_at": "2026-12-04T02:36:14.000Z",
+      "downloads": 0,
+      "quant_type": "Q8_0",
+      "file_size_bytes": 12669623264,
+      "vram_required_bytes": 13851349953,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 39.763232184675694,
+      "speed_confidence": "high",
+      "speed_range_tok_per_sec": [
+        29.8,
+        51.7
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "Published llama.cpp runs on GPUs of this kind land close to this estimate, with every layer on the GPU."
+      ],
+      "quality_score": 68.71,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [],
+      "fit_type": "full_gpu",
+      "context_length": 262144,
+      "max_context_tokens": 135168,
+      "placement": {
+        "kind": "gpu",
+        "gpu_weight_bytes": 12669623264,
+        "cpu_weight_bytes": 0,
+        "n_cpu_moe": null,
+        "n_gpu_layers": 48,
+        "num_layers": 48,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "lemonade",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": {
+        "gguf_repo": "Xylolabs/gemma-4-12B-GGUF",
+        "quant": "Q8_0",
+        "llama_cpp": "llama-server -hf Xylolabs/gemma-4-12B-GGUF:Q8_0 -c 4096 -ngl 99 -fa on",
+        "lm_studio": "GPU Offload: max",
+        "ollama": "ollama run hf.co/Xylolabs/gemma-4-12B-GGUF:Q8_0",
+        "notes": [],
+        "engine": "llama.cpp",
+        "command": "llama-server -hf Xylolabs/gemma-4-12B-GGUF:Q8_0 -c 4096 -ngl 99 -fa on"
+      },
+      "can_run": true,
+      "warnings": [],
+      "license": "apache-2.0"
+    },
+    {
+      "rank": 7,
+      "model_id": "zai-org/GLM-4.7-Flash",
+      "artifact_repo_id": "unsloth/GLM-4.7-Flash-GGUF",
+      "artifact_filename": "GLM-4.7-Flash-Q3_K_M.gguf",
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 31221488576,
+      "published_at": "2026-01-19T06:28:10.000Z",
+      "downloads": 1014305,
+      "quant_type": "Q3_K_M",
+      "file_size_bytes": 14614624608,
+      "vram_required_bytes": 15808613317,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 44.75479818789692,
+      "speed_confidence": "medium",
+      "speed_range_tok_per_sec": [
+        26.9,
+        71.6
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "MoE speed uses active parameters plus a bandwidth-scaled dispatch/read floor."
+      ],
+      "quality_score": 68.34,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [],
+      "fit_type": "full_gpu",
+      "context_length": 202752,
+      "max_context_tokens": 12288,
+      "placement": {
+        "kind": "gpu",
+        "gpu_weight_bytes": 14614624608,
+        "cpu_weight_bytes": 0,
+        "n_cpu_moe": null,
+        "n_gpu_layers": 47,
+        "num_layers": 47,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "lemonade",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": {
+        "gguf_repo": "unsloth/GLM-4.7-Flash-GGUF",
+        "quant": "Q3_K_M",
+        "llama_cpp": "llama-server -hf unsloth/GLM-4.7-Flash-GGUF:Q3_K_M -c 4096 -ngl 99 -fa on",
+        "lm_studio": "GPU Offload: max",
+        "ollama": "ollama run hf.co/unsloth/GLM-4.7-Flash-GGUF:Q3_K_M",
+        "notes": [],
+        "engine": "llama.cpp",
+        "command": "llama-server -hf unsloth/GLM-4.7-Flash-GGUF:Q3_K_M -c 4096 -ngl 99 -fa on"
+      },
+      "can_run": true,
+      "warnings": [],
+      "license": "mit"
+    },
+    {
+      "rank": 8,
+      "model_id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+      "artifact_repo_id": null,
+      "artifact_filename": null,
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 24011361280,
+      "published_at": "2025-06-19T17:41:13.000Z",
+      "downloads": 112298,
+      "quant_type": "Q3_K_M",
+      "file_size_bytes": 12005680640,
+      "vram_required_bytes": 13576882892,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 41.741935917127236,
+      "speed_confidence": "medium",
+      "speed_range_tok_per_sec": [
+        25.0,
+        66.8
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "Published llama.cpp runs on GPUs of this kind land close to this estimate, with every layer on the GPU.",
+        "This is a synthetic GGUF estimate for an official repo, not a measured GGUF file."
+      ],
+      "quality_score": 67.92,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [
+        "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+        "MaziyarPanahi/Mistral-Small-Instruct-2409-GGUF",
+        "MaziyarPanahi/Mistral-Small-24B-Instruct-2501-GGUF",
+        "MaziyarPanahi/mistral-small-3.1-24b-instruct-2503-hf-GGUF"
+      ],
+      "fit_type": "full_gpu",
+      "context_length": 131072,
+      "max_context_tokens": 20480,
+      "placement": {
+        "kind": "gpu",
+        "gpu_weight_bytes": 12005680640,
+        "cpu_weight_bytes": 0,
+        "n_cpu_moe": null,
+        "n_gpu_layers": 40,
+        "num_layers": 40,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "lemonade",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": null,
+      "can_run": true,
+      "warnings": [],
+      "license": "apache-2.0"
+    },
+    {
+      "rank": 9,
+      "model_id": "Qwen/Qwen3.5-9B",
+      "artifact_repo_id": "unsloth/Qwen3.5-9B-GGUF",
+      "artifact_filename": "Qwen3.5-9B-Q8_0.gguf",
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 9653104368,
+      "published_at": "2026-02-27T12:58:26.000Z",
+      "downloads": 5354462,
+      "quant_type": "Q8_0",
+      "file_size_bytes": 9527502048,
+      "vram_required_bytes": 10629014595,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 51.26352972049836,
+      "speed_confidence": "high",
+      "speed_range_tok_per_sec": [
+        38.4,
+        66.6
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "Published llama.cpp runs on GPUs of this kind land close to this estimate, with every layer on the GPU."
+      ],
+      "quality_score": 65.4,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [
+        "Qwen/Qwen3-8B",
+        "FinaPolat/Qwen3-8B-GO-KGC-joint-gguf"
+      ],
+      "fit_type": "full_gpu",
+      "context_length": 262144,
+      "max_context_tokens": 164864,
+      "placement": {
+        "kind": "gpu",
+        "gpu_weight_bytes": 9527502048,
+        "cpu_weight_bytes": 0,
+        "n_cpu_moe": null,
+        "n_gpu_layers": 32,
+        "num_layers": 32,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "lemonade",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": {
+        "gguf_repo": "unsloth/Qwen3.5-9B-GGUF",
+        "quant": "Q8_0",
+        "llama_cpp": "llama-server -hf unsloth/Qwen3.5-9B-GGUF:Q8_0 -c 4096 -ngl 99 -fa on",
+        "lm_studio": "GPU Offload: max",
+        "ollama": "ollama run hf.co/unsloth/Qwen3.5-9B-GGUF:Q8_0",
+        "notes": [],
+        "engine": "llama.cpp",
+        "command": "llama-server -hf unsloth/Qwen3.5-9B-GGUF:Q8_0 -c 4096 -ngl 99 -fa on"
+      },
+      "can_run": true,
+      "warnings": [],
+      "license": "apache-2.0"
+    },
+    {
+      "rank": 10,
+      "model_id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "artifact_repo_id": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
+      "artifact_filename": "Qwen3-Next-80B-A3B-Instruct-Q3_K_M.gguf",
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 81324862720,
+      "published_at": "2025-09-09T15:40:56.000Z",
+      "downloads": 122527,
+      "quant_type": "Q3_K_M",
+      "file_size_bytes": 38299874080,
+      "vram_required_bytes": 40189931667,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 28.44816106668194,
+      "speed_confidence": "low",
+      "speed_range_tok_per_sec": [
+        10.0,
+        56.9
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "MoE experts in system RAM run on the CPU; speed depends on RAM bandwidth (estimated here; set --ram-bandwidth).",
+        "MoE speed uses active parameters plus a bandwidth-scaled dispatch/read floor."
+      ],
+      "quality_score": 64.57,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [],
+      "fit_type": "partial_offload",
+      "context_length": 262144,
+      "max_context_tokens": 158720,
+      "placement": {
+        "kind": "expert_offload",
+        "gpu_weight_bytes": 14027340278,
+        "cpu_weight_bytes": 24272533802,
+        "n_cpu_moe": 32,
+        "n_gpu_layers": 48,
+        "num_layers": 48,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": {
+        "gguf_repo": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
+        "quant": "Q3_K_M",
+        "llama_cpp": "llama-server -hf unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF:Q3_K_M -c 4096 -ngl 99 --n-cpu-moe 32 -fa on",
+        "lm_studio": "GPU Offload: max, Number of layers for which to force MoE weights onto CPU: 32",
+        "ollama": "ollama run hf.co/unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF:Q3_K_M",
+        "notes": [
+          "Ollama picks its own GPU/CPU split, so its speed can differ from this estimate."
+        ],
+        "engine": "llama.cpp",
+        "command": "llama-server -hf unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF:Q3_K_M -c 4096 -ngl 99 --n-cpu-moe 32 -fa on"
+      },
+      "can_run": true,
+      "warnings": [
+        "MoE experts of 32/48 layers stay in system RAM (llama.cpp --n-cpu-moe 32)"
+      ],
+      "license": "apache-2.0"
+    },
+    {
+      "rank": 11,
+      "model_id": "google/gemma-4-31B-it",
+      "artifact_repo_id": "unsloth/gemma-4-31B-it-GGUF",
+      "artifact_filename": "gemma-4-31B-it-Q3_K_M.gguf",
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 31273088876,
+      "published_at": "2026-03-11T18:22:36.000Z",
+      "downloads": 5096160,
+      "quant_type": "Q3_K_M",
+      "file_size_bytes": 14736608192,
+      "vram_required_bytes": 16883744200,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 22.341838038630925,
+      "speed_confidence": "low",
+      "speed_range_tok_per_sec": [
+        7.8,
+        44.7
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "Layers offloaded from a discrete GPU run on the CPU at RAM bandwidth."
+      ],
+      "quality_score": 64.35,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [
+        "google/gemma-3-27b-it"
+      ],
+      "fit_type": "partial_offload",
+      "context_length": 262144,
+      "max_context_tokens": 262144,
+      "placement": {
+        "kind": "layer_offload",
+        "gpu_weight_bytes": 14173739717,
+        "cpu_weight_bytes": 562868475,
+        "n_cpu_moe": null,
+        "n_gpu_layers": 57,
+        "num_layers": 60,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "lemonade",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": {
+        "gguf_repo": "unsloth/gemma-4-31B-it-GGUF",
+        "quant": "Q3_K_M",
+        "llama_cpp": "llama-server -hf unsloth/gemma-4-31B-it-GGUF:Q3_K_M -c 4096 -ngl 57",
+        "lm_studio": "GPU Offload: 57 layers",
+        "ollama": "ollama run hf.co/unsloth/gemma-4-31B-it-GGUF:Q3_K_M",
+        "notes": [
+          "Ollama picks its own GPU/CPU split, so its speed can differ from this estimate."
+        ],
+        "engine": "llama.cpp",
+        "command": "llama-server -hf unsloth/gemma-4-31B-it-GGUF:Q3_K_M -c 4096 -ngl 57"
+      },
+      "can_run": true,
+      "warnings": [
+        "~3% of layers will be offloaded to CPU RAM"
+      ],
+      "license": "apache-2.0"
+    },
+    {
+      "rank": 12,
+      "model_id": "Qwen/Qwen3.8-Flash-Next",
+      "artifact_repo_id": null,
+      "artifact_filename": null,
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 179999981459,
+      "published_at": "2026-08-24T08:24:59.000Z",
+      "downloads": 672098,
+      "quant_type": "IQ2_M",
+      "file_size_bytes": 72477573120,
+      "vram_required_bytes": 0,
+      "vram_available_bytes": 17179869184,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 15.045796876882426,
+      "speed_confidence": "low",
+      "speed_range_tok_per_sec": null,
+      "speed_notes": [
+        "llama.cpp's speed for this file, a floor for the engine",
+        "Abyss's docs: 56 tok/s on RTX 5090 limited to 12 GB, 28 GB memory limit, no drafter"
+      ],
+      "quality_score": 62.76,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [],
+      "fit_type": "partial_offload",
+      "context_length": 262144,
+      "max_context_tokens": null,
+      "placement": null,
+      "engine": "abyss",
+      "engines": [
+        "abyss"
+      ],
+      "engine_installed": null,
+      "pack": {
+        "name": "zephel01 E448-IQ2_M 12G32G",
+        "tier": "memory",
+        "docs_tok_per_sec": 56.0,
+        "docs_hardware": "RTX 5090 limited to 12 GB, 28 GB memory limit, no drafter"
+      },
+      "engine_alternatives": [],
+      "recipe": {
+        "gguf_repo": null,
+        "quant": "IQ2_M",
+        "llama_cpp": null,
+        "lm_studio": null,
+        "ollama": null,
+        "notes": [],
+        "engine": "abyss",
+        "command": "./setup-deepseek.sh --model qwen38 --quant 12G32G"
+      },
+      "can_run": true,
+      "warnings": [],
+      "license": "other"
+    },
+    {
+      "rank": 13,
+      "model_id": "microsoft/phi-4",
+      "artifact_repo_id": "MaziyarPanahi/phi-4-GGUF",
+      "artifact_filename": "phi-4.Q6_K.gguf",
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 14659507200,
+      "published_at": "2024-12-11T11:47:29.000Z",
+      "downloads": 0,
+      "quant_type": "Q6_K",
+      "file_size_bytes": 12030251104,
+      "vram_required_bytes": 13675706976,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 41.6652076390753,
+      "speed_confidence": "high",
+      "speed_range_tok_per_sec": [
+        31.2,
+        54.2
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "Published llama.cpp runs on GPUs of this kind land close to this estimate, with every layer on the GPU."
+      ],
+      "quality_score": 61.55,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [],
+      "fit_type": "full_gpu",
+      "context_length": 16384,
+      "max_context_tokens": 16384,
+      "placement": {
+        "kind": "gpu",
+        "gpu_weight_bytes": 12030251104,
+        "cpu_weight_bytes": 0,
+        "n_cpu_moe": null,
+        "n_gpu_layers": 40,
+        "num_layers": 40,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "lemonade",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": {
+        "gguf_repo": "MaziyarPanahi/phi-4-GGUF",
+        "quant": "Q6_K",
+        "llama_cpp": "llama-server -hf MaziyarPanahi/phi-4-GGUF:Q6_K -c 4096 -ngl 99 -fa on",
+        "lm_studio": "GPU Offload: max",
+        "ollama": "ollama run hf.co/MaziyarPanahi/phi-4-GGUF:Q6_K",
+        "notes": [],
+        "engine": "llama.cpp",
+        "command": "llama-server -hf MaziyarPanahi/phi-4-GGUF:Q6_K -c 4096 -ngl 99 -fa on"
+      },
+      "can_run": true,
+      "warnings": [],
+      "license": "mit"
+    },
+    {
+      "rank": 14,
+      "model_id": "mistralai/Devstral-Small-2505",
+      "artifact_repo_id": null,
+      "artifact_filename": null,
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 23572403200,
+      "published_at": "2025-05-12T21:49:21.000Z",
+      "downloads": 2083,
+      "quant_type": "Q4_K_M",
+      "file_size_bytes": 14614889984,
+      "vram_required_bytes": 16181702656,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 34.91416253979214,
+      "speed_confidence": "medium",
+      "speed_range_tok_per_sec": [
+        20.9,
+        55.9
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "Published llama.cpp runs on GPUs of this kind land close to this estimate, with every layer on the GPU.",
+        "This is a synthetic GGUF estimate for an official repo, not a measured GGUF file."
+      ],
+      "quality_score": 61.23,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [],
+      "fit_type": "full_gpu",
+      "context_length": 131072,
+      "max_context_tokens": 4096,
+      "placement": {
+        "kind": "gpu",
+        "gpu_weight_bytes": 14614889984,
+        "cpu_weight_bytes": 0,
+        "n_cpu_moe": null,
+        "n_gpu_layers": 40,
+        "num_layers": 40,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "lemonade",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": null,
+      "can_run": true,
+      "warnings": [],
+      "license": "apache-2.0"
+    },
+    {
+      "rank": 15,
+      "model_id": "Qwen/Qwen3-14B",
+      "artifact_repo_id": "Qwen/Qwen3-14B-GGUF",
+      "artifact_filename": "Qwen3-14B-Q6_K.gguf",
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 14768307200,
+      "published_at": "2025-04-27T03:42:45.000Z",
+      "downloads": 13211598,
+      "quant_type": "Q6_K",
+      "file_size_bytes": 12121937248,
+      "vram_required_bytes": 13600708960,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 41.381364746148705,
+      "speed_confidence": "high",
+      "speed_range_tok_per_sec": [
+        31.0,
+        53.8
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "Published llama.cpp runs on GPUs of this kind land close to this estimate, with every layer on the GPU."
+      ],
+      "quality_score": 60.54,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [
+        "Qwen/Qwen2.5-14B-Instruct",
+        "Xylolabs/Qwen2.5-14B-Instruct-1M-GGUF"
+      ],
+      "fit_type": "full_gpu",
+      "context_length": 40960,
+      "max_context_tokens": 19456,
+      "placement": {
+        "kind": "gpu",
+        "gpu_weight_bytes": 12121937248,
+        "cpu_weight_bytes": 0,
+        "n_cpu_moe": null,
+        "n_gpu_layers": 40,
+        "num_layers": 40,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "lemonade",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": {
+        "gguf_repo": "Qwen/Qwen3-14B-GGUF",
+        "quant": "Q6_K",
+        "llama_cpp": "llama-server -hf Qwen/Qwen3-14B-GGUF:Q6_K -c 4096 -ngl 99 -fa on",
+        "lm_studio": "GPU Offload: max",
+        "ollama": "ollama run hf.co/Qwen/Qwen3-14B-GGUF:Q6_K",
+        "notes": [],
+        "engine": "llama.cpp",
+        "command": "llama-server -hf Qwen/Qwen3-14B-GGUF:Q6_K -c 4096 -ngl 99 -fa on"
+      },
+      "can_run": true,
+      "warnings": [],
+      "license": "apache-2.0"
+    },
+    {
+      "rank": 16,
+      "model_id": "ibm-granite/granite-4.2-8b",
+      "artifact_repo_id": "Xylolabs/granite-4.2-8b-GGUF",
+      "artifact_filename": "granite-4.2-8b-Q8_0.gguf",
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 8791592960,
+      "published_at": "2026-08-07T16:29:09.000Z",
+      "downloads": 0,
+      "quant_type": "Q8_0",
+      "file_size_bytes": 9345613888,
+      "vram_required_bytes": 10764618457,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 52.136400460997436,
+      "speed_confidence": "high",
+      "speed_range_tok_per_sec": [
+        39.1,
+        67.8
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "Published llama.cpp runs on GPUs of this kind land close to this estimate, with every layer on the GPU."
+      ],
+      "quality_score": 59.96,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [
+        "ibm-granite/granite-3.3-8b-instruct",
+        "Xylolabs/granite-3.0-8b-instruct-GGUF"
+      ],
+      "fit_type": "full_gpu",
+      "context_length": 131072,
+      "max_context_tokens": 36864,
+      "placement": {
+        "kind": "gpu",
+        "gpu_weight_bytes": 9345613888,
+        "cpu_weight_bytes": 0,
+        "n_cpu_moe": null,
+        "n_gpu_layers": 40,
+        "num_layers": 40,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "lemonade",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": {
+        "gguf_repo": "Xylolabs/granite-4.2-8b-GGUF",
+        "quant": "Q8_0",
+        "llama_cpp": "llama-server -hf Xylolabs/granite-4.2-8b-GGUF:Q8_0 -c 4096 -ngl 99 -fa on",
+        "lm_studio": "GPU Offload: max",
+        "ollama": "ollama run hf.co/Xylolabs/granite-4.2-8b-GGUF:Q8_0",
+        "notes": [],
+        "engine": "llama.cpp",
+        "command": "llama-server -hf Xylolabs/granite-4.2-8b-GGUF:Q8_0 -c 4096 -ngl 99 -fa on"
+      },
+      "can_run": true,
+      "warnings": [],
+      "license": "apache-2.0"
+    },
+    {
+      "rank": 17,
+      "model_id": "Qwen/Qwen3.8-Flash-Next",
+      "artifact_repo_id": "Qwen/Qwen3.8-Flash-Next-FP8",
+      "artifact_filename": "qwen38-flash-next.gguf",
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 179999981459,
+      "published_at": "2026-08-24T08:24:59.000Z",
+      "downloads": 672098,
+      "quant_type": "FP8",
+      "file_size_bytes": 199286482534,
+      "vram_required_bytes": 0,
+      "vram_available_bytes": 17179869184,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": null,
+      "speed_confidence": "low",
+      "speed_range_tok_per_sec": null,
+      "speed_notes": [],
+      "quality_score": 59.27,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [],
+      "fit_type": "partial_offload",
+      "context_length": 262144,
+      "max_context_tokens": null,
+      "placement": null,
+      "engine": "colibri",
+      "engines": [
+        "colibri"
+      ],
+      "engine_installed": null,
+      "pack": {
+        "name": "Official FP8",
+        "tier": "ssd",
+        "docs_tok_per_sec": null,
+        "docs_hardware": null
+      },
+      "engine_alternatives": [],
+      "recipe": {
+        "gguf_repo": "Qwen/Qwen3.8-Flash-Next-FP8",
+        "quant": "FP8",
+        "llama_cpp": null,
+        "lm_studio": null,
+        "ollama": null,
+        "notes": [],
+        "engine": "colibri",
+        "command": "./start-here.sh --model qwen38-flash-next"
+      },
+      "can_run": true,
+      "warnings": [
+        "reads the experts that do not fit from the SSD, much slower"
+      ],
+      "license": "other"
+    },
+    {
+      "rank": 18,
+      "model_id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "artifact_repo_id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "artifact_filename": "deepseek-v4-flash.gguf",
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 304180418494,
+      "published_at": "2026-07-31T07:30:24.000Z",
+      "downloads": 865580,
+      "quant_type": "MXFP4",
+      "file_size_bytes": 179207510425,
+      "vram_required_bytes": 0,
+      "vram_available_bytes": 17179869184,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": null,
+      "speed_confidence": "low",
+      "speed_range_tok_per_sec": null,
+      "speed_notes": [],
+      "quality_score": 59.0,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [],
+      "fit_type": "partial_offload",
+      "context_length": 1048576,
+      "max_context_tokens": null,
+      "placement": null,
+      "engine": "colibri",
+      "engines": [
+        "colibri"
+      ],
+      "engine_installed": null,
+      "pack": {
+        "name": "Official FP4 and FP8",
+        "tier": "ssd",
+        "docs_tok_per_sec": null,
+        "docs_hardware": null
+      },
+      "engine_alternatives": [],
+      "recipe": {
+        "gguf_repo": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "quant": "MXFP4",
+        "llama_cpp": null,
+        "lm_studio": null,
+        "ollama": null,
+        "notes": [],
+        "engine": "colibri",
+        "command": "./start-here.sh --model deepseek-v4-flash"
+      },
+      "can_run": true,
+      "warnings": [
+        "reads the experts that do not fit from the SSD, much slower"
+      ],
+      "license": "mit"
+    },
+    {
+      "rank": 19,
+      "model_id": "ibm-granite/granite-4.0-h-small",
+      "artifact_repo_id": null,
+      "artifact_filename": null,
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 32207337984,
+      "published_at": "2025-09-16T19:50:49.000Z",
+      "downloads": 24107,
+      "quant_type": "Q3_K_M",
+      "file_size_bytes": 16103668992,
+      "vram_required_bytes": 17771429155,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 31.889751404025326,
+      "speed_confidence": "low",
+      "speed_range_tok_per_sec": [
+        11.2,
+        63.8
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "MoE experts in system RAM run on the CPU; speed depends on RAM bandwidth (estimated here; set --ram-bandwidth).",
+        "MoE speed uses active parameters plus a bandwidth-scaled dispatch/read floor.",
+        "This is a synthetic GGUF estimate for an official repo, not a measured GGUF file."
+      ],
+      "quality_score": 57.42,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [],
+      "fit_type": "partial_offload",
+      "context_length": 131072,
+      "max_context_tokens": 131072,
+      "placement": {
+        "kind": "expert_offload",
+        "gpu_weight_bytes": 14404975872,
+        "cpu_weight_bytes": 1698693120,
+        "n_cpu_moe": 5,
+        "n_gpu_layers": 40,
+        "num_layers": 40,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": null,
+      "can_run": true,
+      "warnings": [
+        "MoE experts of 5/40 layers stay in system RAM (llama.cpp --n-cpu-moe 5)"
+      ],
+      "license": "apache-2.0"
+    },
+    {
+      "rank": 20,
+      "model_id": "mistralai/Codestral-22B-v0.1",
+      "artifact_repo_id": null,
+      "artifact_filename": null,
+      "local_match": false,
+      "local_path": null,
+      "parameter_count": 22247282688,
+      "published_at": "2024-05-29T11:28:50.000Z",
+      "downloads": 3699,
+      "quant_type": "Q4_K_M",
+      "file_size_bytes": 13793315266,
+      "vram_required_bytes": 15615312188,
+      "vram_available_bytes": 16320875725,
+      "uses_multi_gpu": false,
+      "multi_gpu_effective_vram_bytes": null,
+      "tensor_parallel_size": null,
+      "paged_experts_resident": null,
+      "estimated_tok_per_sec": 36.81004312139845,
+      "speed_confidence": "medium",
+      "speed_range_tok_per_sec": [
+        22.1,
+        58.9
+      ],
+      "speed_notes": [
+        "Speed is estimated from memory bandwidth, quantization, backend, and fit type.",
+        "Published llama.cpp runs on GPUs of this kind land close to this estimate, with every layer on the GPU.",
+        "This is a synthetic GGUF estimate for an official repo, not a measured GGUF file."
+      ],
+      "quality_score": 56.27,
+      "benchmark_status": "direct",
+      "benchmark_source": "direct",
+      "benchmark_confidence": 1.0,
+      "benchmark_basis": "general",
+      "older_generations": [],
+      "fit_type": "full_gpu",
+      "context_length": 32768,
+      "max_context_tokens": 6144,
+      "placement": {
+        "kind": "gpu",
+        "gpu_weight_bytes": 13793315266,
+        "cpu_weight_bytes": 0,
+        "n_cpu_moe": null,
+        "n_gpu_layers": 56,
+        "num_layers": 56,
+        "devices": null
+      },
+      "engine": "llama.cpp",
+      "engines": [
+        "jan",
+        "koboldcpp",
+        "lemonade",
+        "llama.cpp",
+        "lm-studio",
+        "ollama"
+      ],
+      "engine_installed": null,
+      "pack": null,
+      "engine_alternatives": [],
+      "recipe": null,
+      "can_run": true,
+      "warnings": [],
+      "license": "other"
+    }
+  ],
+  "data": {
+    "source": "index",
+    "built_at": "2026-12-04T04:21:48Z",
+    "benchmark_sources": [
+      {
+        "entries": 4497,
+        "name": "Open LLM Leaderboard v2",
+        "scores": "general, frozen",
+        "version": "archived 2025-06"
+      },
+      {
+        "entries": 157,
+        "name": "Chatbot Arena",
+        "scores": "general, frozen",
+        "version": "2025-07-17"
+      },
+      {
+        "entries": 87,
+        "hand_estimates": 32,
+        "name": "Artificial Analysis Intelligence Index",
+        "scores": "general",
+        "version": "v4.3.2 scale, 2026-10-27 snapshot"
+      },
+      {
+        "entries": 62,
+        "hand_estimates": 35,
+        "name": "LiveBench",
+        "scores": "general, fitted onto the AA scale",
+        "version": "2026-01-08 snapshot"
+      },
+      {
+        "benchmarks": [
+          "aime-2025",
+          "artificial-analysis-long-context-reasoning",
+          "frontiercode",
+          "gpqa-diamond",
+          "humanitys-last-exam",
+          "ifbench",
+          "livecodebench",
+          "mmmu-pro",
+          "scicode",
+          "tau2-bench",
+          "terminalbench-2-1",
+          "terminalbench-hard"
+        ],
+        "entries": 142,
+        "name": "Artificial Analysis benchmarks",
+        "scores": "coding, math, vision; general for releases the above miss",
+        "version": "live"
+      },
+      {
+        "entries": 30,
+        "name": "Curated vision index",
+        "scores": "vision",
+        "version": "2026-05"
+      }
+    ]
+  }
+}

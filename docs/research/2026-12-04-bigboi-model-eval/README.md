@@ -15,7 +15,7 @@ Goal: pick a single lean model + inference engine for the in-cluster llama-swap 
 
 Capability first, latency second; one model, no routing.
 
-## WhichLLM candidates (9070 XT 16GB, see whichllm-probe.log)
+## WhichLLM candidates (9070 XT 16GB, see whichllm-probe.txt)
 
 | Rank | Model / quant | Size | tok/s (est) | Ctx | Score |
 |---|---|---|---|---|---|
