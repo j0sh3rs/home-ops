@@ -11,7 +11,7 @@ spec:
     kind: OCIRepository
     name: app-template
   # First-boot (or new-model) reconciles block on the model-fetch init
-  # container pulling up to ~38.5 GiB of GGUFs off HuggingFace into the RWO
+  # container pulling up to ~38 GiB of GGUFs off HuggingFace into the RWO
   # PVC. The Helm default 5m timeout trips long before that completes,
   # failing the release and rolling back to a config that references a
   # not-yet-downloaded file. 45m covers a cold multi-model fetch; curl -C -
@@ -108,13 +108,16 @@ spec:
                   "https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF/resolve/main/Qwen3.5-35B-A3B-UD-IQ3_S.gguf?download=true" \
                   "Qwen3.5-35B-A3B-UD-IQ3_S.gguf" \
                   13600000000
-                # GPT-OSS-20B Q4_K_M (~11.6 GiB) — reasoning, fills the gap
-                # left when `reasoner` was dropped 2026-08-17. See
-                # configmap.yaml's gpt-oss-20b comment.
+                # Mistral-Small-3.2-24B-Instruct-2506 Q3_K_M (~10.7 GiB) —
+                # new always-on chat model, evaluated 2026-12-04 (best
+                # 24B-class tool-correctness of 4 models; 49.1 tok/s,
+                # 32k ctx per eval bench). Supersedes gpt-oss-20b: that GGUF is deleted
+                # (above) to make room for this on the 50 GiB PVC.
+                rm -f /models/gpt-oss-20b-Q4_K_M.gguf
                 fetch \
-                  "https://huggingface.co/unsloth/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-Q4_K_M.gguf?download=true" \
-                  "gpt-oss-20b-Q4_K_M.gguf" \
-                  11600000000
+                  "https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/resolve/main/Mistral-Small-3.2-24B-Instruct-2506-Q3_K_M.gguf?download=true" \
+                  "Mistral-Small-3.2-24B-Instruct-2506-Q3_K_M.gguf" \
+                  11474095648
                 # ── Always-on (concurrent) ──
                 # jina-reranker-v2-base-multilingual Q8_0 (~305 MiB) --
                 # moved here from llama-swap-apu 2026-09-10 for better
@@ -165,9 +168,10 @@ spec:
                 cpu: 500m
                 memory: 4Gi
               limits:
-                # 16 GiB covers the largest resident chat model (~14.2 GiB
-                # agentic-coder) + KV cache. No always-on group on this
-                # instance anymore (moved to llama-swap-apu 2026-08-17).
+                # 16 GiB covers the resident chat model (Mistral ~10.7 GiB)
+                # + its 32k KV cache (q8_0, ~2.5 GiB) + runtime overhead.
+                # No always-on group on this instance (moved to
+                # llama-swap-apu 2026-08-17).
                 memory: 16Gi
                 amd.com/gpu: "1"
             probes:

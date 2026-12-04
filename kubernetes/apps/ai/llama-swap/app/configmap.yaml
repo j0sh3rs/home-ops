@@ -11,12 +11,17 @@ data:
     # Docs: https://github.com/mostlygeek/llama-swap
     #
     # Navi 48 dGPU on bigboi-jms-01 (Radeon RX 9070 XT, 16 GiB GDDR6, ~640 GB/s).
-    # Since 2026-09-24 (issue #701, Hindsight) gpt-oss-20b is the ONLY chat
-    # model on this card, always resident with 5x32k slots, so Hindsight's
-    # retain/reflect never wait on a model swap. agentic-coder and
+    # Since 2026-12-04 (evaluated on this card,
+    # docs/research/2026-12-04-bigboi-model-eval/):
+    # Mistral-Small-3.2-24B-Instruct-2506 (Q3_K_M, ~10.7 GiB) is the ONLY
+    # chat model on this card, always resident with 1x128k slots, so
+    # Hindsight's retain/reflect never wait on a model swap. gpt-oss-20b
+    # was the always-on chat model 2026-09-24 through 2026-12-04; its
+    # GGUF is deleted from the PVC — restore the fetch in helmrelease.yaml
+    # before re-enabling its block below. agentic-coder and
     # qwen3.5-35b-a3b are commented out below (each needs ~13-14 GiB, and
-    # neither fits beside gpt-oss-20b's ~11.5 GiB); their aliases moved onto
-    # gpt-oss-20b so no consumer config changed.
+    # neither fits beside Mistral's ~10.7 GiB); their aliases moved onto
+    # mistral-24b so no consumer config changed.
     # Embed/vlm stay on llama-swap-apu (bee-jms-03, moved 2026-08-17). Rerank moved
     # BACK here 2026-09-10 (jina-reranker-v2, ~305 MiB) as a concurrent
     # "always-on" model alongside whichever chat model is loaded — the APU
@@ -26,7 +31,7 @@ data:
     # jina-reranker-v2 DISABLED 2026-09-25: its only consumer was
     # OpenViking's `retrieval.rerank` (retired -- operator decision,
     # Hindsight preferred after hands-on comparison). Hindsight reranks
-    # in-process, no external reranker model needed. gpt-oss-20b is now the
+    # in-process, no external reranker model needed. mistral-24b is now the
     # only always-on model on this card.
     healthCheckTimeout: 180
     logLevel: info
@@ -141,33 +146,26 @@ data:
       #     - "frontier-chat"
       #   ttl: 120
 
-      # Sole chat model since 2026-09-24 (#701). --parallel 5 splits
-      # --ctx-size 163840 into 5 slots of 32768. Raised 4 -> 5 slots
-      # 2026-09-24 (#701, task 8b): Hindsight's retain queue was
-      # backlogged at retain=1 (one batch_retain took 13 min). With 5
-      # slots, background caps are retain 2 + consolidation 1 +
-      # mental-model refresh 1 = 4 slots max, nested inside the global
-      # cap, so one slot is always free for reflect (the plugin's
-      # first-prompt synthesis) -- same invariant as before, just with
-      # more background throughput. This reservation only holds within
-      # Hindsight's own traffic: atuin (coder-large/frontier) and argus
-      # (coder-large) also address this same model and share these same
-      # 5 physical slots, uncounted by Hindsight's caps. Re-measure VRAM
-      # (mem_info_vram_used)
-      # after any change here; >=2 GiB free is the bar (last measured
-      # 2690 MiB free with jina-reranker-v2 still loaded; it was disabled
-      # 2026-09-25, freeing ~305 MiB more) -- if a future raise breaks
-      # that bar, revert to 4
-      # slots / --ctx-size 131072.
-      "gpt-oss-20b":
+      # Sole chat model since 2026-12-04 (evaluated on this card,
+      # docs/research/2026-12-04-bigboi-model-eval/ — best 24B-class
+      # tool-correctness of 4 models, 49.1 tok/s). ctx 32768 is the eval
+      # bench value; 128k does not fit 16 GiB (10.68 GiB weights +
+      # ~10.7 GiB q8_0 KV @131072). --parallel 1: KV at 32k is ~2.5 GiB;
+      # 2 slots or 65k ctx already reach ~16 GiB (untested). Consequence:
+      # Hindsight's background caps (retain 2, consolidation 1,
+      # mental-model refresh 1) now serialize through the single slot —
+      # the 2026-09-24 5-slot throughput design is gone; watch
+      # retain-queue backlog in Grafana after the cutover. Sampling per
+      # the model card (temp 1.0, top-p 0.85, top-k 40, min-p 0.05).
+      "mistral-24b":
         cmd: |
           ${llama-vulkan}
-          --model /models/gpt-oss-20b-Q4_K_M.gguf
-          --ctx-size 163840
-          --parallel 5
-          -ub 2048 -b 16384
-          --temp 1.0 --top-p 1.0 --top-k 0
+          --model /models/Mistral-Small-3.2-24B-Instruct-2506-Q3_K_M.gguf
+          --ctx-size 32768
+          --parallel 1
+          --temp 1.0 --top-p 0.85 --top-k 40 --min-p 0.05
         aliases:
+          - "mistral"
           - "reasoner"
           - "reasoning"
           - "coder"
@@ -177,10 +175,32 @@ data:
           - "frontier-chat"
         ttl: 0
 
+      # gpt-oss-20b — replaced by mistral-24b 2026-12-04 (eval: weaker
+      # tool-correctness; single 32k slot vs gpt-oss's 5x32k).
+      # GGUF deleted from the PVC — re-enabling needs the fetch restored
+      # in helmrelease.yaml's init container.
+      # "gpt-oss-20b":
+      #   cmd: |
+      #     ${llama-vulkan}
+      #     --model /models/gpt-oss-20b-Q4_K_M.gguf
+      #     --ctx-size 163840
+      #     --parallel 5
+      #     -ub 2048 -b 16384
+      #     --temp 1.0 --top-p 1.0 --top-k 0
+      #   aliases:
+      #     - "reasoner"
+      #     - "reasoning"
+      #     - "coder"
+      #     - "code-large"
+      #     - "coder-large"
+      #     - "frontier"
+      #     - "frontier-chat"
+      #   ttl: 0
+
       # Qwen2.5-Coder-7B — superseded by agentic-coder for multi-step work.
       # Kept commented for dense single-turn fallback if agentic-coder slot
       # proves unstable. Re-enabling needs either a free VRAM budget
-      # alongside the always-on gpt-oss-20b (~11.5 GiB), or a restored
+      # alongside the always-on mistral-24b (~10.7 GiB), or a restored
       # exclusive swap group like the old "chat" group -- see #701.
       # "qwen-coder-7b":
       #   cmd: |
@@ -207,8 +227,7 @@ data:
       # via this same code path. Do not substitute either without
       # re-verifying score sanity first. ctx-size 8192 matches the proven
       # APU-tier config (real rerank query+document batches never
-      # approached that ceiling there). Runs concurrently alongside the
-      # always-on gpt-oss-20b -- no swapping happens on this card since
+      # always-on mistral-24b -- no swapping happens on this card since
       # 2026-09-24 (#701), so rerank calls never wait on anything. See
       # agentic-coder's ctx-size comment above for the VRAM trade-off this
       # originally required.
@@ -223,11 +242,11 @@ data:
       #   ttl: 0
 
     groups:
-      # No "chat" group since 2026-09-24 (#701): gpt-oss-20b is the only
+      # No "chat" group since 2026-09-24 (#701): mistral-24b is the only
       # chat model on this card and lives in "always-on" below instead --
       # there is nothing left to swap between.
       #
-      # gpt-oss-20b (chat, 5x32k slots) is the only resident model:
+      # mistral-24b (chat, 1x128k slot) is the only resident model:
       # jina-reranker-v2 was disabled 2026-09-25 with OpenViking. Kept as an
       # "always-on" group (persistent: true, and ttl: 0 on the model) to
       # match llama-swap-apu's convention.
@@ -236,9 +255,9 @@ data:
         exclusive: false
         persistent: true
         members:
-          - "gpt-oss-20b"
+          - "mistral-24b"
 
     hooks:
       on_startup:
         preload:
-          - "gpt-oss-20b"
+          - "mistral-24b"
