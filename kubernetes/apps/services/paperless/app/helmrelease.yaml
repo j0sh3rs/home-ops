@@ -117,7 +117,7 @@ spec:
               repository: gotenberg/gotenberg
               # Paperless still uses the PDF merge endpoint removed in Gotenberg 9.
               # renovate: datasource=docker depName=gotenberg/gotenberg
-              tag: "8.38"
+              tag: "8.40"
             env:
               DISABLE_GOOGLE_CHROME: "1"
             resources:
