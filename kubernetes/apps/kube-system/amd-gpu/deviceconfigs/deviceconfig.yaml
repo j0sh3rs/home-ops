@@ -23,6 +23,12 @@ spec:
     devicePluginImage: rocm/k8s-device-plugin:latest@sha256:025f0c1d560cbe1bf3c08408ae42ef94dd6ed522e87e290cd60128cd20dba116
     nodeLabellerImage: rocm/k8s-device-plugin:labeller-latest@sha256:c6956e3f020147d66d35e0960e60cee81b48614d4546e0d53490d3dc296445a2
     enableNodeLabeller: true
+  commonConfig:
+    # Not deployed yet, but the operator default is bare `latest` — pin the
+    # current digest (fetched from the registry) so Renovate tracks it before
+    # it ever runs.
+    utilsContainer:
+      image: rocm/gpu-operator-utils:latest@sha256:55e5340839f16661cb818fd67e26bdfa581718ac29929368d50920a7ad3a1e68
   metricsExporter:
     enable: true
 ---
@@ -47,5 +53,9 @@ spec:
     devicePluginImage: rocm/k8s-device-plugin:latest@sha256:025f0c1d560cbe1bf3c08408ae42ef94dd6ed522e87e290cd60128cd20dba116
     nodeLabellerImage: rocm/k8s-device-plugin:labeller-latest@sha256:c6956e3f020147d66d35e0960e60cee81b48614d4546e0d53490d3dc296445a2
     enableNodeLabeller: true
+  commonConfig:
+    # Same utils digest pin as dgpu — see its comment.
+    utilsContainer:
+      image: rocm/gpu-operator-utils:latest@sha256:55e5340839f16661cb818fd67e26bdfa581718ac29929368d50920a7ad3a1e68
   metricsExporter:
     enable: true
