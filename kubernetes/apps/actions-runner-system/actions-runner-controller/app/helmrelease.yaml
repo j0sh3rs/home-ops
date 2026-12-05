@@ -23,6 +23,12 @@ spec:
     remediation:
       retries: 3
   values:
+    # Chart default is summerwind/actions-runner:latest — a bare latest with no
+    # tag key in values is invisible to Renovate, so the runner image would
+    # float silently. Pin the running digest inline (repo convention) so
+    # Renovate tracks it.
+    image:
+      actionsRunnerRepositoryAndTag: "summerwind/actions-runner:latest@sha256:ac52790f2737b2ef1be90a6708280cf2f0b2cf838f421ee7cce42d7511951976"
     fullnameOverride: *name
     # certManagerEnabled: true (chart default) — webhook serving cert is
     # issued via the cert-manager already deployed cluster-wide.

@@ -46,6 +46,11 @@ spec:
       pullPolicy: IfNotPresent
     ingress:
       enabled: false
+    # Chart default init container image is alpine:latest — a bare latest
+    # invisible to Renovate. Pin the running digest inline (repo convention).
+    initContainersImage:
+      repository: alpine
+      tag: latest@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
     parent:
       claiming:
         enabled: true
