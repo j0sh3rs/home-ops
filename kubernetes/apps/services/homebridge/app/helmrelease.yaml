@@ -26,15 +26,15 @@ spec:
           app:
             image:
               repository: homebridge/homebridge
-              # Pin the digest: node containerd kept a stale
-              # tag->digest association for `latest`, and pullPolicy
-              # Always just re-pulled that stale digest in ~140ms.
-              # Content-addressed pulls fix that; Renovate's
-              # helm-values manager tracks the pinned digest and PRs
-              # an update when upstream moves `latest`.
+              # Pin the digest inline in the tag (`latest@sha256:...`):
+              # node containerd kept a stale tag->digest association for
+              # `latest`, and pullPolicy Always just re-pulled that stale
+              # digest in ~140ms. Content-addressed pulls fix that. The
+              # inline form is what Renovate extracts as currentDigest — a
+              # separate `digest:` key is invisible to its managers, so this
+              # is the form that gets PR'd when upstream moves `latest`.
               # renovate: datasource=docker depName=homebridge/homebridge
-              tag: latest
-              digest: sha256:a6c0891f834b61f28a38caddc6b7c5726c43ab740a33b43313a18642c4775a93
+              tag: latest@sha256:a6c0891f834b61f28a38caddc6b7c5726c43ab740a33b43313a18642c4775a93
               pullPolicy: IfNotPresent
             env:
               TZ: America/New_York
