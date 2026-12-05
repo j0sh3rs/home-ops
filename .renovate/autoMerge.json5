@@ -60,6 +60,22 @@
       ignoreTests: false,
     },
     {
+      description: "actions-runner image — digest-only, no tag bumps (same rationale as CNPG)",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["summerwind/actions-runner"],
+      matchUpdateTypes: ["major", "minor", "patch"],
+      enabled: false,
+    },
+    {
+      description: "actions-runner image — auto-merge digest rebuilds",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["summerwind/actions-runner"],
+      matchUpdateTypes: ["digest"],
+      automerge: true,
+      automergeType: "branch",
+      ignoreTests: false,
+    },
+    {
       description: "Hindsight: chart, image tag and vendored StaticKeysTenantExtension ConfigMap must move together (kubernetes/apps/ai/hindsight/app) — never auto-merge",
       matchPackageNames: ["/vectorize-io/"],
       automerge: false,

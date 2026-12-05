@@ -48,6 +48,23 @@
     },
     {
       customType: "regex",
+      description: "actions-runner-controller runner image — track DIGEST only, never the tag",
+      // The pin lives under values `image.actionsRunnerRepositoryAndTag` — a
+      // leaf key the built-in helm-values manager doesn't recognize (it only
+      // matches repository/tag/image keys), so without this manager the
+      // runner image floats on `latest` invisibly. Same digest-only pattern
+      // as the CNPG catalog above; tag bumps stay disabled (autoMerge.json5).
+      fileMatch: [
+        "(^|/)kubernetes/apps/actions-runner-system/actions-runner-controller/app/helmrelease\\.ya?ml$",
+      ],
+      matchStrings: [
+        "actionsRunnerRepositoryAndTag:\\s+\"(?<depName>summerwind/actions-runner):(?<currentValue>[^@\\s\"]+)@(?<currentDigest>sha256:[a-f0-9]+)\"",
+      ],
+      datasourceTemplate: "docker",
+      versioningTemplate: "loose",
+    },
+    {
+      customType: "regex",
       description: "Bump aqua-managed tool versions in .mise.toml",
       // Renovate's built-in `mise` manager handles `tools = "x"` syntax in
       // .tool-versions but not the .mise.toml `[tools]` table with quoted
