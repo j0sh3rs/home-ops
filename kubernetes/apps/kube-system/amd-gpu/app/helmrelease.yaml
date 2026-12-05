@@ -27,13 +27,6 @@ spec:
     # driver — Talos's siderolabs/amdgpu extension already owns that. This
     # is what makes the operator safe on immutable Talos rootfs; see
     # CLAUDE.md "Decisions explicitly rejected" for the scoped-exception note.
-    # Chart defaults run rocm/k8s-device-plugin on bare `latest` / `labeller-latest`
-    # (device plugin + node labeller) — invisible to Renovate. Pin the running
-    # digests inline (repo convention) so Renovate tracks them.
-    gpu:
-      devicePlugin:
-        devicePluginImage: rocm/k8s-device-plugin:latest@sha256:025f0c1d560cbe1bf3c08408ae42ef94dd6ed522e87e290cd60128cd20dba116
-        nodeLabellerImage: rocm/k8s-device-plugin:labeller-latest@sha256:c6956e3f020147d66d35e0960e60cee81b48614d4546e0d53490d3dc296445a2
     node-feature-discovery:
       enabled: true
     kmm:
