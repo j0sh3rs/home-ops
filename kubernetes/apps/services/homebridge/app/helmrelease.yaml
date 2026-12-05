@@ -26,13 +26,16 @@ spec:
           app:
             image:
               repository: homebridge/homebridge
-              # Homebridge does not publish semver image tags; Renovate
-              # pins by digest. See renovate.json5 pinDigests behavior.
+              # Pin the digest: node containerd kept a stale
+              # tag->digest association for `latest`, and pullPolicy
+              # Always just re-pulled that stale digest in ~140ms.
+              # Content-addressed pulls fix that; Renovate's
+              # helm-values manager tracks the pinned digest and PRs
+              # an update when upstream moves `latest`.
               # renovate: datasource=docker depName=homebridge/homebridge
               tag: latest
-              # Tag is a fixed `latest`; Always so node image cache can't
-              # pin a stale image across pod recreations.
-              pullPolicy: Always
+              digest: sha256:a6c0891f834b61f28a38caddc6b7c5726c43ab740a33b43313a18642c4775a93
+              pullPolicy: IfNotPresent
             env:
               TZ: America/New_York
               # Use in-process ciao advertiser instead of avahi (avoids
