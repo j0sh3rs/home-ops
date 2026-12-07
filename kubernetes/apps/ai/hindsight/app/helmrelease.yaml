@@ -104,6 +104,9 @@ spec:
         # Per-attempt LLM timeout (default 120s). Covers retain and
         # consolidation (they inherit it); reflect keeps its own 30s default.
         HINDSIGHT_API_LLM_TIMEOUT: "600"
+        # Leave room in the 32k slot for tool results and answer synthesis.
+        HINDSIGHT_API_REFLECT_MAX_CONTEXT_TOKENS: "18000"
+        HINDSIGHT_API_REFLECT_MAX_COMPLETION_TOKENS: "4096"
         # Previous backend concurrency: the replay evaluation ran gpt-oss-20b on oMLX at 5-way with no
         # errors. Background operations are capped at retain 2 + consolidation 1 +
         # mental-model refresh 1 = 4 slots max (the per-op caps nest inside the
