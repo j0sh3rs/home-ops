@@ -90,41 +90,42 @@ spec:
         # Stable worker id (default is the pod hostname) so claims survive
         # pod replacement -- see the postRenderers comment above.
         HINDSIGHT_API_WORKER_ID: hindsight-api
-        # Local gpt-oss-20b on the Mac (oMLX alias `reasoner`), reached through
-        # ai-tap so the capture tap keeps seeing Hindsight traffic. Replaces the
+        # Previous backend: local gpt-oss-20b on the Mac (oMLX alias `reasoner`), reached through
+        # ai-tap for traffic capture. It replaced the
         # TEMPORARY Codex OAuth route (2026-11-05, used to clear the consolidation
         # backlog). Evidence: docs/research/2026-11-13-omlx-splash-model-evaluation/.
-        # The API key is a per-consumer oMLX sub key from hindsight-secret.
+        # The OpenAI client still needs a key. llama-swap does not validate it.
         # Rollback: revert this block to provider openai-codex, MODEL gpt-6.1-luna,
         # CODEX_HOME /codex-home (the PVC and mount below are kept for that).
+        # The cluster service serves Mistral on the RX 9070 XT in one 32k slot.
         HINDSIGHT_API_LLM_PROVIDER: openai
-        HINDSIGHT_API_LLM_BASE_URL: http://ai-tap.ai.svc.cluster.local:8080/hindsight/v1
-        HINDSIGHT_API_LLM_MODEL: reasoner
+        HINDSIGHT_API_LLM_BASE_URL: http://llama-swap.ai.svc.cluster.local:8080/v1
+        HINDSIGHT_API_LLM_MODEL: mistral-24b
         # Per-attempt LLM timeout (default 120s). Covers retain and
         # consolidation (they inherit it); reflect keeps its own 30s default.
         HINDSIGHT_API_LLM_TIMEOUT: "600"
-        # Concurrency: the replay evaluation ran gpt-oss-20b on oMLX at 5-way with no
+        # Previous backend concurrency: the replay evaluation ran gpt-oss-20b on oMLX at 5-way with no
         # errors. Background operations are capped at retain 2 + consolidation 1 +
         # mental-model refresh 1 = 4 slots max (the per-op caps nest inside the
         # global cap), so one slot always stays free for reflect. The Mac's memory
         # (pinned resident set, 70 GiB guard) is shared with the coding model, so do
         # not raise this without re-measuring.
-        HINDSIGHT_API_LLM_MAX_CONCURRENT: "5"
-        HINDSIGHT_API_RETAIN_LLM_MAX_CONCURRENT: "2"
+        # Match the shared llama-server slot during backlog recovery.
+        HINDSIGHT_API_LLM_MAX_CONCURRENT: "1"
+        HINDSIGHT_API_RETAIN_LLM_MAX_CONCURRENT: "1"
         HINDSIGHT_API_CONSOLIDATION_LLM_MAX_CONCURRENT: "1"
         HINDSIGHT_API_MENTAL_MODEL_REFRESH_LLM_MAX_CONCURRENT: "1"
         # Upstream default 64000 cannot fit a 32k slot; reasoning tokens
-        # count against this budget, hence low effort.
+        # counted against this budget on the former GPT-OSS backend.
         HINDSIGHT_API_RETAIN_MAX_COMPLETION_TOKENS: "16000"
-        HINDSIGHT_API_RETAIN_LLM_REASONING_EFFORT: low
         # Strict json_schema response_format for fact extraction
         # (2026-09-25): the default soft mode (json_object + schema pasted
         # into the prompt) only guarantees valid JSON, and gpt-oss-20b
         # regularly dropped required fields ("missing 'what' field",
         # "all N facts ... unusable after 4 attempts" -- ~40% of retains in
         # a 10-min sample). On llama-server strict mode compiled the schema into a
-        # decoding grammar. oMLX does NOT enforce response_format, so this now only
-        # asks for it: replayed gpt-oss-20b answers were schema-valid on 98.9% of
+        # decoding grammar. oMLX did not enforce response_format, but
+        # replayed gpt-oss-20b answers were schema-valid on 98.9% of
         # requests (docs/research/2026-11-13-omlx-splash-model-evaluation/).
         HINDSIGHT_API_LLM_STRICT_SCHEMA_RETAIN: "true"
         # Per-client keys, all mapped to user josh -> one shared schema
