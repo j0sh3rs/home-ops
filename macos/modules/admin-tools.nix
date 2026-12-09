@@ -25,6 +25,7 @@
     taps = [
       "oleksandrkrupko/debloat"
       "steipete/tap"
+      "hashangit/omp-t3"
     ];
     brews = [
       "oleksandrkrupko/debloat/debloat"
@@ -45,6 +46,7 @@
       "hadolint"
       "helm-ls"
       "incoai/tap/splash"
+      "hashangit/omp-t3/omp-t3"
       "jq"
       "markdownlint-cli"
       # mise verifies GitHub attestations and npm provenance through Sigstore's
