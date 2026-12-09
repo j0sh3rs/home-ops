@@ -31,7 +31,7 @@ spec:
             image:
               repository: docker.io/binwiederhier/ntfy
               # renovate: datasource=docker depName=docker.io/binwiederhier/ntfy
-              tag: v2.38.3
+              tag: v2.38.4
             args: ["serve"]
             env:
               NTFY_LISTEN_HTTP: :8080
