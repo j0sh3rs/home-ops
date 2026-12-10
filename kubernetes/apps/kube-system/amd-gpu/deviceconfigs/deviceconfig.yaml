@@ -20,8 +20,8 @@ spec:
     # Chart/operator defaults run the plugin + labeller on bare `latest`
     # tags — invisible to Renovate. Pin the running digests inline (repo
     # convention) so Renovate tracks them.
-    devicePluginImage: rocm/k8s-device-plugin:latest@sha256:a7e506bfdad0a2f5719c776c1a661c8fa74b5dfc3a0447e660c38264481d9458
-    nodeLabellerImage: rocm/k8s-device-plugin:labeller-latest@sha256:7e93d79d27739e30a2db3c3e0887f0585465d05aa71f444b78442db60b12ae60
+    devicePluginImage: rocm/k8s-device-plugin:latest@sha256:85adbda7522a876085819090ce4fd7fb247ca713c2eb87ee6e6d54310b273484
+    nodeLabellerImage: rocm/k8s-device-plugin:labeller-latest@sha256:d23cf3d506098ccfc81493e1242b8abe859e814cf6e45ddc925ed31d3495daba
     enableNodeLabeller: true
   commonConfig:
     # Not deployed yet, but the operator default is bare `latest` — pin the
@@ -50,8 +50,8 @@ spec:
   devicePlugin:
     enableDevicePlugin: true
     # Same digest pinning as dgpu — see its comment.
-    devicePluginImage: rocm/k8s-device-plugin:latest@sha256:a7e506bfdad0a2f5719c776c1a661c8fa74b5dfc3a0447e660c38264481d9458
-    nodeLabellerImage: rocm/k8s-device-plugin:labeller-latest@sha256:7e93d79d27739e30a2db3c3e0887f0585465d05aa71f444b78442db60b12ae60
+    devicePluginImage: rocm/k8s-device-plugin:latest@sha256:85adbda7522a876085819090ce4fd7fb247ca713c2eb87ee6e6d54310b273484
+    nodeLabellerImage: rocm/k8s-device-plugin:labeller-latest@sha256:d23cf3d506098ccfc81493e1242b8abe859e814cf6e45ddc925ed31d3495daba
     enableNodeLabeller: true
   commonConfig:
     # Same utils digest pin as dgpu — see its comment.
