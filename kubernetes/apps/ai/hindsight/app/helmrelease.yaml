@@ -117,6 +117,13 @@ spec:
         HINDSIGHT_API_LLM_MAX_CONCURRENT: "1"
         HINDSIGHT_API_RETAIN_LLM_MAX_CONCURRENT: "1"
         HINDSIGHT_API_CONSOLIDATION_LLM_MAX_CONCURRENT: "1"
+        # Default batch of 8 facts builds 33-57k-token prompts (median ~36k) that
+        # exceed the single 32k mistral-24b slot (8k+ errors/72h, each batch
+        # splits and retries). 4 facts keeps prompts under the ~28k budget.
+        HINDSIGHT_API_CONSOLIDATION_LLM_BATCH_SIZE: "4"
+        # exceed_context_size_error is a deterministic 400; retrying the same
+        # oversized request only burns minutes. Adaptive splitting recovers.
+        HINDSIGHT_API_CONSOLIDATION_LLM_MAX_RETRIES: "1"
         HINDSIGHT_API_MENTAL_MODEL_REFRESH_LLM_MAX_CONCURRENT: "1"
         # Upstream default 64000 cannot fit a 32k slot; reasoning tokens
         # counted against this budget on the former GPT-OSS backend.
