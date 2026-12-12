@@ -36,7 +36,7 @@ python = "3.15.3"
 # but GitHub releases live at the 2-segment repo path. Auto-bump will
 # silently no-op for this entry. Bump manually when the cnpg operator
 # HelmRelease (kubernetes/apps/databases/cloudnative-pg/app/) gets bumped.
-"aqua:cloudnative-pg/cloudnative-pg/kubectl-cnpg" = "1.30.2"
+"aqua:cloudnative-pg/cloudnative-pg/kubectl-cnpg" = "1.31.0"
 "aqua:cue-lang/cue" = "0.18.0"
 "aqua:FiloSottile/age" = "1.4.0"
 "aqua:fluxcd/flux2" = "2.10.1"
