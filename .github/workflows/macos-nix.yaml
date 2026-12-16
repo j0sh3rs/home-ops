@@ -11,11 +11,6 @@ on:
     paths:
       - "macos/**"
       - ".github/workflows/macos-nix.yaml"
-  push:
-    branches:
-      - "renovate/**"
-    paths:
-      - "macos/**"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
