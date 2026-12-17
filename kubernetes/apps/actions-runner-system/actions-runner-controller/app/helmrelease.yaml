@@ -28,7 +28,7 @@ spec:
     # float silently. Pin the running digest inline (repo convention) so
     # Renovate tracks it.
     image:
-      actionsRunnerRepositoryAndTag: "summerwind/actions-runner:latest@sha256:699275969646639fdc44e1f5824d7c3169fc797dd8d2ce9f666ee344b4877024"
+      actionsRunnerRepositoryAndTag: "summerwind/actions-runner:latest@sha256:2b6ab63cff4696415001c80be0aebf0f380bef07d1e04467f797eb2ea3789d51"
     fullnameOverride: *name
     # certManagerEnabled: true (chart default) — webhook serving cert is
     # issued via the cert-manager already deployed cluster-wide.
