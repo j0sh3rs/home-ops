@@ -47,7 +47,7 @@ spec:
             image:
               # Pinned below 4.0.0 (a major released 2026-09-25, unvetted).
               repository: ghcr.io/supercorp-ai/supergateway
-              tag: 4.3.1@sha256:91286c420c7a6407e093797943db75fb1c4bc8d9ca3b90aedf54d3b08664db7e
+              tag: 4.5.0@sha256:ad72be5e9fa6e12ca2b332cd63f4334a78374b95b7efc7229ff243d33b0b707f
             args:
               - --stdio
               - /mcp/linkwarden-mcp-server stdio --read-only
