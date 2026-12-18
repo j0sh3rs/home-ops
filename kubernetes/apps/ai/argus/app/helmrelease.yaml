@@ -105,7 +105,14 @@ spec:
       # config.model must be re-pointed at our own modelList.litellm entry
       # below (modelList itself deep-merges, so chart's own "auto" entry
       # still exists but is simply never selected).
-      additionalEnvVars: []
+      # OTLP traces to Phoenix (#981): Holmes instruments itself when
+      # OTEL_EXPORTER_OTLP_ENDPOINT is set. Phoenix's NetworkPolicy must
+      # name the argus-holmes pods (networkpolicy.yaml) or spans are dropped.
+      additionalEnvVars:
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: http://phoenix-svc.ai.svc.cluster.local:4317
+        - name: OTEL_EXPORTER_OTLP_PROTOCOL
+          value: grpc
       config:
         model: litellm
       # modelList deep-merges (it's a map), so the chart's default "auto"
