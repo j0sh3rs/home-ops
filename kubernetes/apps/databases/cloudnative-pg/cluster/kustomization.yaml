@@ -17,3 +17,5 @@ resources:
   - ./database-hindsight.yaml
   - ./ntfy-role-secret.sops.yaml
   - ./database-ntfy.yaml
+  - ./phoenix-role-secret.sops.yaml
+  - ./database-phoenix.yaml

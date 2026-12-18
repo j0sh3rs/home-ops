@@ -50,6 +50,7 @@ resources:
   # Mac Studio inference host (macOS, outside the cluster) -- spec 2026-10-10.
   - ./mac-inference/ks.yaml
   - ./omniroute/ks.yaml
+  - ./phoenix/ks.yaml
   - ./piper/ks.yaml
   - ./wyoming-openai/ks.yaml
 

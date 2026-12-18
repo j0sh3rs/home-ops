@@ -104,6 +104,14 @@ spec:
         login: true
         passwordSecret:
           name: ntfy-db-creds
+      # phoenix (kubernetes/apps/ai/phoenix/). Owns the `phoenix` Database
+      # (database-phoenix.yaml). Password must match PHOENIX_POSTGRES_PASSWORD
+      # in kubernetes/apps/ai/phoenix/app/secret.sops.yaml.
+      - name: phoenix
+        ensure: present
+        login: true
+        passwordSecret:
+          name: phoenix-db-creds
   postgresql:
     # Parameter tuning rationale (2026-05-21 audit, see
     # docs/runbooks/database-tuning-recommendations.md):
@@ -140,10 +148,10 @@ spec:
     # NOT via parameters{}. Setting it in parameters{} is rejected by the
     # cnpg validator: "Can't set fixed configuration parameter".
     shared_preload_libraries:
-      - pg_stat_statements  # cnpg auto-injects this when monitoring is on,
-                            # but listing it explicitly avoids surprise
-                            # when someone toggles monitoring off.
-      - auto_explain        # logs EXPLAIN (analyze, buffers) for slow queries
+      - pg_stat_statements # cnpg auto-injects this when monitoring is on,
+        # but listing it explicitly avoids surprise
+        # when someone toggles monitoring off.
+      - auto_explain # logs EXPLAIN (analyze, buffers) for slow queries
     parameters:
       max_connections: "200"
       shared_buffers: 1GB
