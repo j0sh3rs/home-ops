@@ -71,9 +71,9 @@ spec:
         url: http://hindsight-api.ai.svc.cluster.local:8888
         bank: coding-agent::home-ops
         strategy: document
-        # Raised from 1500 when the bank became shared: incident history
-        # now competes with session and change-history memories.
-        recallMaxChars: 2500
+        # Kept at the chart default: the 32k coder-large slot (#986) has no
+        # room for more recalled text.
+        recallMaxChars: 1500
         # Recall on the shared bank takes ~12s warm and exceeded the 20s default
         # when several alerts fired together (each recall failed silently and
         # triage proceeded without incident memory).
@@ -120,6 +120,18 @@ spec:
         # Phoenix serves traces only; metrics export returns UNIMPLEMENTED every 30s.
         - name: OTEL_METRICS_EXPORTER
           value: none
+        # coder-large (mistral-24b) has one 32768-token slot, but Holmes can't
+        # look up `llamaswap/coder-large` in litellm's model list, so it assumed
+        # a larger window and never truncated/compacted (#986: a trivial alert
+        # sent 44359 tokens). Tell it the real budget.
+        - name: OVERRIDE_MAX_CONTENT_SIZE
+          value: "32768"
+        - name: OVERRIDE_MAX_OUTPUT_TOKEN
+          value: "4096"
+        - name: MAX_OUTPUT_TOKEN_RESERVATION
+          value: "4096"
+        - name: TOOL_MAX_ALLOCATED_CONTEXT_WINDOW_TOKENS
+          value: "4000"
       config:
         model: litellm
       # modelList deep-merges (it's a map), so the chart's default "auto"
@@ -228,8 +240,9 @@ spec:
           subtype: victoriametrics
           config:
             prometheus_url: https://metrics.68cc.io
+        # Disabled for the 32k budget (#986): tool schemas are fixed per-request overhead.
         grafana/dashboards:
-          enabled: true
+          enabled: false
           config:
             api_key: "{{ env.GRAFANA_API_KEY }}"
             api_url: http://grafana-service.monitoring.svc.cluster.local:3000
@@ -243,7 +256,7 @@ spec:
           llm_instructions: "Log stream fields are: stream, kubernetes.pod_name, kubernetes.container_name, kubernetes.pod_namespace (NOT 'namespace'), app_name, hostname. Message content is in the 'log' field."
         postgres17-stats:
           type: database
-          enabled: true
+          enabled: false
           llm_instructions: "Cluster-level PostgreSQL statistics only (pg_monitor). No table data access -- use pg_stat_activity, pg_locks, pg_stat_replication."
           config:
             connection_url: "{{ env.POSTGRES_CONNECTION_URL }}"
