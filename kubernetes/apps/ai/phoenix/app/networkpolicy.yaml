@@ -1,6 +1,8 @@
 ---
-# Phoenix UI/API :6006 and OTLP gRPC :4317. Traefik serves phoenix.68cc.io;
-# OTLP emitters are workloads in this namespace. Nothing else may connect.
+# Phoenix UI/API :6006 and OTLP gRPC :4317. Phoenix auth is off, so this
+# policy is the access control. Only Traefik (phoenix.68cc.io) may connect;
+# add each OTLP emitter below as a named podSelector when it starts emitting.
+# No other consumers.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -21,11 +23,4 @@ spec:
               app.kubernetes.io/name: traefik
       ports:
         - port: 6006
-          protocol: TCP
-    - from:
-        - podSelector: {}
-      ports:
-        - port: 6006
-          protocol: TCP
-        - port: 4317
           protocol: TCP

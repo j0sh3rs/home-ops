@@ -5,8 +5,8 @@
 # Persistence is deliberately off: Postgres holds everything, so there is no
 # PVC to back up with Velero; /data is a scratch emptyDir. The CNPG
 # ScheduledBackup covers the traces.
-# Ingress is restricted by networkpolicy.yaml to traefik plus in-namespace
-# OTLP emitters (Phoenix auth is off, so that policy is the security
+# Ingress is restricted by networkpolicy.yaml to traefik plus named OTLP
+# emitters (Phoenix auth is off, so that policy is the security
 # boundary; keep it in step with this release). The chart's own Ingress and
 # NodePort are disabled below.
 # Versions: the image tag follows the chart's appVersion (23.0.0-nonroot at
