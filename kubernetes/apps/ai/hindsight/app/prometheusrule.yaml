@@ -1,0 +1,34 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/monitoring.coreos.com/prometheusrule_v1.json
+#
+# Recall on the shared coding-agent::home-ops bank takes 12-25s warm. Argus's
+# forwarder recalls before every triage with a 60s client timeout; a recall
+# that times out is logged as a WARNING and triage proceeds WITHOUT incident
+# memory, so nothing else surfaces it (#986). Clients that give up show up
+# server-side as status 499.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: hindsight-rules
+spec:
+  groups:
+    - name: hindsight.recall
+      rules:
+        - alert: HindsightRecallSlow
+          annotations:
+            description: p95 of Hindsight recall is {{ $value | humanizeDuration }} (Argus forwarder times out at 60s and then triages without incident memory).
+            summary: Hindsight recall is slow
+          expr: |
+            histogram_quantile(0.95, sum by (le) (rate(hindsight_http_duration_seconds_bucket{endpoint=~".*/memories/recall"}[30m]))) > 45
+          for: 15m
+          labels:
+            severity: warning
+        - alert: HindsightRecallClientAborts
+          annotations:
+            description: Recall requests are being aborted by the client (499) -- Argus triages are running without incident memory.
+            summary: Hindsight recall requests aborted by clients
+          expr: |
+            sum(increase(hindsight_http_duration_seconds_count{endpoint=~".*/memories/recall",status_code="499"}[1h])) > 2
+          for: 5m
+          labels:
+            severity: warning
