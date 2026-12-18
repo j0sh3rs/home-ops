@@ -24,3 +24,11 @@ spec:
       ports:
         - port: 6006
           protocol: TCP
+    # OTLP emitter: argus-holmes (label app=holmes, the only Holmes in ai).
+    - from:
+        - podSelector:
+            matchLabels:
+              app: holmes
+      ports:
+        - port: 4317
+          protocol: TCP
