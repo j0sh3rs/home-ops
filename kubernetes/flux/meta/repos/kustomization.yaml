@@ -14,7 +14,6 @@ resources:
   - ./k8tz.yaml
   - ./nfs-external-provisioner.yaml
   - ./netdata.yaml
-  - ./qdrant.yaml
   - ./robusta.yaml
   - ./traefik.yaml
   - ./twin.yaml
