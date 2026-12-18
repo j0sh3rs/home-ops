@@ -117,6 +117,9 @@ spec:
           value: http://phoenix-svc.ai.svc.cluster.local:4317
         - name: OTEL_EXPORTER_OTLP_PROTOCOL
           value: grpc
+        # Phoenix serves traces only; metrics export returns UNIMPLEMENTED every 30s.
+        - name: OTEL_METRICS_EXPORTER
+          value: none
       config:
         model: litellm
       # modelList deep-merges (it's a map), so the chart's default "auto"
