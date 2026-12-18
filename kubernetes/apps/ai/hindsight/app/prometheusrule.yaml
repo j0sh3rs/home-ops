@@ -23,12 +23,12 @@ spec:
           for: 15m
           labels:
             severity: warning
-        - alert: HindsightRecallClientAborts
+        - alert: HindsightRecallFailing
           annotations:
-            description: Recall requests are being aborted by the client (499) -- Argus triages are running without incident memory.
-            summary: Hindsight recall requests aborted by clients
+            description: Recall requests are failing (client abort 499, 4xx or 5xx) -- Argus triages are running without incident memory.
+            summary: Hindsight recall requests failing
           expr: |
-            sum(increase(hindsight_http_duration_seconds_count{endpoint=~".*/memories/recall",status_code="499"}[1h])) > 2
+            sum(increase(hindsight_http_duration_seconds_count{endpoint=~".*/memories/recall",status_class!="2xx"}[1h])) > 2
           for: 5m
           labels:
             severity: warning
