@@ -138,6 +138,12 @@ spec:
     # registry mirrors from the sibling /volume1/docker repo - those live on
     # a docker-only network with no route from cluster pods).
     trivy:
+      # The Anthropic Python SDK ships example GCP service-account JSON in its
+      # docstrings; Trivy's gcp-service-account rule flagged 9 CRITICAL "exposed
+      # secrets" in the Phoenix image (TrivyExposedSecretFound, 2026-12-18).
+      # All are SDK source, not credentials. Scoped to that package so other
+      # images and packages are still scanned. Also skips its vuln scan.
+      skipDirs: "**/site-packages/anthropic"
       dbRegistry: ghcr.io
       dbRepository: aquasecurity/trivy-db
       javaDbRegistry: ghcr.io

@@ -68,18 +68,22 @@ spec:
             key: DISCORD_WEBHOOK_URL
         # The former openclaw /hooks/alertmanager webhook was removed when
         # openclaw was archived 2026-09-24 (#711) -- see archive/openclaw/.
-      webhookConfigs:
-        # argus's forwarder does its own severity filtering
-        # (forwarder.investigateSeverities: "critical,warning") and dedupe
-        # (forwarder.dedupeTtlSec) -- safe to send every alert this receiver
-        # already handles, not just severity=critical. Investigates via
-        # argus-holmes and posts a triage summary to Discord (optionally
-        # gated behind HITL approve/reject buttons). See
-        # kubernetes/apps/ai/argus/, home-ops-qv0.6.
-        # sendResolved: true (#712) -- the forwarder retains resolutions
-        # (firing duration + that firing's verdict) into Hindsight's
-        # `incidents` bank; it never triages or posts on resolved alerts.
-        # argus was disabled 2026-10-05, re-enabled 2026-12-18 (#981, #982,
-        # #986: Holmes context budget fitted to the 32k slot).
-        - url: "http://argus-forwarder.ai.svc.cluster.local/webhook"
-          sendResolved: true
+      # webhookConfigs:
+      # argus's forwarder does its own severity filtering
+      # (forwarder.investigateSeverities: "critical,warning") and dedupe
+      # (forwarder.dedupeTtlSec) -- safe to send every alert this receiver
+      # already handles, not just severity=critical. Investigates via
+      # argus-holmes and posts a triage summary to Discord (optionally
+      # gated behind HITL approve/reject buttons). See
+      # kubernetes/apps/ai/argus/, home-ops-qv0.6.
+      # sendResolved: true (#712) -- the forwarder retains resolutions
+      # (firing duration + that firing's verdict) into Hindsight's
+      # `incidents` bank; it never triages or posts on resolved alerts.
+      # argus was disabled 2026-10-05, re-enabled 2026-12-18 (#981, #982,
+      # #986: Holmes context budget fitted to the 32k slot).
+      # DISABLED 2026-12-18: on a real alert (TrivyExposedSecretFound) the
+      # 32k mistral-24b looped on oversized Prometheus queries and ended with
+      # no verdict, yet the forwarder reported "triage done". Re-enable once
+      # Argus has a larger-context model or bounded-query instructions (#982).
+      # - url: "http://argus-forwarder.ai.svc.cluster.local/webhook"
+      #   sendResolved: true
