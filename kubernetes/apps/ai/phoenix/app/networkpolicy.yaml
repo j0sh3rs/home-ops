@@ -24,7 +24,9 @@ spec:
       ports:
         - port: 6006
           protocol: TCP
-    # OTLP emitter: argus-holmes (label app=holmes, the only Holmes in ai).
+    # OTLP emitter: argus-holmes. `app=holmes` is chart-generic, not Argus-specific:
+    # a second Holmes instance in this namespace would inherit trace-write access,
+    # so revisit this entry if one is added.
     - from:
         - podSelector:
             matchLabels:

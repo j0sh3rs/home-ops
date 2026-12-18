@@ -4,7 +4,10 @@
 # cluster (database `phoenix`), no in-chart postgres.
 # Persistence is deliberately off: Postgres holds everything, so there is no
 # PVC to back up with Velero; /data is a scratch emptyDir. The CNPG
-# ScheduledBackup covers the traces.
+# ScheduledBackup covers the traces. Trace retention is 30 days in the live
+# DB, but spans persist in the S3 backups until the cluster's backup
+# retention (30d) ages them out, so the personal-data horizon is the
+# later of the two.
 # Ingress is restricted by networkpolicy.yaml to traefik plus named OTLP
 # emitters (Phoenix auth is off, so that policy is the security
 # boundary; keep it in step with this release). The chart's own Ingress and
