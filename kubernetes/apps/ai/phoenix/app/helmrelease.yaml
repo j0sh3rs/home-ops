@@ -1,7 +1,17 @@
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
 # Arize Phoenix: LLM tracing + evals (#981). Postgres on the shared CNPG
-# cluster (database `phoenix`), no in-chart postgres, no PVC.
+# cluster (database `phoenix`), no in-chart postgres.
+# Persistence is deliberately off: Postgres holds everything, so there is no
+# PVC to back up with Velero; /data is a scratch emptyDir. The CNPG
+# ScheduledBackup covers the traces.
+# Ingress is restricted by networkpolicy.yaml to traefik plus in-namespace
+# OTLP emitters (Phoenix auth is off, so that policy is the security
+# boundary; keep it in step with this release). The chart's own Ingress and
+# NodePort are disabled below.
+# Versions: the image tag follows the chart's appVersion (23.0.0-nonroot at
+# chart 15.0.0). Bump the OCIRepository tag only; do not pin image.tag
+# separately or the two drift.
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -61,6 +71,8 @@ spec:
       enableMcpServer: false
       enableMcpCodeMode: false
       workingDir: /data
+      # ~50 KiB per queued span, so 5000 is ~250 MiB of the 1.5 GiB limit.
+      maxSpansQueueSize: 5000
     extraVolumes:
       - name: data
         emptyDir: {}
