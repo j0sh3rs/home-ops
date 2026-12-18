@@ -74,6 +74,10 @@ spec:
         # Raised from 1500 when the bank became shared: incident history
         # now competes with session and change-history memories.
         recallMaxChars: 2500
+        # Recall on the shared bank takes ~12s warm and exceeded the 20s default
+        # when several alerts fired together (each recall failed silently and
+        # triage proceeded without incident memory).
+        timeoutSec: 60
         apiKeySecret:
           name: argus-forwarder
           key: HINDSIGHT_API_KEY
