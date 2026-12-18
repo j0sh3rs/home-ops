@@ -240,6 +240,7 @@ spec:
           subtype: victoriametrics
           config:
             prometheus_url: https://metrics.68cc.io
+          llm_instructions: "Context is tiny (32k): every result must be small. Prefer execute_prometheus_instant_query over range queries. Always wrap in topk(10, ...) and aggregate with `sum by (<one label>)`; filter to the alert's namespace/pod labels. If a result is reported as too large, do NOT retry a similar query: narrow with an extra label matcher or stop and conclude with what you have."
         # Disabled for the 32k budget (#986): tool schemas are fixed per-request overhead.
         grafana/dashboards:
           enabled: false
