@@ -73,12 +73,6 @@ spec:
       workingDir: /data
       # ~50 KiB per queued span, so 5000 is ~250 MiB of the 1.5 GiB limit.
       maxSpansQueueSize: 5000
-    extraVolumes:
-      - name: data
-        emptyDir: {}
-    extraVolumeMounts:
-      - name: data
-        mountPath: /data
     securityContext:
       pod:
         enabled: true
