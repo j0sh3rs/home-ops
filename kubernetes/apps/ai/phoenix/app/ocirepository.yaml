@@ -11,5 +11,5 @@ spec:
     operation: copy
   ref:
     # renovate: datasource=docker depName=docker.io/arizephoenix/phoenix-helm
-    tag: 15.0.0
+    tag: 15.0.2
   url: oci://registry-1.docker.io/arizephoenix/phoenix-helm
