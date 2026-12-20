@@ -11,11 +11,11 @@ data:
     # Docs: https://github.com/mostlygeek/llama-swap
     #
     # Navi 48 dGPU on bigboi-jms-01 (Radeon RX 9070 XT, 16 GiB GDDR6, ~640 GB/s).
-    # Since 2026-12-04 (evaluated on this card,
-    # docs/research/2026-12-04-bigboi-model-eval/):
-    # Mistral-Small-3.2-24B-Instruct-2506 (Q3_K_M, ~10.7 GiB) is the ONLY
-    # chat model on this card, always resident with 1x128k slots, so
-    # Hindsight's retain/reflect never wait on a model swap. gpt-oss-20b
+    # Since 2026-12-20 Qwen3.5-9B (Q4_K_M, ~5.3 GiB) is the ONLY chat model
+    # on this card, always resident with 1x64k slot. It replaced
+    # Mistral-Small-3.2-24B, which won the 2026-12-04 eval on this card
+    # (docs/research/2026-12-04-bigboi-model-eval/); Qwen was not evaluated.
+    # Always-on so Hindsight's retain/reflect never wait on a model swap. gpt-oss-20b
     # was the always-on chat model 2026-09-24 through 2026-12-04; its
     # GGUF is deleted from the PVC — restore the fetch in helmrelease.yaml
     # before re-enabling its block below. agentic-coder and
@@ -146,26 +146,23 @@ data:
       #     - "frontier-chat"
       #   ttl: 120
 
-      # Sole chat model since 2026-12-04 (evaluated on this card,
-      # docs/research/2026-12-04-bigboi-model-eval/ — best 24B-class
-      # tool-correctness of 4 models, 49.1 tok/s). ctx 32768 is the eval
-      # bench value; 128k does not fit 16 GiB (10.68 GiB weights +
-      # ~10.7 GiB q8_0 KV @131072). --parallel 1: KV at 32k is ~2.5 GiB;
-      # 2 slots or 65k ctx already reach ~16 GiB (untested). Consequence:
-      # Hindsight's background caps (retain 2, consolidation 1,
-      # mental-model refresh 1) now serialize through the single slot —
-      # the 2026-09-24 5-slot throughput design is gone; watch
-      # retain-queue backlog in Grafana after the cutover. Sampling per
-      # the model card (temp 1.0, top-p 0.85, top-k 40, min-p 0.05).
-      # Switched from mistral-24b to Qwen3.5-9B Q4_K_M (~5.3 GiB). Old
-      # names stay as aliases so consumers (hindsight, argus) need no change.
-      # Sampling per the Qwen3.5 model card.
+      # Sole chat model. Replaced mistral-24b (Q3_K_M, chosen 2026-12-04,
+      # docs/research/2026-12-04-bigboi-model-eval/) with Qwen3.5-9B Q4_K_M
+      # (~5.3 GiB); old names stay as aliases so consumers (hindsight,
+      # argus) need no change. Hybrid arch: 24/32 layers are linear
+      # attention, so KV is small (~1 GiB at 64k, q8_0, estimated; not yet
+      # measured on card). Single slot: Hindsight's background caps
+      # (retain 2, consolidation 1, mental-model refresh 1) serialize
+      # through it; --parallel is untested above 1 -- re-measure with
+      # rocm-smi first. -ub/-b raised for 64k prefill. Sampling per the
+      # Qwen3.5-9B card (thinking, general).
       "qwen3.5-9b":
         cmd: |
           ${llama-vulkan}
           --model /models/Qwen3.5-9B-Q4_K_M.gguf
           --ctx-size 65536
           --parallel 1
+          -ub 2048 -b 16384
           --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 1.5
         aliases:
           - "mistral-24b"

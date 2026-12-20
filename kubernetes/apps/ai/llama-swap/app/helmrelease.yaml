@@ -171,8 +171,8 @@ spec:
                 cpu: 500m
                 memory: 4Gi
               limits:
-                # 16 GiB covers the resident chat model (Mistral ~10.7 GiB)
-                # + its 32k KV cache (q8_0, ~2.5 GiB) + runtime overhead.
+                # 16 GiB covers the resident chat model (Qwen3.5-9B ~5.3 GiB)
+                # + its 64k KV cache (q8_0, ~1 GiB est.) + runtime overhead.
                 # No always-on group on this instance (moved to
                 # llama-swap-apu 2026-08-17).
                 memory: 16Gi
