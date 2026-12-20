@@ -114,10 +114,13 @@ spec:
                 # 32k ctx per eval bench). Supersedes gpt-oss-20b: that GGUF is deleted
                 # (above) to make room for this on the 50 GiB PVC.
                 rm -f /models/gpt-oss-20b-Q4_K_M.gguf
+                # Qwen3.5-9B Q4_K_M (~5.3 GiB) supersedes Mistral; Mistral
+                # is deleted only after this fetch succeeds (set -e).
                 fetch \
-                  "https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/resolve/main/Mistral-Small-3.2-24B-Instruct-2506-Q3_K_M.gguf?download=true" \
-                  "Mistral-Small-3.2-24B-Instruct-2506-Q3_K_M.gguf" \
-                  11474095648
+                  "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q4_K_M.gguf?download=true" \
+                  "Qwen3.5-9B-Q4_K_M.gguf" \
+                  5680522464
+                rm -f /models/Mistral-Small-3.2-24B-Instruct-2506-Q3_K_M.gguf
                 # ── Always-on (concurrent) ──
                 # jina-reranker-v2-base-multilingual Q8_0 (~305 MiB) --
                 # moved here from llama-swap-apu 2026-09-10 for better

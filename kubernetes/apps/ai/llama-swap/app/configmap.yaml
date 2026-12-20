@@ -157,14 +157,18 @@ data:
       # the 2026-09-24 5-slot throughput design is gone; watch
       # retain-queue backlog in Grafana after the cutover. Sampling per
       # the model card (temp 1.0, top-p 0.85, top-k 40, min-p 0.05).
-      "mistral-24b":
+      # Switched from mistral-24b to Qwen3.5-9B Q4_K_M (~5.3 GiB). Old
+      # names stay as aliases so consumers (hindsight, argus) need no change.
+      # Sampling per the Qwen3.5 model card.
+      "qwen3.5-9b":
         cmd: |
           ${llama-vulkan}
-          --model /models/Mistral-Small-3.2-24B-Instruct-2506-Q3_K_M.gguf
-          --ctx-size 32768
+          --model /models/Qwen3.5-9B-Q4_K_M.gguf
+          --ctx-size 65536
           --parallel 1
-          --temp 1.0 --top-p 0.85 --top-k 40 --min-p 0.05
+          --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 1.5
         aliases:
+          - "mistral-24b"
           - "mistral"
           - "reasoner"
           - "reasoning"
@@ -255,9 +259,8 @@ data:
         exclusive: false
         persistent: true
         members:
-          - "mistral-24b"
-
+          - "qwen3.5-9b"
     hooks:
       on_startup:
         preload:
-          - "mistral-24b"
+          - "qwen3.5-9b"
