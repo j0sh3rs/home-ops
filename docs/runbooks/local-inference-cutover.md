@@ -175,6 +175,18 @@ at 10 to 15% free memory and 5.4 to 5.8 GB swap. The `HTTP 400` cause is now cap
 Gemma sends `volume` instead of `volume_level` to `media_player.volume_set`
 (`required key not provided at 'volume_level'`).
 
+**Schema fix (HA state, not in git).** The entry's `execute_services` function declared only `entity_id` and
+`area_id` under `service_data`, so the model had to guess the volume parameter name. Added an optional
+`volume_level` property there (`number`, 0 to 1, "Only for media_player.volume_set"). To revert, delete that
+property from the conversation subentry's functions. Rerun of the same 30 requests:
+
+- **Volume requests: 6/6 correct** (was 3/6). No HTTP 400.
+- 28/30 passed. One miss is the test (the garage answer "I do not have information about a garage door" is
+  correct but not matched); the other is the `max_tokens=500` cap on the same question.
+- **Median 3.18 s, p95 5.62 s, max 6.46 s: the median misses the 3 s target** in this run. Inferred, not measured:
+  volume requests now complete the tool call and a second model turn instead of failing early.
+- Other service parameters (brightness, temperature) are still undeclared and are not in the command set.
+
 - Latency meets the targets in all runs. **Accuracy does not.** Parametrized actions: 4/6 correct in the
   baseline, 3/6 after and in the rerun; the misses are all `HTTP 400` from the conversation call (cause above).
   Two token-cap errors (`token length(500) exceeded`, the entry's
