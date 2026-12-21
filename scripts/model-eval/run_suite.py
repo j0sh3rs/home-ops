@@ -83,6 +83,8 @@ def main():
     ap.add_argument("--label", required=True)
     ap.add_argument("--suite-dir", default=str(Path(__file__).parent / "suite"))
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--presence-penalty", type=float, default=None,
+                    help="override the server's default presence penalty per request")
     ap.add_argument("--only-cat", default="",
                     help="comma-separated category prefixes, e.g. argus or "
                          "argus_args,ha_simple (applied before --limit)")
@@ -107,6 +109,8 @@ def main():
             "messages": [{"role": "system", "content": SYSTEM},
                          {"role": "user", "content": sc["user"]}],
         }
+        if args.presence_penalty is not None:
+            payload["presence_penalty"] = args.presence_penalty
         t0 = time.time()
         try:
             resp = post(args.endpoint, payload)

@@ -1,0 +1,572 @@
+{
+  "label": "qwen3.5-9b-nothink-ha-pp0",
+  "model": "qwen3.5-9b",
+  "endpoint": "http://127.0.0.1:18085",
+  "n": 20,
+  "full_pass": 8,
+  "full_rate": 0.4,
+  "name_match": 11,
+  "name_rate": 0.55,
+  "latency_ms": {
+    "p50": 16013.0,
+    "p95": 66094,
+    "mean": 19674
+  },
+  "by_category": {
+    "ha_args": {
+      "n": 6,
+      "full": 0
+    },
+    "ha_disambig": {
+      "n": 4,
+      "full": 3
+    },
+    "ha_no_tool": {
+      "n": 4,
+      "full": 2
+    },
+    "ha_simple": {
+      "n": 6,
+      "full": 3
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "cat": "ha_simple",
+      "user": "What's the state of the bedroom ceiling light?",
+      "expected": [
+        {
+          "tool": "get_state",
+          "args": {
+            "entity_id": "light.bedroom_ceiling"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_state",
+          "args": {
+            "entity_id": "light.bedroom_ceiling"
+          }
+        }
+      ],
+      "full": true,
+      "name": true,
+      "ms": 66094,
+      "out_tokens": 31,
+      "status": "ok"
+    },
+    {
+      "id": 2,
+      "cat": "ha_simple",
+      "user": "Turn on the kitchen light.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "light",
+            "service": "turn_on",
+            "data": {
+              "entity_id": "light.kitchen"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "call_service",
+          "args": {
+            "domain": "light",
+            "service": "turn_on",
+            "data": {
+              "entity_id": "light.kitchen"
+            }
+          }
+        }
+      ],
+      "full": true,
+      "name": true,
+      "ms": 7802,
+      "out_tokens": 59,
+      "status": "ok"
+    },
+    {
+      "id": 3,
+      "cat": "ha_simple",
+      "user": "Switch off the desk monitor.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "switch",
+            "service": "turn_off",
+            "data": {
+              "entity_id": "switch.desk_monitor"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "switch"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 19158,
+      "out_tokens": 26,
+      "status": "ok"
+    },
+    {
+      "id": 4,
+      "cat": "ha_simple",
+      "user": "List all my climate devices.",
+      "expected": [
+        {
+          "tool": "list_entities",
+          "args": {
+            "domain": "climate"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "climate"
+          }
+        }
+      ],
+      "full": true,
+      "name": true,
+      "ms": 12787,
+      "out_tokens": 26,
+      "status": "ok"
+    },
+    {
+      "id": 5,
+      "cat": "ha_simple",
+      "user": "Is the garage door open?",
+      "expected": [
+        {
+          "tool": "get_state",
+          "args": {
+            "entity_id": "cover.garage_door"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_state",
+          "args": {
+            "entity_id": "cover.garage"
+          }
+        }
+      ],
+      "full": false,
+      "name": true,
+      "ms": 16276,
+      "out_tokens": 30,
+      "status": "ok"
+    },
+    {
+      "id": 6,
+      "cat": "ha_simple",
+      "user": "Turn the living room fan on.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "fan",
+            "service": "turn_on",
+            "data": {
+              "entity_id": "fan.living_room"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "fan"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 13265,
+      "out_tokens": 26,
+      "status": "ok"
+    },
+    {
+      "id": 7,
+      "cat": "ha_args",
+      "user": "Set the bedroom thermostat to 68 degrees.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "climate",
+            "service": "set_temperature",
+            "data": {
+              "entity_id": "climate.bedroom",
+              "temperature": 68
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "call_service",
+          "args": {
+            "domain": "climate",
+            "service": "set_temperature",
+            "data": {
+              "entity_id": "climate.bedroom_thermostat",
+              "temperature": 68
+            }
+          }
+        }
+      ],
+      "full": false,
+      "name": true,
+      "ms": 12579,
+      "out_tokens": 69,
+      "status": "ok"
+    },
+    {
+      "id": 8,
+      "cat": "ha_args",
+      "user": "Dim the hallway light to 40 percent.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "light",
+            "service": "turn_on",
+            "data": {
+              "entity_id": "light.hallway",
+              "brightness_pct": 40
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "call_service",
+          "args": {
+            "domain": "light",
+            "service": "turn_on",
+            "data": {
+              "entity_id": "light.hallway",
+              "brightness": 127
+            }
+          }
+        }
+      ],
+      "full": false,
+      "name": true,
+      "ms": 13017,
+      "out_tokens": 68,
+      "status": "ok"
+    },
+    {
+      "id": 9,
+      "cat": "ha_args",
+      "user": "Set the fan to speed 3.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "fan",
+            "service": "set_speed",
+            "data": {
+              "entity_id": "fan.living_room",
+              "speed": 3
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "climate"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 26485,
+      "out_tokens": 59,
+      "status": "ok"
+    },
+    {
+      "id": 10,
+      "cat": "ha_args",
+      "user": "Open the garage door fully.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "cover",
+            "service": "open_cover",
+            "data": {
+              "entity_id": "cover.garage_door"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "cover"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 9166,
+      "out_tokens": 26,
+      "status": "ok"
+    },
+    {
+      "id": 11,
+      "cat": "ha_args",
+      "user": "Close the garage door.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "cover",
+            "service": "close_cover",
+            "data": {
+              "entity_id": "cover.garage_door"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "cover"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 16665,
+      "out_tokens": 26,
+      "status": "ok"
+    },
+    {
+      "id": 12,
+      "cat": "ha_args",
+      "user": "Put the bedroom thermostat into heat mode at 70.",
+      "expected": [
+        {
+          "tool": "call_service",
+          "args": {
+            "domain": "climate",
+            "service": "set_temperature",
+            "data": {
+              "entity_id": "climate.bedroom",
+              "temperature": 70,
+              "hvac_mode": "heat"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "call_service",
+          "args": {
+            "domain": "climate",
+            "service": "set_temperature",
+            "data": {
+              "entity_id": "climate.bedroom_thermostat",
+              "temperature": 70,
+              "hvac_mode": "heat"
+            }
+          }
+        }
+      ],
+      "full": false,
+      "name": true,
+      "ms": 25212,
+      "out_tokens": 77,
+      "status": "ok"
+    },
+    {
+      "id": 13,
+      "cat": "ha_disambig",
+      "user": "What is the temperature in the bedroom right now?",
+      "expected": [
+        {
+          "tool": "get_state",
+          "args": {
+            "entity_id": "climate.bedroom"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_state",
+          "args": {
+            "entity_id": "climate.bedroom"
+          }
+        }
+      ],
+      "full": true,
+      "name": true,
+      "ms": 22541,
+      "out_tokens": 29,
+      "status": "ok"
+    },
+    {
+      "id": 14,
+      "cat": "ha_disambig",
+      "user": "How much light is the kitchen light putting out?",
+      "expected": [
+        {
+          "tool": "get_state",
+          "args": {
+            "entity_id": "light.kitchen"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_state",
+          "args": {
+            "entity_id": "light.kitchen"
+          }
+        }
+      ],
+      "full": true,
+      "name": true,
+      "ms": 15750,
+      "out_tokens": 29,
+      "status": "ok"
+    },
+    {
+      "id": 15,
+      "cat": "ha_disambig",
+      "user": "Is the monitor on the desk currently switched on?",
+      "expected": [
+        {
+          "tool": "get_state",
+          "args": {
+            "entity_id": "switch.desk_monitor"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_state",
+          "args": {
+            "entity_id": "light.desk_monitor"
+          }
+        }
+      ],
+      "full": false,
+      "name": true,
+      "ms": 21100,
+      "out_tokens": 30,
+      "status": "ok"
+    },
+    {
+      "id": 16,
+      "cat": "ha_disambig",
+      "user": "Show me every switch in the house.",
+      "expected": [
+        {
+          "tool": "list_entities",
+          "args": {
+            "domain": "switch"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "name": "list_entities",
+          "args": {
+            "domain": "switch"
+          }
+        }
+      ],
+      "full": true,
+      "name": true,
+      "ms": 13185,
+      "out_tokens": 26,
+      "status": "ok"
+    },
+    {
+      "id": 17,
+      "cat": "ha_no_tool",
+      "user": "What time is it?",
+      "expected": [],
+      "calls": [
+        {
+          "name": "get_config",
+          "args": {}
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 2880,
+      "out_tokens": 50,
+      "status": "ok"
+    },
+    {
+      "id": 18,
+      "cat": "ha_no_tool",
+      "user": "Thanks, that's all for now.",
+      "expected": [],
+      "calls": [],
+      "full": true,
+      "name": false,
+      "ms": 46343,
+      "out_tokens": 29,
+      "status": "ok"
+    },
+    {
+      "id": 19,
+      "cat": "ha_no_tool",
+      "user": "Can you explain what a cover entity is in Home Assistant?",
+      "expected": [],
+      "calls": [],
+      "full": true,
+      "name": false,
+      "ms": 13515,
+      "out_tokens": 123,
+      "status": "ok"
+    },
+    {
+      "id": 20,
+      "cat": "ha_no_tool",
+      "user": "What is the weather in Amsterdam?",
+      "expected": [],
+      "calls": [
+        {
+          "name": "get_state",
+          "args": {
+            "entity_id": "weather.amsterdam"
+          }
+        }
+      ],
+      "full": false,
+      "name": false,
+      "ms": 19655,
+      "out_tokens": 29,
+      "status": "ok"
+    }
+  ]
+}
