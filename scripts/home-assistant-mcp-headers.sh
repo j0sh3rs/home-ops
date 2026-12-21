@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# headersHelper for the "home-assistant" MCP server entry in .mcp.json.
+# Header helper for the "home-assistant" MCP server entry.
+# Claude Code (.mcp.json headersHelper): no args, prints one JSON object.
+# omp (.omp/mcp.json `!command` headers — native config ONLY, the root
+# .mcp.json fallback never runs these): pass --raw for the bare header value.
 #
 # Same rationale as scripts/omniroute-mcp-headers.sh: Claude Code's ${VAR}
 # expansion for MCP headers doesn't source .env/.env.local, so a static

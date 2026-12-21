@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "home-assistant": {
+      "type": "http",
+      "url": "https://ha.68cc.io/api/webhook/mcp_bbdd0fec47a2cbb193995bb92889b5ac",
+      "headers": {
+        "Authorization": "!/Users/j0sh3rs/Documents/git/j0sh3rs/home-ops/scripts/home-assistant-mcp-headers.sh --raw"
+      }
+    }
+  }
+}

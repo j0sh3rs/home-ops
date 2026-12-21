@@ -39,9 +39,6 @@
       "home-assistant": {
          "type": "http",
          "url": "https://ha.68cc.io/api/webhook/mcp_bbdd0fec47a2cbb193995bb92889b5ac",
-         "headers": {
-            "Authorization": "!./scripts/home-assistant-mcp-headers.sh --raw"
-         },
          "headersHelper": "/Users/j0sh3rs/Documents/git/j0sh3rs/home-ops/scripts/home-assistant-mcp-headers.sh"
       },
       "grafana": {
@@ -72,11 +69,6 @@
          "env": {
             "KUBECONFIG": "/volume1/git/j0sh3rs/home-ops/kubeconfig"
          }
-      },
-      "omniroute": {
-         "type": "http",
-         "url": "http://omniroute.ai.svc.cluster.local:20128/api/mcp/stream",
-         "headersHelper": "/workspace/home-ops/scripts/omniroute-mcp-headers.sh"
       }
    }
 }

@@ -1,12 +1,20 @@
 # Home Assistant MCP + Conversation Agent
 
-**Last updated:** 2026-12-03
-
+**Last updated:** 2026-12-21
 ---
 
 ## What's set up
 
-- **MCP Server integration** (`ha.68cc.io`, HA 2026.11.3 as of 2026-12-03; originally set up on 2026.9.1) — enabled via UI, exposes `/api/mcp` (bearer-token auth, LLAT). Registered as the `home-assistant` MCP server in `.mcp.json`, using `scripts/home-assistant-mcp-headers.sh` (decrypts `kubernetes/apps/services/home-assistant/app/mcp-secret.sops.yaml` live on every connect — same pattern as `omniroute-mcp-headers.sh`) rather than a static header, since Claude Code doesn't resolve `${VAR}`-style headers for HTTP MCP servers in this container. Endpoint used: the in-cluster URL `http://home-assistant.services.svc.cluster.local:8123/api/mcp` (bypasses Traefik/authentik-forwardAuth entirely — bearer token is the only gate).
+- **MCP Server integration** (`ha.68cc.io`, HA 2026.11.3 as of 2026-12-03; originally set up on 2026.9.1) — enabled via UI, exposes `/api/mcp` (bearer-token auth, LLAT). Exposed over the MCP Server integration's per-install **webhook endpoint** `https://ha.68cc.io/api/webhook/mcp_bbdd0fec47a2cbb193995bb92889b5ac` (bearer LLAT auth). The earlier in-cluster URL `http://home-assistant.services.svc.cluster.local:8123/api/mcp` is the OLD setup, no longer used. Token comes from `kubernetes/apps/services/home-assistant/app/mcp-secret.sops.yaml`, decrypted live at connect time by `scripts/home-assistant-mcp-headers.sh` — never pasted into any config.
+
+**Config layering (learned the hard way, 2026-12-21):** the two agent runtimes read different files and only one of them runs commands:
+
+| Client | File | Header mechanism |
+|---|---|---|
+| omp | `.omp/mcp.json` (OMP-native, priority 1) | `"Authorization": "!<abs path to script> --raw"` — `!command` runs the script, stdout (trimmed) is the header value |
+| Claude Code | `.mcp.json` | `"headersHelper": "<abs path to script>"` (no args → script prints the JSON object CC expects) |
+
+`!command` in the root `.mcp.json` fallback is **never executed** by omp — the literal string gets sent as the header → silent 401s (HA logs nothing). omp also caches a successful `!command` resolution per host process; editing `.omp/mcp.json` does not re-run it, and `/mcp reconnect` did not re-run it either (docs claim it does — likely bug). A **fresh session** (or app restart) picks up native-config changes cleanly.
 - **Conversation agent** — `extended_openai_conversation` (HACS custom integration), upgraded live from stable `2.0.2` to prerelease `3.0.0-beta11` because `2.0.2` pins `openai~=2.21.0`, incompatible with the `openai==2.45.0` HA core already has installed (`RequirementsNotFound` on every setup attempt — this is why the previous configuration attempt was abandoned, leaving a dangling `conversation.ollama_conversation` pipeline reference). Old `2.0.2` backed up in-pod at `/config/custom_components/extended_openai_conversation.beta-backup`.
   - Config entry: **"Omniroute (Codex)"**. `api_key`/`base_url` point at Omniroute's OpenAI-compatible gateway (`http://omniroute.ai.svc.cluster.local:20128/v1`), not real OpenAI — see `kubernetes/apps/services/home-assistant/app/omniroute-secret.sops.yaml`. Model: `cliproxyapi/gpt-5.6-luna` (2026-12-03: `gpt-5.5` was dropped from the CLIProxyAPI sidecar catalog; `gpt-5.6-luna`/`gpt-5.6-sol`/`gpt-6-*` are current), i.e. Codex/ChatGPT Plus subscription capacity via Omniroute's CLIProxyAPI sidecar (see the `ai-omniroute-revival-plan` memory for the full ToS-risk context this rides on — already knowingly accepted at the project level, HA is just a new consumer of the same mechanism).
   - Omniroute key `home-assistant-conversation` (id `a03fd884-62f5-4e73-a910-b59fadfbd45a`) has `compressionEnabled: false` explicitly patched — Omniroute's default-on compression was found injecting unmarked `ponytail`/`i-have-adhd` output-style content into requests, which has no business being sent to a home-control LLM. Every other existing Omniroute consumer key still has compression **on** — untouched, out of scope for this task, but worth knowing if odd behavior ever shows up elsewhere.
@@ -17,6 +25,14 @@
 > **Update 2026-12-03 (full-pipeline verification):** exercised the preferred pipeline end-to-end from the pod via WS `assist_pipeline/run` (`start_stage: "intent"`, `end_stage: "tts"`, `input: {text}`, no `pipeline` → preferred; response = subscription, then events arrive as `{type: "event", event: {type, data}}` — `run-start` (pipeline id + TTS output url), `intent-end` (response text under `intent_output.response.speech.plain.speech`), `tts-end` (audio at `/api/tts_proxy/<token>`, bearer-auth fetch). Caught two stale-field bugs the engine registries can't see: (1) the pipeline carried `tts_voice: af_heart` / `tts_language: en` from the old google_translate/OpenAI backend — Piper doesn't take those (`tts-not-supported` on every run, piper advertises `en_GB`/`en_US` only) — now `en_GB-alan-medium` / `en_GB`; (2) the oMLX entry had no `chat_model` and `extended_openai_conversation` reads the model from the entry **options** (`options.chat_model`), falling back to its default `gpt-5-mini` → oMLX 422 — now `options.chat_model: local-ha` in `core.config_entries`. Verified reply `OMLX OK` through oMLX → Piper TTS (22 kHz mp3) and entity→entry map: `conversation.extended_openai_conversation_3` = `01M7BGN39Z51CWP0QB4HJZMTVD`. The separate `ai-tap (eval)` entry (`01M5AMX48W7PYNENPB1BVZMZGF`) still 401s at setup (invalid key) — pre-existing, unrelated, its `conversation.extended_openai_conversation_2` agent is not referenced by any pipeline.
 
 > **Update 2026-12-03:** the `Omniroute (Codex)` key (`home-assistant-conversation`, id `a03fd884…`) had been reissued in the gateway out of sync with the repo/HA copy, so every setup attempt 401'd. Regenerated via the gateway mgmt API, re-synced to the sops file and the live HA config entry, and verified end-to-end from the HA pod (`/v1/models` 200; chat route resolves, subject to the sidecar's subscription cooldowns). Entry now loads.
+
+## 401-at-tool-call triage (omp)
+
+1. `curl` the webhook URL with the bearer (from the helper script, in-shell) doing a bare `tools/list` POST — 200 means token/server fine, the fault is client-side.
+2. `scripts/home-assistant-mcp-headers.sh --raw | wc -c` — ~191 bytes + exit 0 means the helper is fine.
+3. Session-scoped escape hatch (works even with a poisoned config cache; feed JSON on **stdin** so the token never lands in argv): `printf '{"type":"http","url":"<webhook url>","headers":{"Authorization":"Bearer %s"}}' "$(<helper --raw, trimmed>)" | o2ctl mcp mount ha-literal --replace -`
+4. Shared MCP daemon (`omp` process owning `~/.omp/run/daemon/daemon.db`, check with `lsof`) is safe to `kill` — clients respawn it and `o2ctl mcp list` reconnects everything.
+5. OAuth red herring: `auth_credentials` in `~/.omp/agent/agent.db` shows stored MCP OAuth rows; HA-MCP's 401 advertises `resource_metadata` so omp attempts OAuth discovery — no row for the HA URL means bearer/header is the only thing in play.
 
 ## Known accepted gap — bash tool exposure (not locked down yet)
 
