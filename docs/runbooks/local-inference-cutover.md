@@ -13,8 +13,8 @@ Pinned resident set on the oMLX instance behind `mac-inference.ai.svc.cluster.lo
 | `local-coding`, `local-coding:long` | Qwen3.8-27B oQ4e on Splash, 128K | Coding agents (unchanged consumers) |
 | `reasoner` | gpt-oss-20b (MXFP4-Q8) | Hindsight |
 | `local-ha` | gemma-4-E4B (8-bit) | Home Assistant conversation |
-| `local-stt` | Whisper large-v3-turbo (fp16) | Speech-to-text |
-| `local-tts` | Kokoro-82M, voice `af_heart` | Text-to-speech |
+| `local-stt` | Whisper large-v3-turbo (fp16) on the Mac; since 2026-12-21 the in-cluster `local-stt` on llama-swap is Parakeet-TDT-0.6B-v3 (section 2c) | Speech-to-text |
+| `local-tts` | Kokoro-82M, voice `af_heart` (Mac); since 2026-12-21 also in-cluster on llama-swap (section 2c) | Text-to-speech |
 
 Three per-consumer oMLX sub keys exist: `hindsight`, `home-assistant`, `voice-bridge`. Sub keys can run
 inference but not administer oMLX. Their values are in a mode-0600 file on the Mac
@@ -122,6 +122,27 @@ Approved and performed through HA's own API after snapshotting `core.config_entr
 - **Verified (read-only requests; no device was actuated):** conversation API answers in 0.5 to 0.9 s; both
   shell-command requests were refused with no tool call; a spoken request through the pipeline ran Whisper in
   0.18 s and answered in 0.93 s end to end including the Kokoro audio URL. **Not tested:** device control on the real house. Offline, the exact live prompt template and tool schema (rendered against a fake house with `tools/ai-eval/ha_suite.py --live-config`) passed 84 of 87, including the proactive and ambiguous requests; the one failure is `switch.turn_off` used on a light. The Skills block, which referenced the removed `load_skill` and `bash` tools, was also removed from the local agent's prompt.
+
+## 2c. Voice moved to the cluster dGPU: done 2026-12-21
+
+- **Served by llama-swap**, not the Mac: `local-stt` (Parakeet-TDT-0.6B-v3 q8_0) and `local-tts` (Kokoro-82M q8_0)
+  run as `audiocpp_server --backend vulkan` models in the always-on group, preloaded. The init container fetches
+  the GGUFs from `audio-cpp/audio.cpp-gguf`. `wyoming-openai` now points at
+  `http://llama-swap.ai.svc.cluster.local:8080/v1`. Measured on the card: Parakeet 11 s of audio in ~60 ms; Kokoro a
+  short reply in ~0.18 s; both resident add ~2.4 GiB VRAM (7.25 to 9.6 GB used with chat).
+- **Preferred pipeline** "Local (E4B + Whisper + Kokoro)" (`01m7bgpfhqs9hpy7tmej9s482y`) now uses `stt.openai`
+  (language `en`) and `tts.openai` (language `en`, voice `af_heart`, US English). Its conversation agent is still
+  `conversation.extended_openai_conversation_3` (the oMLX entry, model `local-ha`; see 2b). The pipeline's old
+  STT/TTS were `stt.faster_whisper` and `tts.piper` (`en_GB-alan-medium`); both services are still deployed.
+  Rollback: set those engines back in the pipeline.
+- **Verified:** synthetic Kokoro speech through the pipeline: STT, conversation, then TTS audio. **Not verified:**
+  real microphone/satellite audio, noisy or accented speech, listening to the output.
+- **Voice ids:** the audio server lists no voices, so `TTS_VOICES` in the bridge is a hand-kept list. Each of the
+  five advertised ids produced different audio on the 181 MiB Kokoro package; an unknown id fails with 500. If a
+  voice is added to the list, test it first.
+- **Chat slot contention (measured 2026-12-21):** the single `qwen3.5-9b` slot was busy in 30 of 30 samples over 60 s,
+  working through 8k to 20k token prompts continuously (task ids advanced ~450 in minutes). Home Assistant
+  requests queue behind it: time to first byte was 10 to 27 s versus 2.7 to 3.5 s when the slot was free.
 
 ## 2. Home Assistant: remove the shell tool first (operator step)
 
