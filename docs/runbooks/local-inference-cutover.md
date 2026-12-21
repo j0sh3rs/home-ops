@@ -207,6 +207,10 @@ tokens per turn; with thinking off, 16 to 53 tokens. Set through
 - **Median 0.66 s, p95 1.06 s, max 1.21 s** (was 3.41 / 5.26 / 7.77 s).
 - Prompt is about 3,200 tokens, so context size is not a constraint.
 
+**After restarting oMLX and Splash:** wired memory fell from about 73 to 36 GiB and free memory rose from 10 to
+18% to 58% (swap unchanged at 2.5 GB). 30-request check with thinking still off: median 0.70 s, p95 0.92 s,
+max 2.11 s; 29/30, and the one miss is a correct shell refusal that the test pattern did not match.
+
 - Before the schema fix, latency met the targets in all three runs. **Accuracy did not.** Parametrized actions: 4/6 correct in the
   baseline, 3/6 after and in the rerun; the misses are all `HTTP 400` from the conversation call (cause above).
   Two token-cap errors (`token length(500) exceeded`, the entry's
