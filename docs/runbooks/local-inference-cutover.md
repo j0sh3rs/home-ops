@@ -187,6 +187,16 @@ property from the conversation subentry's functions. Rerun of the same 30 reques
   volume requests now complete the tool call and a second model turn instead of failing early.
 - Other service parameters (brightness, temperature) are still undeclared and are not in the command set.
 
+**`max_tokens` 500 to 1000 (HA state, same subentry), 10 repeats, 100 requests** (garage check now accepts "no
+information"):
+
+- **99/100 passed.** Volume requests 20/20 correct. No token-cap, memory guard or HTTP errors. The one miss: the
+  garage question got "Do you mean the Wemo Outdoor Plug or a different door?".
+- **Median 3.41 s: misses the 3 s target.** p95 5.26 s meets the 6 s target. Max 7.77 s.
+- Per-case medians: no-tool and time answers 0.8 to 1.7 s; reads and actions that call a tool 2.8 to 4.7 s
+  (slowest: Move 2 state, 4.67 s).
+- One machine under shared load (16 to 18% free memory, swap 2.0 to 4.4 GB).
+
 - Before the schema fix, latency met the targets in all three runs. **Accuracy did not.** Parametrized actions: 4/6 correct in the
   baseline, 3/6 after and in the rerun; the misses are all `HTTP 400` from the conversation call (cause above).
   Two token-cap errors (`token length(500) exceeded`, the entry's
