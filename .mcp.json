@@ -40,7 +40,7 @@
          "type": "http",
          "url": "https://ha.68cc.io/api/webhook/mcp_bbdd0fec47a2cbb193995bb92889b5ac",
          "headers": {
-            "Authorization": "Bearer ${HA_MCP_ADMIN_TOKEN}"
+            "Authorization": "!./scripts/home-assistant-mcp-headers.sh --raw"
          },
          "headersHelper": "/Users/j0sh3rs/Documents/git/j0sh3rs/home-ops/scripts/home-assistant-mcp-headers.sh"
       },

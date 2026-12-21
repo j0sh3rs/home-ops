@@ -11,6 +11,10 @@
 # Any diagnostic output goes to stderr, which Claude Code ignores.
 set -euo pipefail
 
+# omp runs this as a `!command` header value from GUI-launched processes too,
+# where Homebrew/mise are absent from PATH.
+command -v mise >/dev/null 2>&1 || export PATH="/opt/homebrew/bin:$HOME/.local/share/mise/shims:$PATH"
+
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SECRET_FILE="kubernetes/apps/services/home-assistant/app/mcp-secret.sops.yaml"
 
@@ -24,4 +28,10 @@ if [ -z "$TOKEN" ]; then
 fi
 
 # Opaque urlsafe token — no JSON escaping needed, printf keeps this dependency-free.
-printf '{"Authorization": "Bearer %s"}' "$TOKEN"
+# --raw: bare header value for omp's `!command` headers; default: JSON object for
+# Claude Code's headersHelper contract.
+if [ "${1:-}" = "--raw" ]; then
+  printf 'Bearer %s\n' "$TOKEN"
+else
+  printf '{"Authorization": "Bearer %s"}' "$TOKEN"
+fi
