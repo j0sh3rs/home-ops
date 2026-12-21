@@ -154,8 +154,11 @@ data:
       # measured on card). Single slot: Hindsight's background caps
       # (retain 2, consolidation 1, mental-model refresh 1) serialize
       # through it; --parallel is untested above 1 -- re-measure with
-      # rocm-smi first. -ub/-b raised for 64k prefill. Sampling per the
-      # Qwen3.5-9B card (thinking, general).
+      # rocm-smi first. -ub/-b raised for 64k prefill. --reasoning off
+      # (2026-12-21): with thinking on, small max_tokens budgets were
+      # spent entirely on reasoning (finish_reason=length, content="") and
+      # no consumer sends chat_template_kwargs. Sampling per the Qwen3.5-9B
+      # card's non-thinking (instruct) general preset.
       "qwen3.5-9b":
         cmd: |
           ${llama-vulkan}
@@ -163,7 +166,8 @@ data:
           --ctx-size 65536
           --parallel 1
           -ub 2048 -b 16384
-          --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 --presence-penalty 1.5
+          --reasoning off
+          --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0.0 --presence-penalty 1.5
         aliases:
           - "mistral-24b"
           - "mistral"
