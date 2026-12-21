@@ -175,10 +175,9 @@ at 10 to 15% free memory and 5.4 to 5.8 GB swap. The `HTTP 400` cause is now cap
 Gemma sends `volume` instead of `volume_level` to `media_player.volume_set`
 (`required key not provided at 'volume_level'`).
 
-- Latency meets the targets in both runs. **Accuracy does not.** Parametrized actions: 4/6 correct in the
-  baseline, 3/6 after; the misses are all `HTTP 400` from the conversation call. The cause was not captured
-  (inferred: a malformed volume service call, as with the dGPU Qwen agent, which HA rejected with
-  `Action ... not found`). Two token-cap errors (`token length(500) exceeded`, the entry's
+- Latency meets the targets in all runs. **Accuracy does not.** Parametrized actions: 4/6 correct in the
+  baseline, 3/6 after and in the rerun; the misses are all `HTTP 400` from the conversation call (cause above).
+  Two token-cap errors (`token length(500) exceeded`, the entry's
   `max_tokens`) and two `oMLX memory guard: Request aborted` errors (baseline only) are serving-side failures.
 - One "failure" is the test: "Is the Front Room speaker on?" is ambiguous (two media players are named Front Room)
   and the agent asked which one. Reword the case before the next run.
