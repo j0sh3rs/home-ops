@@ -151,10 +151,9 @@ data:
       # (~5.3 GiB); old names stay as aliases so consumers (hindsight,
       # argus) need no change. Hybrid arch: 24/32 layers are linear
       # attention, so KV is small (~1 GiB at 64k, q8_0, estimated; not yet
-      # measured on card). Single slot: Hindsight's background caps
-      # (retain 2, consolidation 1, mental-model refresh 1) serialize
-      # through it; --parallel is untested above 1 -- re-measure with
-      # rocm-smi first. -ub/-b raised for 64k prefill. --reasoning off
+      # measured on card). 4 slots on one shared 96k pool (--kv-unified,
+      # 2026-12-21): any single request can use the whole pool; Hindsight
+      # takes at most 3 slots. -ub/-b raised for long prefill. --reasoning off
       # (2026-12-21): with thinking on, small max_tokens budgets were
       # spent entirely on reasoning (finish_reason=length, content="") and
       # no consumer sends chat_template_kwargs. Sampling per the Qwen3.5-9B
@@ -163,8 +162,9 @@ data:
         cmd: |
           ${llama-vulkan}
           --model /models/Qwen3.5-9B-Q4_K_M.gguf
-          --ctx-size 65536
-          --parallel 1
+          --ctx-size 98304
+          --parallel 4
+          --kv-unified
           -ub 2048 -b 16384
           --reasoning off
           --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0.0 --presence-penalty 1.5
