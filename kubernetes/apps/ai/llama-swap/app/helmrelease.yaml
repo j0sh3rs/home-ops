@@ -130,6 +130,17 @@ spec:
                   "https://huggingface.co/gpustack/jina-reranker-v2-base-multilingual-GGUF/resolve/main/jina-reranker-v2-base-multilingual-Q8_0.gguf?download=true" \
                   "jina-reranker-v2-base-multilingual-Q8_0.gguf" \
                   300000000
+                # Voice (audio.cpp, served by audiocpp_server on Vulkan):
+                # Parakeet-TDT-0.6B-v3 q8_0 (~873 MiB) STT and Kokoro-82M q8_0
+                # (~181 MiB) TTS. Consumed by wyoming-openai for Home Assistant.
+                fetch \
+                  "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Parakeet-TDT-0.6B-v3-GGUF/parakeet-tdt-0.6b-v3-q8_0.gguf?download=true" \
+                  "parakeet-tdt-0.6b-v3-q8_0.gguf" \
+                  915735472
+                fetch \
+                  "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Kokoro-82M-GGUF/kokoro-82m-q8_0.gguf?download=true" \
+                  "kokoro-82m-q8_0.gguf" \
+                  189550976
                 echo "[finished] model staging complete"
                 ls -lh /models
             env:

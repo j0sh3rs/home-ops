@@ -24,10 +24,11 @@ spec:
         containers:
           app:
             # Wyoming <-> OpenAI-style audio bridge (roryeckel/wyoming_openai, Apache-2.0).
-            # Home Assistant speaks Wyoming; oMLX on the Mac serves /v1/audio/transcriptions
-            # and /v1/audio/speech. STT = Whisper large-v3-turbo (alias local-stt),
-            # TTS = Kokoro-82M (alias local-tts). Trial: runs beside faster-whisper and
-            # piper, which stay as the fallback while the Mac is down.
+            # Home Assistant speaks Wyoming; llama-swap on the dGPU serves
+            # /v1/audio/transcriptions and /v1/audio/speech via audiocpp_server.
+            # STT = Parakeet-TDT-0.6B-v3 (local-stt), TTS = Kokoro-82M (local-tts).
+            # Trial: runs beside faster-whisper and piper, which stay as the
+            # fallback; only the non-preferred stt.openai/tts.openai pipeline uses this.
             # Evidence: docs/research/2026-11-13-omlx-splash-model-evaluation/.
             image:
               repository: ghcr.io/roryeckel/wyoming_openai
@@ -38,12 +39,13 @@ spec:
               WYOMING_URI: tcp://0.0.0.0:10300
               WYOMING_LOG_LEVEL: INFO
               WYOMING_LANGUAGES: en
-              STT_OPENAI_URL: https://inference.68cc.io/v1
+              STT_OPENAI_URL: http://llama-swap.ai.svc.cluster.local:8080/v1
               STT_MODELS: local-stt
-              TTS_OPENAI_URL: https://inference.68cc.io/v1
+              TTS_OPENAI_URL: http://llama-swap.ai.svc.cluster.local:8080/v1
               TTS_MODELS: local-tts
               TTS_VOICES: af_heart af_bella af_nicole am_adam bf_emma
-            # STT_OPENAI_KEY and TTS_OPENAI_KEY: the `voice-bridge` oMLX sub key.
+            # STT_OPENAI_KEY and TTS_OPENAI_KEY: still required by the bridge; llama-swap
+            # does not check it.
             envFrom:
               - secretRef:
                   name: wyoming-openai-secret

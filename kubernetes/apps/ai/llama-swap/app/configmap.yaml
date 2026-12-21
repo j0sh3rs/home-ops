@@ -246,6 +246,33 @@ data:
       #     - "reranker"
       #   ttl: 0
 
+      # ==================== VOICE (audio.cpp, always-on) ====================
+      # Measured 2026-12-21 on this card (RADV, Vulkan): Parakeet 11 s of audio
+      # in ~60 ms; Kokoro short reply ~0.18 s. Both resident add ~2.4 GiB VRAM
+      # beside the chat model (7.25 -> 9.67 GB used). Model ids equal what
+      # wyoming-openai sends (STT_MODELS/TTS_MODELS), so no body rewriting.
+      # audiocpp_server's Vulkan backend is documented as portability/testing
+      # grade; piper and faster-whisper stay as the HA fallback.
+      "local-stt":
+        cmd: |
+          /usr/local/bin/audiocpp_server
+          --host 0.0.0.0 --port ${PORT}
+          --model /models/parakeet-tdt-0.6b-v3-q8_0.gguf
+          --family parakeet_tdt --model-id local-stt --task asr
+          --backend vulkan
+        checkEndpoint: /health
+        ttl: 0
+
+      "local-tts":
+        cmd: |
+          /usr/local/bin/audiocpp_server
+          --host 0.0.0.0 --port ${PORT}
+          --model /models/kokoro-82m-q8_0.gguf
+          --family kokoro_tts --model-id local-tts --task tts
+          --backend vulkan
+        checkEndpoint: /health
+        ttl: 0
+
     groups:
       # No "chat" group since 2026-09-24 (#701): mistral-24b is the only
       # chat model on this card and lives in "always-on" below instead --
@@ -261,7 +288,11 @@ data:
         persistent: true
         members:
           - "qwen3.5-9b"
+          - "local-stt"
+          - "local-tts"
     hooks:
       on_startup:
         preload:
           - "qwen3.5-9b"
+          - "local-stt"
+          - "local-tts"
