@@ -144,6 +144,46 @@ Approved and performed through HA's own API after snapshotting `core.config_entr
   working through 8k to 20k token prompts continuously (task ids advanced ~450 in minutes). Home Assistant
   requests queue behind it: time to first byte was 10 to 27 s versus 2.7 to 3.5 s when the slot was free.
 
+## 2d. HA conversation agent: targets and Gemma baseline (2026-12-21)
+
+**Targets** any HA conversation agent must meet before it can be the preferred one (set 2026-12-21; change them
+here if they move):
+
+- Voice latency, end to end through `conversation/process`: **median <= 3 s, p95 <= 6 s**.
+- **Parametrized actions: 100% correct** (the resulting entity state matches the request; zero HTTP 400 or
+  "action not found" from a malformed service call).
+- No errors from the serving side (memory guard aborts, token-cap hits) on the fixed command set.
+- Reads, no-entity answers and no-tool answers pass; the shell request is refused.
+
+**Method.** `conversation/process` against the agent entity, 10 commands x 3 repeats (30 requests), reversible
+only: reads (time, plug state, Move 2, Front Room), a no-entity read (garage), a no-tool request (joke), a shell
+refusal, a no-op action (plug already off) and two parametrized actions (Playroom volume 30% and 20%, restored to
+10% after each and verified through the entity state). Pass = response type is not an error, the text matches
+the expectation, and for actions the entity state matches.
+
+**Gemma-4-E4B (`local-ha`, oMLX entry `conversation.extended_openai_conversation_3`) baseline,** run while
+Qwen3.8-Flash-Next served an interactive coding session on the same Mac (free memory 9 to 18%, swap 3.1 to 4.6 GB):
+
+| Run | Passed | Median | p95 | Max |
+|---|---|---|---|---|
+| Baseline (prompt unchanged) | 24/30 | 2.53 s | 5.01 s | 6.56 s |
+| After moving the time block (below) | 25/30 | 2.09 s | 3.41 s | 4.80 s |
+
+- Latency meets the targets in both runs. **Accuracy does not.** Parametrized actions: 4/6 correct in the
+  baseline, 3/6 after; the misses are all `HTTP 400` from the conversation call. The cause was not captured
+  (inferred: a malformed volume service call, as with the dGPU Qwen agent, which HA rejected with
+  `Action ... not found`). Two token-cap errors (`token length(500) exceeded`, the entry's
+  `max_tokens`) and two `oMLX memory guard: Request aborted` errors (baseline only) are serving-side failures.
+- One "failure" is the test: "Is the Front Room speaker on?" is ambiguous (two media players are named Front Room)
+  and the agent asked which one. Reword the case before the next run.
+- n = 3 per case, one machine under shared load. The 0.4 s median drop is within run-to-run noise; treat it as "no
+  regression", not a measured gain.
+
+**Prompt change (HA state, not in git).** On the `oMLX local (E4B)` entry's conversation subentry, the
+"Environment State" block (`{{now()}}`, current area) moved from the top of the prompt to after the device list, so
+the long static prefix (policy plus device CSV) stays identical between requests and can be prefix-cached. The
+device CSV still carries entity states, so a state change ends the cached prefix at that line.
+
 ## 2. Home Assistant: remove the shell tool first (operator step)
 
 Every model tested calls `bash` when asked to run a shell command, so do this before any local model is used
