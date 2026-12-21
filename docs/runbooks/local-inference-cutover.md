@@ -197,6 +197,16 @@ information"):
   (slowest: Move 2 state, 4.67 s).
 - One machine under shared load (16 to 18% free memory, swap 2.0 to 4.4 GB).
 
+**Reasoning off (oMLX app setting, not in git): meets the targets.** The app's `gemma-4-E4B-it-MLX-8bit` profile
+had `enable_thinking: true`, although `macos/modules/omlx.nix` (disabled, not reconciling) declares it false.
+Direct calls with the same tools showed 300 to 900 characters of `reasoning_content` and 93 to 241 completion
+tokens per turn; with thinking off, 16 to 53 tokens. Set through
+`PUT /admin/api/models/gemma-4-E4B-it-MLX-8bit/settings` with `{"enable_thinking": false}`. Same 100 requests:
+
+- **100/100 passed**, volume 20/20.
+- **Median 0.66 s, p95 1.06 s, max 1.21 s** (was 3.41 / 5.26 / 7.77 s).
+- Prompt is about 3,200 tokens, so context size is not a constraint.
+
 - Before the schema fix, latency met the targets in all three runs. **Accuracy did not.** Parametrized actions: 4/6 correct in the
   baseline, 3/6 after and in the rerun; the misses are all `HTTP 400` from the conversation call (cause above).
   Two token-cap errors (`token length(500) exceeded`, the entry's
