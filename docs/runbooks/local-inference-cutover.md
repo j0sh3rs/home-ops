@@ -241,6 +241,10 @@ loop (time, Move 2 state, plug state, set volume):
 
 So HA can share the Mac with this load. Not tested: longer prompts (100k+) or several coding requests at once.
 
+**dGPU agent removed (2026-12-21).** The `qwen3.5-9b (dGPU)` HA entry was in no pipeline and was deleted. Voice has
+no LLM fallback when the Mac is off; the built-in `conversation.home_assistant` pipeline still handles intents.
+`qwen3.5-9b` itself stays: Hindsight, argus, Atuin and Linkwarden use it.
+
 - Before the schema fix, latency met the targets in all three runs. **Accuracy did not.** Parametrized actions: 4/6 correct in the
   baseline, 3/6 after and in the rerun; the misses are all `HTTP 400` from the conversation call (cause above).
   Two token-cap errors (`token length(500) exceeded`, the entry's
