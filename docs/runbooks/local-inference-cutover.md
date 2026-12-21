@@ -168,6 +168,12 @@ Qwen3.8-Flash-Next served an interactive coding session on the same Mac (free me
 |---|---|---|---|---|
 | Baseline (prompt unchanged) | 24/30 | 2.53 s | 5.01 s | 6.56 s |
 | After moving the time block (below) | 25/30 | 2.09 s | 3.41 s | 4.80 s |
+| Rerun, coding model switched to `Qwen4-35B-A3B-4bit` | 26/30 | 2.45 s | 4.35 s | 8.27 s |
+
+The rerun used a reworded Front Room case ("media player"), so its pass count includes one fixed test bug. It ran
+at 10 to 15% free memory and 5.4 to 5.8 GB swap. The `HTTP 400` cause is now captured over the websocket API:
+Gemma sends `volume` instead of `volume_level` to `media_player.volume_set`
+(`required key not provided at 'volume_level'`).
 
 - Latency meets the targets in both runs. **Accuracy does not.** Parametrized actions: 4/6 correct in the
   baseline, 3/6 after; the misses are all `HTTP 400` from the conversation call. The cause was not captured
