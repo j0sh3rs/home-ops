@@ -16,19 +16,12 @@ SECRET_FILE="kubernetes/apps/services/home-assistant/app/mcp-secret.sops.yaml"
 
 cd "$REPO_ROOT"
 
-TOKEN="$(mise exec -- sops -d "$SECRET_FILE" 2>/dev/null \
-  | python3 -c "
-import sys, yaml
-d = yaml.safe_load(sys.stdin)
-print(d['stringData']['HOMEASSISTANT_LLAT'])
-")"
+TOKEN="$(mise exec -- sops -d --extract '["stringData"]["HA_MCP_ADMIN_TOKEN"]' "$SECRET_FILE" 2>/dev/null || true)"
 
 if [ -z "$TOKEN" ]; then
-  echo "home-assistant-mcp-headers: failed to decrypt HOMEASSISTANT_LLAT" >&2
+  echo "home-assistant-mcp-headers: failed to decrypt HA_MCP_ADMIN_TOKEN" >&2
   exit 1
 fi
 
-TOKEN="$TOKEN" python3 -c "
-import json, os
-print(json.dumps({'Authorization': 'Bearer ' + os.environ['TOKEN']}))
-"
+# Opaque urlsafe token — no JSON escaping needed, printf keeps this dependency-free.
+printf '{"Authorization": "Bearer %s"}' "$TOKEN"
