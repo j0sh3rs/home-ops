@@ -216,11 +216,16 @@ max 2.11 s; 29/30, and the one miss is a correct shell refusal that the test pat
 made-up light and thermostat produced the right parameter names (9/9; nothing was executed). No light or climate
 entity is exposed to Assist today and the home has no climate entity, so these do nothing until one is exposed.
 
-**Open issue, state questions are not reliable.** 30-request check after the parameters: 28/30, both misses "What
+**State questions were not reliable (fixed below).** 30-request check after the parameters: 28/30, both misses "What
 is the Move 2 speaker doing?" answered "currently playing" (with the track title) while the entity was `paused`.
 Repeated 20 times each: 8/20 correct with the new parameters, 18/20 with them removed, 18/20 with them restored.
-The last two results suggest the parameters are not the cause (inferred). The oMLX profile samples at
-`temperature: 1.0`, a likely source of the variation (not tested).
+The last two results suggest the parameters are not the cause (inferred).
+
+**Temperature 0.2.** HA sends its own `temperature` (integration default 0.5), which overrides the oMLX profile
+(`force_sampling: false`), so the profile value does not affect HA. With only the profile lowered from 1.0 to 0.2,
+the Move 2 question scored 38/40, still at HA's 0.5. Then set `advanced_options: true`, `temperature: 0.2`,
+`top_p: 1` on the HA conversation subentry: **40/40**, and the 30-request set passed 30/30 (median 0.73 s, p95
+1.25 s). The oMLX profile also stays at 0.2.
 
 **Voice pipeline:** the preferred pipeline, `Local (E4B + Whisper + Kokoro)`, already uses this agent
 (`conversation.extended_openai_conversation_3`); no change was needed.
