@@ -211,6 +211,14 @@ tokens per turn; with thinking off, 16 to 53 tokens. Set through
 18% to 58% (swap unchanged at 2.5 GB). 30-request check with thinking still off: median 0.70 s, p95 0.92 s,
 max 2.11 s; 29/30, and the one miss is a correct shell refusal that the test pattern did not match.
 
+**More `execute_services` parameters (HA state).** Added optional `brightness_pct` and `color_temp_kelvin`
+(`light.turn_on`) and `temperature` (`climate.set_temperature`) under `service_data`. Direct model calls with a
+made-up light and thermostat produced the right parameter names (9/9; nothing was executed). No light or climate
+entity is exposed to Assist today and the home has no climate entity, so these do nothing until one is exposed.
+
+**Voice pipeline:** the preferred pipeline, `Local (E4B + Whisper + Kokoro)`, already uses this agent
+(`conversation.extended_openai_conversation_3`); no change was needed.
+
 - Before the schema fix, latency met the targets in all three runs. **Accuracy did not.** Parametrized actions: 4/6 correct in the
   baseline, 3/6 after and in the rerun; the misses are all `HTTP 400` from the conversation call (cause above).
   Two token-cap errors (`token length(500) exceeded`, the entry's
