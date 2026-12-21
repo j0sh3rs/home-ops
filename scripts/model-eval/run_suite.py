@@ -83,11 +83,17 @@ def main():
     ap.add_argument("--label", required=True)
     ap.add_argument("--suite-dir", default=str(Path(__file__).parent / "suite"))
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--only-cat", default="",
+                    help="comma-separated category prefixes, e.g. argus or "
+                         "argus_args,ha_simple (applied before --limit)")
     args = ap.parse_args()
 
     tools = json.loads((Path(args.suite_dir) / "tools.json").read_text())
     scenarios = [json.loads(l) for l in (Path(args.suite_dir) / "scenarios.jsonl").open()
                  if l.strip()]
+    if args.only_cat:
+        prefixes = tuple(p.strip() for p in args.only_cat.split(",") if p.strip())
+        scenarios = [s for s in scenarios if s["cat"].startswith(prefixes)]
     if args.limit:
         scenarios = scenarios[: args.limit]
 
