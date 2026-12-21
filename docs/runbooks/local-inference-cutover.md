@@ -187,7 +187,7 @@ property from the conversation subentry's functions. Rerun of the same 30 reques
   volume requests now complete the tool call and a second model turn instead of failing early.
 - Other service parameters (brightness, temperature) are still undeclared and are not in the command set.
 
-- Latency meets the targets in all runs. **Accuracy does not.** Parametrized actions: 4/6 correct in the
+- Before the schema fix, latency met the targets in all three runs. **Accuracy did not.** Parametrized actions: 4/6 correct in the
   baseline, 3/6 after and in the rerun; the misses are all `HTTP 400` from the conversation call (cause above).
   Two token-cap errors (`token length(500) exceeded`, the entry's
   `max_tokens`) and two `oMLX memory guard: Request aborted` errors (baseline only) are serving-side failures.
