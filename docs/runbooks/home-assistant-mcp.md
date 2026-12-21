@@ -40,6 +40,10 @@ Verified end-to-end (fresh session, 2026-12-21): the native `!command` runs at c
 
 ## Known accepted gap — bash tool exposure (not locked down yet)
 
+**Closed 2026-12-21:** the `Omniroute (Codex)` entry was deleted, so no HA conversation agent has `bash` or
+`load_skill` now. The "Home Assistant" pipeline points at the built-in `conversation.home_assistant`. The
+`omniroute-secret` in git and its gateway key were not touched. The text below is history.
+
 `extended_openai_conversation`'s auto-generated default system prompt wires up a **literal `bash` tool function** (plus `load_skill`, `execute_services`, `get_attributes`) that lets the configured model run arbitrary shell commands in a "workspace" inside the HA container, triggered by natural-language conversation — not just entity control. This is the integration's out-of-the-box default; nothing here was added or restricted.
 
 **Decision (2026-09-14):** left as-is for now — acceptable while this is being evaluated, not yet meant to be relied on as hardened.

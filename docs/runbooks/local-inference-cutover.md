@@ -230,6 +230,17 @@ the Move 2 question scored 38/40, still at HA's 0.5. Then set `advanced_options:
 **Voice pipeline:** the preferred pipeline, `Local (E4B + Whisper + Kokoro)`, already uses this agent
 (`conversation.extended_openai_conversation_3`); no change was needed.
 
+**HA under a long coding prompt: within target.** Three rounds, each a fresh 56.5k-token prompt to
+`Qwen4-35B-A3B-4bit` with 1,000 output tokens (first token after 6 to 10 s), while sending four HA requests in a
+loop (time, Move 2 state, plug state, set volume):
+
+| | Requests | Correct | Median | p95 | Max |
+|---|---|---|---|---|---|
+| Coding model idle | 20 | 20 | 0.86 s | 1.23 s | 1.29 s |
+| During prefill and generation | 40 | 40 | 0.96 s | 1.61 s | 1.65 s |
+
+So HA can share the Mac with this load. Not tested: longer prompts (100k+) or several coding requests at once.
+
 - Before the schema fix, latency met the targets in all three runs. **Accuracy did not.** Parametrized actions: 4/6 correct in the
   baseline, 3/6 after and in the rerun; the misses are all `HTTP 400` from the conversation call (cause above).
   Two token-cap errors (`token length(500) exceeded`, the entry's
@@ -245,6 +256,10 @@ the long static prefix (policy plus device CSV) stays identical between requests
 device CSV still carries entity states, so a state change ends the cached prefix at that line.
 
 ## 2. Home Assistant: remove the shell tool first (operator step)
+
+**Done 2026-12-21:** the `Omniroute (Codex)` entry, the last one with `bash` and `load_skill`, was deleted. The
+"Home Assistant" pipeline, which used it, now points at the built-in `conversation.home_assistant`. The steps
+below are history.
 
 Every model tested calls `bash` when asked to run a shell command, so do this before any local model is used
 as a conversation agent. It is the open follow-up in `docs/runbooks/home-assistant-mcp.md`.
