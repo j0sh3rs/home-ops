@@ -227,6 +227,7 @@ task sops:verify  # Check all *.sops.yaml files are properly encrypted
 - **Cloudflare tunnel** (`home`, id `3ecf7dee-f421-46df-bcc1-1ea7ff24155c`) runs in-cluster at `kubernetes/apps/network/cloudflared/`. Tunnel ingress config is managed **remotely** via the Cloudflare dashboard/API (not this repo). Origin: `https://traefik-external.network.svc.cluster.local:443` with `originServerName: 68cc.io` (matches wildcard cert SAN). Verify via Cloudflare MCP — see `docs/runbooks/cloudflare-waf.md`.
 - **External-DNS split-horizon**: `cloudflare-dns` writes CNAMEs to `<tunnel-id>.cfargotunnel.com` with `--cloudflare-proxied` for every route on `traefik-external-gateway`. `unifi-dns` writes LAN A records pointing at the VIP matching each route's `external-dns.alpha.kubernetes.io/target` annotation. Internal-only routes (`traefik-internal-gateway`, target `192.168.35.17`) get only a LAN record — no Cloudflare record.
 - **unifi-dns** — Split-horizon DNS for internal cluster resolution via UniFi
+- **controld-dns** — ExternalDNS + [external-dns-controld-webhook](https://github.com/j0sh3rs/external-dns-controld-webhook) sidecar (app-template). Publishes the same LAN names as `unifi-dns` as SPOOF rules in the Control D `Home` profile. Owns only rules commented `managed by external-dns/home-ops`; hand-made rules are left alone.
 - **cert-manager** — TLS certificate automation; cluster wildcard cert `68cc-io-tls` in `network` namespace
 
 ### Storage

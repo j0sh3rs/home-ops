@@ -1,0 +1,164 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app controld-dns
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+  interval: 1h
+  timeout: 5m
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    controllers:
+      controld-dns:
+        annotations:
+          secret.reloader.stakater.com/reload: &secret controld-dns-secret
+        containers:
+          app:
+            image:
+              repository: registry.k8s.io/external-dns/external-dns
+              tag: v0.24.0@sha256:a80a146d2540fa138565e404f0625157271071a06093021f27ae19d8316d10f9
+            # Mirrors unifi-dns: LAN-only names, so Control D clients resolve
+            # them like UniFi clients do. --gateway-name keeps public routes out.
+            args:
+              - --interval=1m
+              - --source=gateway-httproute
+              - --source=crd
+              - --source=service
+              - --gateway-name=traefik-internal-gateway
+              - --gateway-namespace=network
+              - --domain-filter=68cc.io
+              - --provider=webhook
+              - --webhook-provider-url=http://localhost:8888
+              # Control D has no TXT rules; ownership is the rule comment.
+              - --registry=noop
+              - --policy=sync
+              # The webhook writes one rule per API call; the 10s default is tight.
+              - --webhook-provider-read-timeout=15s
+              - --webhook-provider-write-timeout=30s
+            probes:
+              liveness: &edns-probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: 7979
+                  initialDelaySeconds: 10
+                  timeoutSeconds: 5
+              readiness: *edns-probe
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 256Mi
+            securityContext: &container-security
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
+          webhook:
+            image:
+              repository: ghcr.io/j0sh3rs/external-dns-controld-webhook
+              tag: 0.1.5@sha256:0b858e34f6816b7a58056d3cc875d34f2ad0592441fb81fa66c854f4692c1ac7
+            env:
+              CONTROLD_API_TOKEN:
+                valueFrom:
+                  secretKeyRef:
+                    name: *secret
+                    key: api-token
+              # Control D "Home" profile (the one the UDM uses). The allow-list
+              # stops annotations from reaching any other profile.
+              CONTROLD_PROFILES: &profile 455028jfkoey
+              CONTROLD_DEFAULT_PROFILES: *profile
+              CONTROLD_DOMAIN_FILTER: 68cc.io
+              CONTROLD_OWNER_COMMENT: managed by external-dns/home-ops
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: 8080
+              # /readyz calls the Control D API, so never use it for liveness.
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /readyz
+                    port: 8080
+                  timeoutSeconds: 5
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+              limits:
+                memory: 128Mi
+            securityContext: *container-security
+    defaultPodOptions:
+      automountServiceAccountToken: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+    serviceAccount:
+      controld-dns: {}
+    rbac:
+      roles:
+        controld-dns:
+          type: ClusterRole
+          rules:
+            - apiGroups: [""]
+              resources: ["namespaces", "pods", "services"]
+              verbs: ["get", "watch", "list"]
+            - apiGroups: [""]
+              resources: ["nodes"]
+              verbs: ["list", "watch"]
+            - apiGroups: ["discovery.k8s.io"]
+              resources: ["endpointslices"]
+              verbs: ["get", "watch", "list"]
+            - apiGroups: ["gateway.networking.k8s.io"]
+              resources: ["gateways", "httproutes"]
+              verbs: ["get", "watch", "list"]
+            - apiGroups: ["externaldns.k8s.io"]
+              resources: ["dnsendpoints"]
+              verbs: ["get", "watch", "list"]
+            - apiGroups: ["externaldns.k8s.io"]
+              resources: ["dnsendpoints/status"]
+              verbs: ["update"]
+      bindings:
+        controld-dns:
+          type: ClusterRoleBinding
+          roleRef:
+            identifier: controld-dns
+          subjects:
+            - identifier: controld-dns
+    service:
+      app:
+        controller: controld-dns
+        ports:
+          http:
+            port: 7979
+          webhook:
+            port: 8080
+    serviceMonitor:
+      app:
+        service:
+          identifier: app
+        endpoints:
+          - port: http
+          - port: webhook
