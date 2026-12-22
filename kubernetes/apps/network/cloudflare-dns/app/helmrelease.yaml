@@ -51,7 +51,7 @@ spec:
       # Traefik + the authentik-forwardauth middleware take over.
       #
       # --force-default-targets overrides each route's
-      # external-dns.alpha.kubernetes.io/target annotation (which stays
+      # external-dns.kubernetes.io/target annotation (which stays
       # 192.168.35.15 so unifi-dns keeps writing LAN records pointing
       # at the traefik-external VIP — split-horizon DNS).
       #

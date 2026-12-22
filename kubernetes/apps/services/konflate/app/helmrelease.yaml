@@ -35,7 +35,7 @@ spec:
       enabled: true
       hostnames: ["konflate.68cc.io"]
       annotations:
-        external-dns.alpha.kubernetes.io/target: 192.168.35.15
+        external-dns.kubernetes.io/target: 192.168.35.15
       parentRefs:
         - name: traefik-external-gateway
           namespace: network

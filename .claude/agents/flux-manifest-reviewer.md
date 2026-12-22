@@ -36,7 +36,7 @@ Check against `CLAUDE.md` at repo root. Non-negotiable rules:
    - `env:` map-style with `$(VAR)` substitution has ordering issues — prefer envFrom: secretRef
 
 3. **External-facing HTTPRoute**
-   - Must have annotation `external-dns.alpha.kubernetes.io/target: 192.168.35.15` (external) or `192.168.35.17` (internal)
+   - Must have annotation `external-dns.kubernetes.io/target: 192.168.35.15` (external) or `192.168.35.17` (internal)
    - External gateway: `parentRefs[].name: traefik-external-gateway, namespace: network`
    - Internal gateway: `parentRefs[].name: traefik-internal-gateway, namespace: network`
    - External routes for user-facing apps should have `filters[].extensionRef: oidc-auth0-secure` (exceptions: API-only services)
@@ -70,7 +70,7 @@ Check against `CLAUDE.md` at repo root. Non-negotiable rules:
 
 ### HTTPRoute / TCPRoute / TLSRoute
 
-- `metadata.annotations.external-dns.alpha.kubernetes.io/target` required for `*.68cc.io` hostnames
+- `metadata.annotations.external-dns.kubernetes.io/target` required for `*.68cc.io` hostnames
 - Backend `namespace` field required when cross-namespace
 
 ## Workflow
