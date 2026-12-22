@@ -159,7 +159,7 @@ spec:
           # LAN-only until the security posture of exposing it publicly
           # is evaluated (HA Companion apps hold long-lived bearer
           # tokens; a leaked token equals full house-control).
-          external-dns.alpha.kubernetes.io/target: 192.168.35.17
+          external-dns.kubernetes.io/target: 192.168.35.17
         hostnames: ["ha.68cc.io"]
         parentRefs:
           - name: traefik-internal-gateway

@@ -7,7 +7,7 @@ kind: HTTPRoute
 metadata:
   name: hindsight-api
   annotations:
-    external-dns.alpha.kubernetes.io/target: 192.168.35.17
+    external-dns.kubernetes.io/target: 192.168.35.17
 spec:
   hostnames:
     - hindsight.68cc.io
@@ -24,7 +24,7 @@ kind: HTTPRoute
 metadata:
   name: hindsight-ui
   annotations:
-    external-dns.alpha.kubernetes.io/target: 192.168.35.17
+    external-dns.kubernetes.io/target: 192.168.35.17
 spec:
   hostnames:
     - hindsight-ui.68cc.io

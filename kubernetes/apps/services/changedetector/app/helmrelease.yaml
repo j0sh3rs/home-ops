@@ -95,7 +95,7 @@ spec:
     route:
       app:
         annotations:
-          external-dns.alpha.kubernetes.io/target: 192.168.35.15
+          external-dns.kubernetes.io/target: 192.168.35.15
           gethomepage.dev/enabled: "true"
           gethomepage.dev/name: ChangeDetector
           gethomepage.dev/group: Apps
