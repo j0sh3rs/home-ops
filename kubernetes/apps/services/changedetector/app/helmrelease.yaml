@@ -28,7 +28,7 @@ spec:
             image:
               repository: ghcr.io/dgtlmoon/changedetection.io
               # renovate: datasource=docker depName=ghcr.io/dgtlmoon/changedetection.io
-              tag: 0.71.4
+              tag: 0.71.5
             securityContext:
               allowPrivilegeEscalation: false
               capabilities: { drop: ["ALL"] }
