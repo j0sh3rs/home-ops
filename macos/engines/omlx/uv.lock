@@ -318,7 +318,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "omlx", git = "https://github.com/jundot/omlx?tag=v0.8.8" }]
+requires-dist = [{ name = "omlx", git = "https://github.com/jundot/omlx?tag=v0.8.9" }]
 
 [[package]]
 name = "httpcore"
@@ -759,8 +759,8 @@ wheels = [
 
 [[package]]
 name = "omlx"
-version = "0.8.8"
-source = { git = "https://github.com/jundot/omlx?tag=v0.8.8#9e7ef0703f902d0bbcdd5e61f707aef590cc9359" }
+version = "0.8.9"
+source = { git = "https://github.com/jundot/omlx?tag=v0.8.9#7053ba8ec993290e17856c317e184a20a4a016f7" }
 dependencies = [
     { name = "cohere-melody" },
     { name = "ddgs" },
