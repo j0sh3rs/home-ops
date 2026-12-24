@@ -70,7 +70,7 @@ spec:
           webhook:
             image:
               repository: ghcr.io/j0sh3rs/external-dns-controld-webhook
-              tag: 0.1.5@sha256:0b858e34f6816b7a58056d3cc875d34f2ad0592441fb81fa66c854f4692c1ac7
+              tag: 0.1.7@sha256:ccaadc5cf2a1ce8db078ae90c209c9052e502a7536eb15e28359fcff16584ef9
             env:
               CONTROLD_API_TOKEN:
                 valueFrom:
