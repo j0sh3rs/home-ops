@@ -34,7 +34,7 @@ spec:
               # separate `digest:` key is invisible to its managers, so this
               # is the form that gets PR'd when upstream moves `latest`.
               # renovate: datasource=docker depName=homebridge/homebridge
-              tag: latest@sha256:45982d7d382a0ebd54697e0b87d2d12c51ef05b930ac66fbb20219352ab7fc06
+              tag: latest@sha256:5495fd2b7d11d25f9cf1ae1b3fc19240024202e8a36b2998bd4e1a8a9d2882c8
               pullPolicy: IfNotPresent
             env:
               TZ: America/New_York
